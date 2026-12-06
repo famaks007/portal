@@ -266,7 +266,8 @@
             justify-content: center;
             border: 3px solid var(--accent-gold);
         }
-        .shake { transform: scale(1.1) rotate(12deg); }
+        .shake { transition: transform 0.12s ease-in-out; transform: scale(1.16) rotate(18deg); }
+        .shake-alt { transition: transform 0.12s ease-in-out; transform: scale(1.16) rotate(-18deg); }
         .main-btn {
             background: var(--accent-gold);
             color: #000;
@@ -648,6 +649,7 @@
         let currentSession = null;
         let selectedUserIdForLogin = null;
         let wheelDeg = 0;
+        let isGameAnimating = false;
         let bonusDeg = 0;
         let isSaving = false;
         let isCloudReady = false;
@@ -1234,14 +1236,18 @@
                 document.getElementById('access-timer-bar').innerHTML = `💰 Касса раздела: <b>${cloudState.banks[currentSector]}$</b>${warn}`;
             }
 
-            if (document.getElementById('tab-sector').style.display === 'block') renderSectorTab();
-            if (document.getElementById('tab-wallets').style.display === 'block') renderWalletsTab();
-            if (document.getElementById('tab-players').style.display === 'block') renderPlayersTab();
-            if (document.getElementById('tab-settings').style.display === 'block') renderSettingsTab();
-            if (document.getElementById('tab-history').style.display === 'block') renderHistoryTab();
-            if (document.getElementById('tab-admin').style.display === 'block') renderAdminTab();
-            if (document.getElementById('tab-leaderboard').style.display === 'block') renderLeaderboardTab();
-        }
+                        const activeTag = document.activeElement ? document.activeElement.tagName : '';
+            const isTypingOrSelecting = (activeTag === 'INPUT' || activeTag === 'SELECT');
+            if (!isTypingOrSelecting && !isGameAnimating) {
+                if (document.getElementById('tab-sector').style.display === 'block') renderSectorTab();
+                if (document.getElementById('tab-wallets').style.display === 'block') renderWalletsTab();
+                if (document.getElementById('tab-players').style.display === 'block') renderPlayersTab();
+                if (document.getElementById('tab-settings').style.display === 'block') renderSettingsTab();
+                if (document.getElementById('tab-history').style.display === 'block') renderHistoryTab();
+                if (document.getElementById('tab-admin').style.display === 'block') renderAdminTab();
+                if (document.getElementById('tab-leaderboard').style.display === 'block') renderLeaderboardTab();
+            }
+	        }
 
 
 
@@ -1567,13 +1573,31 @@
             wheel.style.background = `conic-gradient(#22c55e 0deg ${deg}deg, #ef4444 ${deg}deg 360deg)`;
         }
 
-        async function playRoulette() {
-            await syncFromCloud();
+      
+
+        function joinLottery(lottId) {
             const u = cloudState.users[currentSession.id];
+            const l = cloudState.lotteries.find(x => x.id === lottId && x.status === 'open');
+            if (!l) return;
+            if (l.participants.some(p => p.uid === currentSession.id)) return;
+            if ((u.wallets.casino || 0) < l.fee) { setLog(`❌ Нужно ${l.fee}$ на Счёте Казино!`); return; }
+            u.wallets.casino -= l.fee;
+            l.participants.push({ uid: currentSession.id, name: u.name, avatar: u.avatar });
+            addRankPoints(u, 'casino', 5);
+            addHistory(`🎟️ ${u.name} вошёл в лотерею «${l.title}» (${l.fee}$)`);
+            saveCloudData();
+            setLog(`✅ Ты зарегистрирован в лотерее!`);
+        }
+
+
+
+        function playRoulette() {
+            const u = cloudState.users[currentSession.id];
+            if (!u || isGameAnimating) return;
             if (!canUserActInSector(u, 'casino')) { document.getElementById('pass-modal-overlay').style.display = 'flex'; return; }
             const bet = parseInt(document.getElementById('bet-input').value);
             const pct = parseInt(document.getElementById('chance-select').value);
-            const casBank = cloudState.banks.casino;
+            const casBank = cloudState.banks.casino || 0;
             const isPanic = casBank <= 500;
             const maxBet = isPanic ? 50 : Math.floor(casBank * 0.70);
             if (isNaN(bet) || bet < 10) { setLog("Ставка от 10$!"); return; }
@@ -1581,14 +1605,19 @@
             if ((u.wallets.casino || 0) < bet) { setLog("❌ Не хватает денег на Счёте Казино!"); return; }
 
             const winAmt = Math.round(bet * (100 / pct) * 0.92);
-            if (casBank + bet < winAmt) { setLog("❌ В кассе Казино мало средств для такой выплаты!"); return; }
+            if (casBank + bet < winAmt) {
+                setLog(`❌ Выигрыш (${winAmt}$) больше кассы Казино (${casBank}$)! Уменьши ставку или повысь шанс %.`);
+                return;
+            }
 
-            document.getElementById('spin-btn').disabled = true;
+            isGameAnimating = true;
+            const btn = document.getElementById('spin-btn');
+            if (btn) btn.disabled = true;
             u.wallets.casino -= bet;
             cloudState.banks.casino += bet;
             cloudState.casinoHourlyGames.push(Date.now());
             cloudState.casinoHourlyGames = cloudState.casinoHourlyGames.filter(t => Date.now() - t < 3600000);
-            saveCloudData();
+            document.getElementById('nav-balance').innerText = u.wallets.casino;
 
             const edge = isPanic ? 0.70 : 0.85;
             const won = (Math.random() * 100) < (pct * edge);
@@ -1596,11 +1625,16 @@
             const targetAngle = won ? (Math.random() * (greenDeg - 6) + 3) : (greenDeg + 3 + Math.random() * (360 - greenDeg - 6));
             wheelDeg += 1440 + (360 - (wheelDeg % 360)) + (360 - targetAngle);
             const wEl = document.getElementById('main-wheel');
-            if (wEl) wEl.style.transform = `rotate(${wheelDeg}deg)`;
+            if (wEl) {
+                wEl.style.transition = 'transform 2.4s cubic-bezier(0.2, 0.8, 0.3, 1)';
+                wEl.style.transform = `rotate(${wheelDeg}deg)`;
+            }
+            setLog("🎡 Крутим рулетку...");
 
             setTimeout(() => {
-                const btn = document.getElementById('spin-btn');
-                if (btn) btn.disabled = false;
+                isGameAnimating = false;
+                const b = document.getElementById('spin-btn');
+                if (b) b.disabled = false;
                 u.games = (u.games || 0) + 1;
                 addRankPoints(u, 'casino', 5);
                 if (won) {
@@ -1633,9 +1667,12 @@
             }, 2450);
         }
 
-        async function playDice() {
-            await syncFromCloud();
+
+
+
+        function playDice() {
             const u = cloudState.users[currentSession.id];
+            if (!u || isGameAnimating) return;
             if (!canUserActInSector(u, 'casino')) { document.getElementById('pass-modal-overlay').style.display = 'flex'; return; }
             const sub = getBestCasinoSub(u);
             const maxFree = sub === 'prem' ? 10 : (sub === 'plus2' ? 8 : (sub === 'plus' ? 5 : 0));
@@ -1643,23 +1680,41 @@
             const cost = isFree ? 0 : 3;
             const prize = sub === 'prem' ? 22 : (sub === 'plus2' ? 20 : (sub === 'plus' ? 18 : 15));
             if ((u.wallets.casino || 0) < cost) { setLog("❌ Не хватает 3$!"); return; }
-            if (cloudState.banks.casino + cost < prize) { setLog("❌ В кассе Казино мало средств!"); return; }
+            if ((cloudState.banks.casino || 0) + cost < prize) { setLog("❌ В кассе Казино мало средств!"); return; }
 
-            document.getElementById('dice-btn').disabled = true;
+            isGameAnimating = true;
+            const btn = document.getElementById('dice-btn');
+            if (btn) btn.disabled = true;
             u.wallets.casino -= cost;
             cloudState.banks.casino += cost;
             if (isFree) u.freeDiceUsed = (u.freeDiceUsed || 0) + 1;
             cloudState.casinoHourlyGames.push(Date.now());
-            saveCloudData();
+            document.getElementById('nav-balance').innerText = u.wallets.casino;
+            setLog("🎲 Бросаем кубики...");
+
+            const el1 = document.getElementById('die1'); const el2 = document.getElementById('die2');
+            let step = 0;
+            const rollTimer = setInterval(() => {
+                step++;
+                if (el1) {
+                    el1.innerText = DICE_FACES[Math.floor(Math.random() * 6)];
+                    el1.className = step % 2 === 0 ? 'die shake' : 'die shake-alt';
+                }
+                if (el2) {
+                    el2.innerText = DICE_FACES[Math.floor(Math.random() * 6)];
+                    el2.className = step % 2 === 0 ? 'die shake-alt' : 'die shake';
+                }
+            }, 100);
 
             const d1 = Math.floor(Math.random() * 6) + 1;
             const d2 = Math.floor(Math.random() * 6) + 1;
             setTimeout(() => {
-                const btn = document.getElementById('dice-btn');
-                if (btn) btn.disabled = false;
-                const el1 = document.getElementById('die1'); const el2 = document.getElementById('die2');
-                if (el1) el1.innerText = DICE_FACES[d1 - 1];
-                if (el2) el2.innerText = DICE_FACES[d2 - 1];
+                clearInterval(rollTimer);
+                isGameAnimating = false;
+                const b = document.getElementById('dice-btn');
+                if (b) b.disabled = false;
+                if (el1) { el1.className = 'die'; el1.innerText = DICE_FACES[d1 - 1]; }
+                if (el2) { el2.className = 'die'; el2.innerText = DICE_FACES[d2 - 1]; }
                 u.games = (u.games || 0) + 1;
                 addRankPoints(u, 'casino', 5);
                 if (d1 === d2) {
@@ -1672,47 +1727,58 @@
                 }
                 triggerActionCounter('casino');
                 saveCloudData();
-            }, 700);
+            }, 750);
         }
 
         function spinBonusWheel(type) {
-            const btn = document.getElementById(type === 'daily' ? 'daily-btn' : 'super-btn');
-            if (btn) btn.disabled = true;
             const u = cloudState.users[currentSession.id];
+            if (!u || isGameAnimating) return;
+            const btn = document.getElementById(type === 'daily' ? 'daily-btn' : 'super-btn');
             const now = Date.now();
             const cd = type === 'daily' ? 86400000 : 172800000;
             const last = type === 'daily' ? (u.lastDaily || 0) : (u.lastSuper || 0);
-            if (now - last < cd) { setLog(`⏳ Бонус перезаряжается (${formatTimeLeft(cd - (now - last))})`); if (btn) btn.disabled = false; return; }
+            if (now - last < cd) {
+                setLog(`⏳ Бонус перезаряжается (${formatTimeLeft(cd - (now - last))})`);
+                return;
+            }
 
             const basePrizes = type === 'daily' ? new Array(5, 8, 12, 15) : new Array(10, 15, 20, 30);
             const sub = getBestCasinoSub(u);
             const mult = sub === 'prem' ? 1.20 : (sub === 'plus2' ? 1.15 : (sub === 'plus' ? 1.10 : 1.0));
             const idx = Math.floor(Math.random() * 4);
             const won = Math.round(basePrizes[idx] * mult);
-            if (cloudState.banks.casino < won) { setLog("❌ В кассе Казино пусто!"); if (btn) btn.disabled = false; return; }
+            if ((cloudState.banks.casino || 0) < won) {
+                setLog("❌ В кассе Казино пусто! Попроси Админа пополнить кассу.");
+                return;
+            }
 
-            // Мгновенно фиксируем таймер, чтобы нельзя было накрутить колесо 48ч
+            isGameAnimating = true;
+            if (btn) btn.disabled = true;
             if (type === 'daily') u.lastDaily = now; else u.lastSuper = now;
-            u.wallets.casino += won;
-            cloudState.banks.casino -= won;
-            addHistory(`🎁 ${u.name} забрал бонус ${won}$ (${type === 'daily' ? '24ч' : '48ч'})`);
-            saveCloudData();
-            setLog(`🎉 Выпал бонус +${won}$!`);
+
+            const sectorAngles = new Array(54, 162, 270, 342);
+            bonusDeg += 1440 + (360 - (bonusDeg % 360)) + (360 - sectorAngles[idx]);
+            const wEl = document.getElementById(type === 'daily' ? 'daily-wheel' : 'super-wheel');
+            if (wEl) {
+                wEl.style.transition = 'transform 2.4s cubic-bezier(0.2, 0.8, 0.3, 1)';
+                wEl.style.transform = `rotate(${bonusDeg}deg)`;
+            }
+            setLog(type === 'daily' ? "🎁 Крутим ежедневное колесо..." : "💎 Крутим супер-колесо...");
+
+            setTimeout(() => {
+                isGameAnimating = false;
+                const b = document.getElementById(type === 'daily' ? 'daily-btn' : 'super-btn');
+                if (b) b.disabled = false;
+                u.wallets.casino += won;
+                cloudState.banks.casino -= won;
+                addRankPoints(u, 'casino', 5);
+                addHistory(`🎁 ${u.name} забрал бонус ${won}$ (${type === 'daily' ? '24ч' : '48ч'})`);
+                setLog(`🎉 Выпал бонус +${won}$!`);
+                saveCloudData();
+            }, 2450);
         }
 
-        function joinLottery(lottId) {
-            const u = cloudState.users[currentSession.id];
-            const l = cloudState.lotteries.find(x => x.id === lottId && x.status === 'open');
-            if (!l) return;
-            if (l.participants.some(p => p.uid === currentSession.id)) return;
-            if ((u.wallets.casino || 0) < l.fee) { setLog(`❌ Нужно ${l.fee}$ на Счёте Казино!`); return; }
-            u.wallets.casino -= l.fee;
-            l.participants.push({ uid: currentSession.id, name: u.name, avatar: u.avatar });
-            addRankPoints(u, 'casino', 5);
-            addHistory(`🎟️ ${u.name} вошёл в лотерею «${l.title}» (${l.fee}$)`);
-            saveCloudData();
-            setLog(`✅ Ты зарегистрирован в лотерее!`);
-        }
+
 
 
 
