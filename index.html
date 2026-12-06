@@ -554,6 +554,9 @@
                 <div class="balance-badge" id="nav-balance-box"><span id="nav-balance">0</span>$</div>
                 <button id="top-subs-btn" class="top-icon-btn" onclick="openSubsModal()">👑</button>
                 <button id="top-supp-btn" class="top-icon-btn" onclick="openSupportModal()">🆘</button>
+
+                <button class="top-icon-btn" onclick="switchTab('chat', '💬 Чаты')">💬</button>
+
                 <button class="top-icon-btn" onclick="openReviewModal()">⭐</button>
                 <button class="top-icon-btn" onclick="exitCurrentRole()">Выйти</button>
             </div>
@@ -571,6 +574,9 @@
             </div>
         </div>
         <div id="tab-settings" class="tab-content"></div>
+
+        <div id="tab-chat" class="tab-content"></div>
+
         <div id="tab-history" class="tab-content">
             <div class="card-box">
                 <h3 style="margin-top:0;">📜 История событий</h3>
@@ -1332,6 +1338,13 @@
                 if (document.getElementById('tab-players').style.display === 'block') renderPlayersTab();
                 if (document.getElementById('tab-settings').style.display === 'block') renderSettingsTab();
                 if (document.getElementById('tab-history').style.display === 'block') renderHistoryTab();
+               
+               
+                if (document.getElementById('tab-chat').style.display === 'block') renderChatTab();
+
+
+
+
                 if (document.getElementById('tab-admin').style.display === 'block') renderAdminTab();
                 if (document.getElementById('tab-leaderboard').style.display === 'block') renderLeaderboardTab();
             }
@@ -2701,11 +2714,106 @@ function unlockAllUsers() {
       
 
 
+  
+ 
+        function renderChatTab() {
+            const box = document.getElementById('tab-chat');
+            if (!box || !currentSession) return;
+            if (!cloudState.adminChannel) cloudState.adminChannel = [];
+            if (!cloudState.privateChats) cloudState.privateChats = {};
+            const isUser = currentSession.role === 'user';
+            if (!isUser || !window.chatSubTab) window.chatSubTab = 'board';
+
+            const tabsHtml = isUser ? `<div style="display:flex; gap:6px; margin-bottom:10px;">
+                <button class="role-btn ${window.chatSubTab==='board'?'btn-gold':'btn-gray'}" style="margin:0;" onclick="window.chatSubTab='board'; renderChatTab();">📢 Объявления</button>
+                <button class="role-btn ${window.chatSubTab==='dm'?'btn-gold':'btn-gray'}" style="margin:0;" onclick="window.chatSubTab='dm'; renderChatTab();">💬 Личные чаты</button>
+            </div>` : '';
+
+            if (window.chatSubTab === 'board' || !isUser) {
+                const msgs = cloudState.adminChannel.map(m => `<div class="sub-card" style="font-size:13px;">
+                    <div style="display:flex; justify-content:space-between; color:var(--accent-gold); font-size:11px; margin-bottom:3px;">
+                        <b>${m.author}</b><span>${m.time}</span>
+                    </div>
+                    <div>${m.text}</div>
+                </div>`).join('') || '<p style="color:var(--text-muted); font-size:13px;">Объявлений от Админов пока нет.</p>';
+
+                const formHtml = !isUser ? `<div style="display:flex; gap:6px; margin-top:10px;">
+                    <input type="text" id="board-msg-input" class="text-input" style="margin:0; text-align:left;" placeholder="Написать объявление всем..." onkeydown="if(event.key==='Enter') sendBoardMsg()">
+                    <button class="role-btn btn-gold btn-sm" style="margin:0; padding:0 14px;" onclick="sendBoardMsg()">➤</button>
+                </div>` : '<div style="font-size:11px; color:var(--text-muted); margin-top:8px;">Сюда пишут только Админы разделов и Государство.</div>';
+
+                box.innerHTML = tabsHtml + `<div class="card-box"><h3 style="margin-top:0;">📢 Доска объявлений</h3>
+                    <div style="max-height:330px; overflow-y:auto;">${msgs}</div>${formHtml}
+                </div>`;
+            } else {
+                const others = Object.entries(cloudState.users).filter(([id]) => id !== currentSession.id);
+                if (!others.length) { box.innerHTML = tabsHtml + '<div class="card-box">Пока нет других игроков для переписки.</div>'; return; }
+                if (!window.chatPeerId || !cloudState.users[window.chatPeerId]) window.chatPeerId = others[0][0];
+                const peerOpts = others.map(([id, p]) => `<option value="${id}" ${id===window.chatPeerId?'selected':''}>${p.avatar} ${p.name}</option>`).join('');
+                const roomKey = [currentSession.id, window.chatPeerId].sort().join('__');
+                const history = cloudState.privateChats[roomKey] || [];
+                const dmHtml = history.map(m => {
+                    const isMe = m.from === currentSession.id;
+                    return `<div class="sub-card" style="font-size:13px; border-color:${isMe ? '#22c55e' : 'var(--border-color)'};">
+                        <div style="display:flex; justify-content:space-between; font-size:11px; color:${isMe ? '#22c55e' : 'var(--accent-gold)'}; margin-bottom:2px;">
+                            <b>${m.fromName}</b><span>${m.time}</span>
+                        </div>
+                        <div>${m.text}</div>
+                    </div>`;
+                }).join('') || '<p style="color:var(--text-muted); font-size:13px;">Начните диалог с этим человеком!</p>';
+
+                box.innerHTML = tabsHtml + `<div class="card-box"><h3 style="margin-top:0;">💬 Личный чат (игрок ↔ игрок)</h3>
+                    <select class="select-input" onchange="window.chatPeerId=this.value; renderChatTab();">${peerOpts}</select>
+                    <div style="max-height:300px; overflow-y:auto; margin:8px 0;">${dmHtml}</div>
+                    <div style="display:flex; gap:6px;">
+                        <input type="text" id="dm-msg-input" class="text-input" style="margin:0; text-align:left;" placeholder="Сообщение игроку..." onkeydown="if(event.key==='Enter') sendDirectMsg()">
+                        <button class="role-btn btn-green btn-sm" style="margin:0; padding:0 14px;" onclick="sendDirectMsg()">➤</button>
+                    </div>
+                </div>`;
+            }
+        }
+
+        function sendBoardMsg() {
+            if (!currentSession || currentSession.role === 'user') return;
+            const inp = document.getElementById('board-msg-input');
+            const text = (inp ? inp.value : '').trim();
+            if (!text) return;
+            if (!cloudState.adminChannel) cloudState.adminChannel = [];
+            const secNames = { casino: 'Казино', bank: 'Банка', work: 'Работы', food: 'Магазина еды' };
+            const author = currentSession.role === 'gov' ? '🏛️ Государство' : `👑 Админ ${secNames[currentSector] || ''}`;
+            const time = new Date().toLocaleTimeString('ru-RU', { hour: '2-digit', minute: '2-digit' });
+            cloudState.adminChannel.push({ author, text, time });
+            if (cloudState.adminChannel.length > 150) cloudState.adminChannel = cloudState.adminChannel.slice(-150);
+            inp.value = '';
+            saveCloudData();
+            renderChatTab();
+        }
+
+        function sendDirectMsg() {
+            if (!currentSession || currentSession.role !== 'user' || !window.chatPeerId) return;
+            const inp = document.getElementById('dm-msg-input');
+            const text = (inp ? inp.value : '').trim();
+            if (!text) return;
+            const me = cloudState.users[currentSession.id];
+            if (!me) return;
+            if (!cloudState.privateChats) cloudState.privateChats = {};
+            const roomKey = [currentSession.id, window.chatPeerId].sort().join('__');
+            if (!cloudState.privateChats[roomKey]) cloudState.privateChats[roomKey] = [];
+            const time = new Date().toLocaleTimeString('ru-RU', { hour: '2-digit', minute: '2-digit' });
+            cloudState.privateChats[roomKey].push({ from: currentSession.id, fromName: `${me.avatar} ${me.name}`, text, time });
+            if (cloudState.privateChats[roomKey].length > 60) cloudState.privateChats[roomKey] = cloudState.privateChats[roomKey].slice(-60);
+            inp.value = '';
+            saveCloudData();
+            renderChatTab();
+        }
 
 
 
 
-        function approvePassReset(id) {
+
+        
+
+          function approvePassReset(id) {
             const idx = cloudState.passResets.findIndex(x => x.id === id);
             if (idx === -1) return;
             const r = cloudState.passResets[idx];
