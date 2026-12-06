@@ -762,6 +762,7 @@
 
 
         async function syncFromCloud() {
+          if (isGameAnimating || isSaving) return false;
             try {
                 const res = await fetch(`${SUPABASE_URL}/rest/v1/casino_state?id=eq.1&select=data`, {
                     cache: "no-store",
