@@ -1,0 +1,2462 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Игровой Портал — Версия 1.1</title>
+    <style>
+        :root {
+            --bg-main: #0f172a;
+            --bg-card: #1e293b;
+            --bg-input: #0f172a;
+            --text-main: #ffffff;
+            --text-muted: #94a3b8;
+            --border-color: #334155;
+            --accent-gold: #fbbf24;
+            --accent-green: #22c55e;
+            --accent-red: #ef4444;
+        }
+        body.light-theme {
+            --bg-main: #f1f5f9;
+            --bg-card: #ffffff;
+            --bg-input: #e2e8f0;
+            --text-main: #0f172a;
+            --text-muted: #475569;
+            --border-color: #cbd5e1;
+        }
+        * { box-sizing: border-box; touch-action: manipulation; }
+        body {
+            background: var(--bg-main);
+            color: var(--text-main);
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0 0 60px 0;
+            text-align: center;
+        }
+        #loading-screen { padding-top: 100px; font-size: 20px; color: var(--accent-gold); font-weight: bold; }
+        .auth-box {
+            display: none;
+            background: var(--bg-card);
+            max-width: 420px;
+            margin: 30px auto;
+            padding: 22px;
+            border-radius: 16px;
+            border: 2px solid var(--accent-gold);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.4);
+        }
+        .portal-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            margin: 16px 0;
+        }
+        .portal-tile {
+            background: var(--bg-input);
+            border: 2px solid var(--border-color);
+            border-radius: 14px;
+            padding: 16px 10px;
+            cursor: pointer;
+        }
+        .portal-tile:hover { border-color: var(--accent-gold); }
+        .portal-tile-icon { font-size: 32px; margin-bottom: 6px; }
+        .portal-tile-title { font-weight: bold; font-size: 15px; }
+        .portal-badge {
+            display: inline-block;
+            background: #ef4444;
+            color: #fff;
+            font-size: 11px;
+            font-weight: bold;
+            padding: 2px 7px;
+            border-radius: 99px;
+            margin-top: 6px;
+        }
+        .role-btn {
+            display: block;
+            width: 100%;
+            padding: 12px;
+            margin: 9px 0;
+            font-size: 15px;
+            font-weight: bold;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+        }
+        .btn-green { background: #22c55e; color: #000; }
+        .btn-red { background: #ef4444; color: #fff; }
+        .btn-gold { background: #fbbf24; color: #000; }
+        .btn-blue { background: #3b82f6; color: #fff; }
+        .btn-purple { background: #a855f7; color: #fff; }
+        .btn-gray { background: #334155; color: #cbd5e1; border: 1px solid #64748b; }
+        .btn-sm { padding: 7px 11px; font-size: 13px; margin: 4px 2px; width: auto; display: inline-block; }
+        .text-input, .select-input {
+            width: 100%;
+            padding: 11px;
+            font-size: 15px;
+            font-weight: bold;
+            text-align: center;
+            border-radius: 10px;
+            border: 2px solid var(--border-color);
+            background: var(--bg-input);
+            color: var(--text-main);
+            margin: 6px 0;
+        }
+        .text-input:focus, .select-input:focus { outline: none; border-color: var(--accent-gold); }
+
+
+
+        .user-list-item {
+            background: var(--bg-input);
+            border: 1px solid var(--border-color);
+            padding: 11px 14px;
+            margin: 7px 0;
+            border-radius: 9px;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-weight: bold;
+        }
+        .user-list-item:hover { border-color: var(--accent-gold); }
+        #gov-corner-btn {
+            position: fixed;
+            bottom: 12px;
+            left: 12px;
+            z-index: 300;
+            background: rgba(30, 41, 59, 0.55);
+            color: #94a3b8;
+            border: 1px solid rgba(148, 163, 184, 0.25);
+            border-radius: 8px;
+            padding: 6px 10px;
+            font-size: 14px;
+            cursor: pointer;
+        }
+        #gov-corner-btn:hover { border-color: var(--accent-gold); color: var(--accent-gold); }
+        #app-screen { display: none; }
+        .navbar {
+            background: var(--bg-card);
+            border-bottom: 2px solid var(--accent-gold);
+            padding: 8px 12px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 8px;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        .nav-left { position: relative; display: flex; align-items: center; gap: 6px; }
+        .menu-trigger {
+            background: #334155;
+            color: #fff;
+            border: 1px solid var(--accent-gold);
+            padding: 8px 12px;
+            font-size: 14px;
+            font-weight: bold;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+        .dropdown-menu {
+            display: none;
+            position: absolute;
+            top: 42px;
+            left: 0;
+            background: var(--bg-card);
+            border: 2px solid var(--accent-gold);
+            border-radius: 10px;
+            width: 245px;
+            text-align: left;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.6);
+            overflow: hidden;
+            z-index: 150;
+        }
+        .dropdown-menu div {
+            padding: 11px 14px;
+            cursor: pointer;
+            border-bottom: 1px solid var(--border-color);
+            font-size: 14px;
+            font-weight: bold;
+        }
+        .dropdown-menu div:hover { background: #334155; color: var(--accent-gold); }
+        .dropdown-leader-btn {
+            background: rgba(251, 191, 36, 0.14);
+            color: var(--accent-gold);
+            font-size: 15px !important;
+            border-top: 2px solid var(--accent-gold);
+        }
+        .nav-right { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+        .balance-badge {
+            background: var(--bg-input);
+            border: 2px solid #22c55e;
+            padding: 5px 10px;
+            border-radius: 8px;
+            font-weight: bold;
+            font-size: 14px;
+            color: #22c55e;
+        }
+        .top-icon-btn {
+            background: #334155;
+            color: #fff;
+            border: 1px solid #64748b;
+            padding: 6px 9px;
+            border-radius: 7px;
+            font-size: 13px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+        .access-banner {
+            background: var(--bg-card);
+            border-bottom: 1px solid var(--border-color);
+            padding: 7px 12px;
+            font-size: 12px;
+            color: var(--accent-gold);
+        }
+        .log-banner {
+            background: var(--bg-card);
+            border: 1px solid #38bdf8;
+            color: #38bdf8;
+            padding: 9px 12px;
+            border-radius: 10px;
+            max-width: 480px;
+            margin: 12px auto 0 auto;
+            font-size: 13px;
+            font-weight: bold;
+        }
+        .tab-content { display: none; max-width: 480px; margin: 16px auto; padding: 0 12px; }
+        .card-box {
+            background: var(--bg-card);
+            padding: 18px;
+            border-radius: 16px;
+            border: 1px solid var(--border-color);
+            box-shadow: 0 6px 16px rgba(0,0,0,0.28);
+            margin-bottom: 14px;
+            text-align: center;
+        }
+        .sub-card {
+            background: var(--bg-input);
+            border: 1px solid var(--border-color);
+            border-radius: 10px;
+            padding: 12px;
+            margin: 8px 0;
+            text-align: left;
+        }
+        .wheel-box { position: relative; width: 200px; height: 200px; margin: 0 auto; }
+        .pointer { font-size: 26px; color: var(--accent-gold); margin-bottom: -10px; position: relative; z-index: 2; }
+        .wheel-circle {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            border: 5px solid var(--accent-gold);
+            transition: transform 2.4s cubic-bezier(0.2, 0.8, 0.3, 1);
+            will-change: transform;
+        }
+        #main-wheel { background: conic-gradient(#22c55e 0deg 180deg, #ef4444 180deg 360deg); }
+        #daily-wheel { background: conic-gradient(#3b82f6 0deg 108deg, #22c55e 108deg 216deg, #a855f7 216deg 324deg, #fbbf24 324deg 360deg); }
+        #super-wheel { background: conic-gradient(#06b6d4 0deg 108deg, #10b981 108deg 216deg, #f43f5e 216deg 324deg, #fbbf24 324deg 360deg); }
+        .dice-container { display: flex; gap: 18px; justify-content: center; margin: 16px 0; }
+        .die {
+            width: 72px;
+            height: 72px;
+            background: #fff;
+            color: #0f172a;
+            font-size: 56px;
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 3px solid var(--accent-gold);
+        }
+        .shake { transform: scale(1.1) rotate(12deg); }
+        .main-btn {
+            background: var(--accent-gold);
+            color: #000;
+            border: none;
+            padding: 13px 16px;
+            font-size: 15px;
+            font-weight: bold;
+            border-radius: 10px;
+            cursor: pointer;
+            width: 100%;
+            margin-top: 10px;
+        }
+        .main-btn:disabled { background: #475569; color: #94a3b8; cursor: not-allowed; }
+        .rank-bar-bg { width: 100%; height: 10px; background: #334155; border-radius: 99px; overflow: hidden; margin-top: 6px; }
+        .rank-bar-fill { height: 100%; background: linear-gradient(90deg, #fbbf24, #22c55e); transition: width 0.3s; }
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,0.82);
+            z-index: 250;
+            align-items: center;
+            justify-content: center;
+            padding: 14px;
+            overflow-y: auto;
+        }
+        .modal-card {
+            background: var(--bg-card);
+            border: 2px solid var(--accent-gold);
+            border-radius: 16px;
+            padding: 20px;
+            max-width: 410px;
+            width: 100%;
+            max-height: 90vh;
+            overflow-y: auto;
+            text-align: center;
+        }
+        .history-item { font-size: 12px; text-align: left; padding: 7px 9px; border-bottom: 1px solid var(--border-color); color: var(--text-muted); }
+        .gray-zone-card { opacity: 0.55; filter: grayscale(0.85); }
+        .pill-tabs { display: flex; gap: 6px; flex-wrap: wrap; justify-content: center; margin-bottom: 10px; }
+        .pill-btn {
+            background: var(--bg-input);
+            color: var(--text-main);
+            border: 1px solid var(--border-color);
+            padding: 7px 11px;
+            border-radius: 8px;
+            font-size: 13px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+        .pill-btn.active { background: var(--accent-gold); color: #000; border-color: var(--accent-gold); }
+    </style>
+</head>
+
+
+
+<body>
+
+    <div id="loading-screen">⏳ Подключение к облаку портала...</div>
+
+    <button id="gov-corner-btn" onclick="handleGovCornerClick()">🏛️</button>
+
+    <div id="welcome-screen" class="auth-box">
+        <div style="font-size: 46px; margin-bottom: 8px;">✨🌐✨</div>
+        <h2 style="margin: 6px 0;">Добро пожаловать в портал!</h2>
+        <div style="display:inline-block; background:#fbbf24; color:#000; font-weight:bold; padding:4px 12px; border-radius:99px; font-size:13px; margin-bottom:12px;">Версия 1.1</div>
+        <p style="color: var(--text-muted); font-size: 14px;">Единая экосистема: Казино, Банк, Работа и Магазин еды с общим аккаунтом и живой экономикой.</p>
+        <button class="role-btn btn-gold" onclick="openPortalHub()">🚀 Войти в портал</button>
+    </div>
+
+    <div id="hub-screen" class="auth-box">
+        <h3 style="margin-top:0;">🌐 Главное меню портала <span style="font-size:12px; color:#fbbf24;">v1.1</span></h3>
+        <p style="color: var(--text-muted); font-size: 13px; margin-top:-6px;">Выбери, куда хочешь зайти:</p>
+        <div class="portal-grid">
+            <div class="portal-tile" onclick="selectSector('casino')">
+                <div class="portal-tile-icon">🎰</div>
+                <div class="portal-tile-title">Новогоднее Казино</div>
+                <div id="hub-casino-badge"></div>
+            </div>
+            <div class="portal-tile" onclick="selectSector('bank')">
+                <div class="portal-tile-icon">🏦</div>
+                <div class="portal-tile-title">Банк</div>
+                <div id="hub-bank-badge"></div>
+            </div>
+            <div class="portal-tile" onclick="selectSector('work')">
+                <div class="portal-tile-icon">💼</div>
+                <div class="portal-tile-title">Работа</div>
+                <div id="hub-work-badge"></div>
+            </div>
+            <div class="portal-tile" onclick="selectSector('food')">
+                <div class="portal-tile-icon">🛒</div>
+                <div class="portal-tile-title">Магазин еды</div>
+                <div id="hub-food-badge"></div>
+            </div>
+        </div>
+        <button class="role-btn btn-gray" onclick="showAuthScreen('welcome-screen')">⬅️ На заставку</button>
+    </div>
+
+    <div id="role-screen" class="auth-box">
+        <h2 id="sector-role-title" style="margin-top:0;">🎰 Новогоднее Казино</h2>
+        <p style="color: var(--text-muted);">Выбери способ входа:</p>
+        <button class="role-btn btn-green" onclick="showAuthScreen('user-menu-screen')">👤 Войти как Пользователь</button>
+        <button class="role-btn btn-red" onclick="openSectorAdminLogin()">👑 Войти как Админ</button>
+        <button class="role-btn btn-gray" onclick="openPortalHub()">⬅️ К выбору раздела</button>
+    </div>
+
+    <div id="user-menu-screen" class="auth-box">
+        <h3>👤 Вход для игрока</h3>
+        <button class="role-btn btn-gold" onclick="showAuthScreen('create-acc-screen')">➕ Создать аккаунт</button>
+        <button class="role-btn btn-green" onclick="openAccountList()">🔑 Войти в аккаунт</button>
+        <button class="role-btn btn-gray" onclick="showAuthScreen('role-screen')">⬅️ Назад</button>
+    </div>
+
+    <div id="create-acc-screen" class="auth-box">
+        <h3>✨ Новый аккаунт</h3>
+        <input type="text" id="reg-name" class="text-input" placeholder="Придумай имя (например, Коля)">
+        <input type="password" id="reg-pass" class="text-input" inputmode="numeric" maxlength="4" placeholder="Пароль (2–4 цифры или пусто)">
+        <p style="font-size: 12px; color: var(--text-muted);">Бонус новичка: <b>20$</b>, <b>10 бонусных баллов</b> и <b>48 часов</b> бесплатной игры!</p>
+        <button class="role-btn btn-green" onclick="registerUser()">Создать и начать</button>
+        <button class="role-btn btn-gray" onclick="showAuthScreen('user-menu-screen')">⬅️ Назад</button>
+        <div id="reg-error" style="color: #ef4444; font-size: 13px; margin-top: 8px;"></div>
+    </div>
+
+
+
+    <div id="login-list-screen" class="auth-box">
+        <h3>🔑 Выбери свой аккаунт</h3>
+        <div id="users-list-container" style="max-height: 250px; overflow-y: auto; margin: 10px 0;"></div>
+        <div id="user-pass-prompt" style="display: none; border-top: 1px solid var(--border-color); padding-top: 10px;">
+            <p id="prompt-user-name" style="margin: 5px 0; font-weight: bold;"></p>
+            <input type="password" id="login-user-pass" class="text-input" inputmode="numeric" maxlength="4" placeholder="Введи цифровой пароль">
+            <button class="role-btn btn-green" onclick="confirmUserLogin()">Войти</button>
+            <button class="role-btn btn-gray btn-sm" onclick="requestPasswordReset()">🆘 Забыл пароль — запрос в Государство</button>
+            <div id="login-user-err" style="color: #ef4444; font-size: 13px; margin-top:6px;"></div>
+        </div>
+        <button class="role-btn btn-gray" onclick="showAuthScreen('user-menu-screen')">⬅️ Назад</button>
+    </div>
+
+    <div id="admin-login-screen" class="auth-box">
+        <h3 id="admin-login-title">👑 Вход для Админа</h3>
+        <input type="password" id="admin-pass-input" class="text-input" inputmode="numeric" placeholder="Введи секретный пароль">
+        <button class="role-btn btn-red" onclick="loginAdmin()">Войти в пульт</button>
+        <button class="role-btn btn-gray" onclick="showAuthScreen('role-screen')">⬅️ Назад</button>
+        <div id="admin-login-err" style="color: #ef4444; font-size: 13px; margin-top: 8px;"></div>
+    </div>
+
+    <div id="gov-login-screen" class="auth-box">
+        <h3>🏛️ Вход в Государство</h3>
+        <p style="font-size:12px; color:var(--text-muted);">Высший уровень управления порталом</p>
+        <input type="password" id="gov-pass-input" class="text-input" inputmode="numeric" placeholder="Введи код Государства">
+        <button class="role-btn btn-gold" onclick="loginGov()">Войти в Государство</button>
+        <button class="role-btn btn-gray" onclick="openPortalHub()">⬅️ Отмена</button>
+        <div id="gov-login-err" style="color: #ef4444; font-size: 13px; margin-top: 8px;"></div>
+    </div>
+
+    <div id="pass-modal-overlay" class="modal-overlay">
+        <div class="modal-card">
+            <h3>🎫 Нужен дневной пропуск (30$)</h3>
+            <p style="font-size: 13px; color: var(--text-muted);">
+                Бесплатные 48 часов новичка закончились. Оплати единый пропуск на <b>24 часа</b> за <b>30$</b> (действует в Казино и Банке; в Работе и Еде не нужен).
+            </p>
+            <button class="role-btn btn-green" onclick="buyDailyPass()">✅ Оплатить 30$ на 24 часа</button>
+            <button class="role-btn btn-gray" onclick="closeModal('pass-modal-overlay')">Отмена</button>
+            <div id="pass-modal-err" style="color: #ef4444; font-size: 13px; margin-top: 8px;"></div>
+        </div>
+    </div>
+
+    <div id="subs-modal-overlay" class="modal-overlay">
+        <div class="modal-card">
+            <h3>👑 Витрина подписок портала</h3>
+            <p style="font-size: 12px; color: var(--text-muted);">Оплата списывается со счёта активного раздела или Счёта Банка</p>
+            <div id="subs-shop-list"></div>
+            <button class="role-btn btn-gray" onclick="closeModal('subs-modal-overlay')">Закрыть</button>
+        </div>
+    </div>
+
+    <div id="support-modal-overlay" class="modal-overlay">
+        <div class="modal-card">
+            <h3>🆘 Поддержка и жалобы</h3>
+            <p style="font-size: 12px; color: var(--text-muted);">Обращение отправляется от твоего имени выбранному руководителю</p>
+            <select id="support-target" class="select-input">
+                <option value="casino">🎰 В Казино (Админу Казино)</option>
+                <option value="bank">🏦 В Банк (Админу Банка)</option>
+                <option value="work">💼 В Работу (Админу Работы)</option>
+                <option value="food">🛒 В Магазин еды (Админу кухни)</option>
+                <option value="gov">🏛️ В Государство (Высший арбитраж)</option>
+            </select>
+            <input type="text" id="support-text" class="text-input" placeholder="Напиши жалобу или вопрос...">
+            <button class="role-btn btn-gold" onclick="sendSupportTicket()">📨 Отправить обращение</button>
+            <div id="my-tickets-list" style="margin-top:10px; max-height:160px; overflow-y:auto;"></div>
+            <button class="role-btn btn-gray" onclick="closeModal('support-modal-overlay')">Закрыть</button>
+        </div>
+    </div>
+
+    <div id="review-modal-overlay" class="modal-overlay">
+        <div class="modal-card">
+            <h3 id="review-modal-title">⭐ Оцените работу раздела</h3>
+            <p style="font-size: 13px; color: var(--text-muted);">Твоя оценка попадёт в общую статистику Государства</p>
+            <select id="review-target" class="select-input">
+                <option value="casino">🎰 Новогоднее Казино</option>
+                <option value="bank">🏦 Банк</option>
+                <option value="work">💼 Работа</option>
+                <option value="food">🛒 Магазин еды</option>
+                <option value="gov">🏛️ Государство (портал в целом)</option>
+            </select>
+            <select id="review-stars" class="select-input">
+                <option value="5">⭐⭐⭐⭐⭐ (5 — Отлично)</option>
+                <option value="4">⭐⭐⭐⭐ (4 — Хорошо)</option>
+                <option value="3">⭐⭐⭐ (3 — Нормально)</option>
+                <option value="2">⭐⭐ (2 — Плохо)</option>
+                <option value="1">⭐ (1 — Ужасно)</option>
+            </select>
+            <input type="text" id="review-comment" class="text-input" placeholder="Короткий отзыв (необязательно)">
+            <button class="role-btn btn-green" onclick="submitReview()">✅ Отправить оценку</button>
+            <button class="role-btn btn-gray" onclick="closeModal('review-modal-overlay')">Позже</button>
+        </div>
+    </div>
+
+
+    <div id="app-screen">
+        <div class="navbar">
+            <div class="nav-left">
+                <button class="menu-trigger" onclick="toggleDropdown()">☰ <span id="current-tab-name">Раздел</span> ▼</button>
+                <div class="dropdown-menu" id="nav-dropdown">
+                    <div id="sector-menu-items"></div>
+                    <div onclick="switchTab('wallets', '💳 Мои 4 счёта и переводы')">💳 Мои 4 счёта и переводы</div>
+                    <div id="menu-players-item" onclick="switchTab('players', '👥 Игроки и балансы')">👥 Игроки и балансы</div>
+                    <div onclick="switchTab('settings', '⚙️ Настройки аккаунта')">⚙️ Настройки аккаунта</div>
+                    <div onclick="switchTab('history', '📜 История событий')">📜 История событий</div>
+                    <div id="admin-menu-item" style="display: none; color: #ef4444;" onclick="switchTab('admin', '👑 Пульт управления')">👑 Пульт управления</div>
+                    <div class="dropdown-leader-btn" onclick="switchTab('leaderboard', '🏆 Таблица лидеров')">🏆 Таблица лидеров</div>
+                </div>
+            </div>
+
+            <div class="nav-right">
+                <div style="text-align: right; font-size: 12px;">
+                    <div id="nav-username" style="font-weight: bold;">Игрок</div>
+                    <div id="nav-rank-label" style="color: var(--accent-gold); font-size: 11px;"></div>
+                </div>
+                <div class="balance-badge" id="nav-balance-box"><span id="nav-balance">0</span>$</div>
+                <button id="top-subs-btn" class="top-icon-btn" onclick="openSubsModal()">👑</button>
+                <button id="top-supp-btn" class="top-icon-btn" onclick="openSupportModal()">🆘</button>
+                <button class="top-icon-btn" onclick="openReviewModal()">⭐</button>
+                <button class="top-icon-btn" onclick="exitCurrentRole()">Выйти</button>
+            </div>
+        </div>
+
+        <div class="access-banner" id="access-timer-bar">Загрузка статуса...</div>
+        <div class="log-banner" id="global-log">Добро пожаловать в портал!</div>
+
+        <div id="tab-sector" class="tab-content" style="display: block;"></div>
+        <div id="tab-wallets" class="tab-content"></div>
+        <div id="tab-players" class="tab-content">
+            <div class="card-box">
+                <h3 style="margin-top:0;">👥 Игроки портала</h3>
+                <div id="players-profiles-list"></div>
+            </div>
+        </div>
+        <div id="tab-settings" class="tab-content"></div>
+        <div id="tab-history" class="tab-content">
+            <div class="card-box">
+                <h3 style="margin-top:0;">📜 История событий</h3>
+                <div id="history-container"></div>
+            </div>
+        </div>
+        <div id="tab-admin" class="tab-content"></div>
+        <div id="tab-leaderboard" class="tab-content"></div>
+    </div>
+
+
+
+    <script>
+        const SUPABASE_URL = "https://supabase.co";
+        const SUPABASE_KEY = "sb_publishable_TJJXH4wSnd4Y_ZdR9zlkDw_1ER98jPS";
+
+        const ROLE_PASSWORDS = {
+            casino: "2014",
+            bank: "7138",
+            work: "3518",
+            food: "2014",
+            gov: "20272027"
+        };
+
+        const DICE_FACES = ['⚀', '⚁', '⚂', '⚃', '⚄', '⚅'];
+        const AVATARS = ['🎅', '😎', '👑', '🦊', '🐺', '🚀', '💎', '🔥', '🐱', '🤖', '🦁', '🐼', '⚡', '🍀', '🎯'];
+
+        const RANKS_DATA = {
+            casino: [
+                { name: '🎲 Новичок стола', min: 0 },
+                { name: '🃏 Любитель фишек', min: 30 },
+                { name: '🎯 Игрок', min: 80 },
+                { name: '🍀 Везунчик', min: 150 },
+                { name: '🔥 Азартный профи', min: 250 },
+                { name: '💎 Хайроллер', min: 400 },
+                { name: '🎩 Мастер рулетки', min: 600 },
+                { name: '🏆 Барон удачи', min: 850 },
+                { name: '👑 Король Казино', min: 1200 },
+                { name: '🌟 Легенда Джекпота', min: 1700 }
+            ],
+            bank: [
+                { name: '🪙 Вкладчик', min: 0 },
+                { name: '💳 Клиент Банка', min: 30 },
+                { name: '📊 Сберегатель', min: 80 },
+                { name: '📈 Трейдер', min: 150 },
+                { name: '💼 Финансист', min: 250 },
+                { name: '🏅 Инвестор', min: 400 },
+                { name: '💎 Акционер', min: 600 },
+                { name: '🏛️ Магнат', min: 850 },
+                { name: '👑 Олигарх', min: 1200 },
+                { name: '🌐 Президент Банка', min: 1700 }
+            ],
+            work: [
+                { name: '🧹 Стажёр', min: 0 },
+                { name: '🧤 Помощник', min: 25 },
+                { name: '🛠️ Исполнитель', min: 60 },
+                { name: '📦 Специалист', min: 110 },
+                { name: '⚡ Мастер чистоты', min: 180 },
+                { name: '🏅 Профессионал', min: 270 },
+                { name: '👷 Бригадир', min: 380 },
+                { name: '📋 Управляющий', min: 520 },
+                { name: '🏆 Шеф-мастер', min: 700 },
+                { name: '👑 Президент Труда', min: 950 }
+            ],
+            food: [
+                { name: '🥪 Гость кухни', min: 0 },
+                { name: '☕ Посетитель', min: 20 },
+                { name: '🍽️ Любитель вкуса', min: 50 },
+                { name: '🥗 Постоянный клиент', min: 100 },
+                { name: '🍕 Ценитель', min: 170 },
+                { name: '🍰 Гурман', min: 260 },
+                { name: '👨‍🍳 Дегустатор', min: 370 },
+                { name: '🥂 Ресторанный критик', min: 500 },
+                { name: '💎 Амбассадор кухни', min: 680 },
+                { name: '👑 Король Гурманов', min: 900 }
+            ]
+        };
+
+        const SUB_CATALOG = {
+            plus: { name: '⭐ Казино Плюс', price: 50, hours: 24, sector: 'casino', desc: '5 беспл. кубиков, дубль 18$, +10% колёса, кэшбэк 20%, без сбора 30$' },
+            plus2: { name: '💎 Казино Плюс 2.0', price: 120, hours: 24, sector: 'casino', desc: '8 беспл. кубиков, дубль 20$, +15% колёса, кэшбэк 25%, без сбора 30$' },
+            prem: { name: '👑 Казино Премиум', price: 180, hours: 24, sector: 'casino', desc: '10 беспл. кубиков, дубль 22$, +20% колёса, кэшбэк 25%, без сбора 30$' },
+            bankVip: { name: '💳 Банк VIP', price: 80, hours: 48, sector: 'bank', desc: 'Налог на переводы 5%, комиссия акций 2%, +5% к вкладам, без сбора 30$' },
+            workPro: { name: '⚡ Профи-Работник', price: 60, hours: 48, sector: 'work', desc: 'Зарплата 100% без 10% налога и ранний доступ к делам на 10 мин' },
+            foodGourmet: { name: '🍽️ Гурман Плюс', price: 50, hours: 48, sector: 'food', desc: 'Скидка 15% на всё меню и кэшбэк 15% бонусными баллами' }
+        };
+
+
+
+
+        let cloudState = {
+            bank: 0,
+            banks: { casino: 0, bank: 0, work: 0, food: 0, gov: 1000 },
+            taxHoliday: false,
+            hideLeaderboard: false,
+            sectorLocks: { casino: false, bank: false, work: false, food: false },
+            users: {},
+            history: [],
+            deposits: [],
+            loans: [],
+            stocks: [
+                { id: 'stk_portal', name: '🌐 Игровой портал', basePrice: 2, kCasino: 0.05, kBank: 0.35, kWork: 0.20, kDemand: 0.10, grayZone: false }
+            ],
+            workObjects: [{ id: 'obj_moz89', title: '🏠 Можайское шоссе, 89 — Квартира 58' }],
+            workTasks: [],
+            foodObjects: [{ id: 'fobj_moz89', title: '🏠 Можайское шоссе, 89 — Квартира 58' }],
+            foodMenu: [],
+            foodOrders: [],
+            foodDiscounts: [],
+            lotteries: [],
+            requests: [],
+            tickets: [],
+            reviews: [],
+            securityAlerts: [],
+            passResets: [],
+            casinoHourlyGames: []
+        };
+
+        let currentSector = 'casino';
+        let currentSession = null;
+        let selectedUserIdForLogin = null;
+        let wheelDeg = 0;
+        let bonusDeg = 0;
+        let isSaving = false;
+        let isCloudReady = false;
+        let actionCounterForReview = 0;
+        let activeSubView = 'main';
+        let activeLeaderTab = 'casino';
+        let activeFoodObj = 'fobj_moz89';
+        let activeFoodMeal = 'breakfast';
+        let activeWorkObj = 'obj_moz89';
+
+        // Уникальный ID устройства для анти-взлома
+        let LOCAL_DEVICE_ID = localStorage.getItem('portal_device_id');
+        if (!LOCAL_DEVICE_ID) {
+            LOCAL_DEVICE_ID = '#' + Math.random().toString(36).substring(2, 6).toUpperCase();
+            localStorage.setItem('portal_device_id', LOCAL_DEVICE_ID);
+        }
+        let DEVICE_OWNERS = JSON.parse(localStorage.getItem('portal_device_owners') || '{}');
+
+        if (localStorage.getItem('portal_theme') === 'light') {
+            document.body.classList.add('light-theme');
+        }
+
+        function ensurePortalDefaults() {
+            if (!cloudState.banks) {
+                cloudState.banks = { casino: cloudState.bank || 0, bank: 0, work: 0, food: 0, gov: 1000 };
+            }
+            if (typeof cloudState.banks.casino !== 'number') cloudState.banks.casino = cloudState.bank || 0;
+            ['bank', 'work', 'food'].forEach(k => { if (typeof cloudState.banks[k] !== 'number') cloudState.banks[k] = 0; });
+            if (typeof cloudState.banks.gov !== 'number') cloudState.banks.gov = 1000;
+            cloudState.bank = cloudState.banks.casino;
+
+            if (!cloudState.sectorLocks) cloudState.sectorLocks = { casino: false, bank: false, work: false, food: false };
+            if (!Array.isArray(cloudState.deposits)) cloudState.deposits = [];
+            if (!Array.isArray(cloudState.loans)) cloudState.loans = [];
+            if (!Array.isArray(cloudState.stocks) || cloudState.stocks.length === 0) {
+                cloudState.stocks = [{ id: 'stk_portal', name: '🌐 Игровой портал', basePrice: 2, kCasino: 0.05, kBank: 0.35, kWork: 0.20, kDemand: 0.10, grayZone: false }];
+            }
+            if (!Array.isArray(cloudState.workObjects) || cloudState.workObjects.length === 0) {
+                cloudState.workObjects = [{ id: 'obj_moz89', title: '🏠 Можайское шоссе, 89 — Квартира 58' }];
+            }
+            if (!Array.isArray(cloudState.workTasks)) cloudState.workTasks = [];
+            if (!Array.isArray(cloudState.foodObjects) || cloudState.foodObjects.length === 0) {
+                cloudState.foodObjects = [{ id: 'fobj_moz89', title: '🏠 Можайское шоссе, 89 — Квартира 58' }];
+            }
+            if (!Array.isArray(cloudState.foodMenu)) cloudState.foodMenu = [];
+            if (!Array.isArray(cloudState.foodOrders)) cloudState.foodOrders = [];
+            if (!Array.isArray(cloudState.foodDiscounts)) cloudState.foodDiscounts = [];
+            if (!Array.isArray(cloudState.lotteries)) cloudState.lotteries = [];
+            if (!Array.isArray(cloudState.requests)) cloudState.requests = [];
+            if (!Array.isArray(cloudState.tickets)) cloudState.tickets = [];
+            if (!Array.isArray(cloudState.reviews)) cloudState.reviews = [];
+            if (!Array.isArray(cloudState.securityAlerts)) cloudState.securityAlerts = [];
+            if (!Array.isArray(cloudState.passResets)) cloudState.passResets = [];
+            if (!Array.isArray(cloudState.casinoHourlyGames)) cloudState.casinoHourlyGames = [];
+
+            const now = Date.now();
+            Object.entries(cloudState.users).forEach(([uid, u]) => {
+                if (!u.wallets) {
+                    u.wallets = { casino: u.bal || 0, bank: 0, work: 0, food: 0 };
+                }
+                u.bal = u.wallets.casino;
+                if (typeof u.foodPoints !== 'number') u.foodPoints = 10;
+                if (!u.avatar) u.avatar = '🎅';
+                if (!u.subs) {
+                    u.subs = {};
+                    if (u.subType && u.subType !== 'none' && u.subUntil > now) {
+                        u.subs[u.subType] = u.subUntil;
+                    }
+                }
+                if (!u.ranks) {
+                    u.ranks = {
+                        casino: { pts: (u.games || 0) * 5, lastAct: now },
+                        bank: { pts: 0, lastAct: now },
+                        work: { pts: 0, lastAct: now },
+                        food: { pts: 0, lastAct: now }
+                    };
+                }
+                ['casino', 'bank', 'work', 'food'].forEach(sec => {
+                    if (!u.ranks[sec]) u.ranks[sec] = { pts: 0, lastAct: now };
+                    // Проверка неактивности 7 дней -> снижение на 1 звание
+                    if (u.ranks[sec].lastAct && (now - u.ranks[sec].lastAct > 604800000)) {
+                        const curLvl = getRankInfo(sec, u.ranks[sec].pts).level;
+                        if (curLvl > 1) {
+                            u.ranks[sec].pts = RANKS_DATA[sec][curLvl - 2].min;
+                        }
+                        u.ranks[sec].lastAct = now;
+                    }
+                });
+                if (!u.locks) u.locks = { casino: false, bank: false, work: false, food: false };
+                if (typeof u.hideLists !== 'boolean') u.hideLists = false;
+                if (!u.portfolio) u.portfolio = {};
+                if (typeof u.minSeriesBet !== 'number') u.minSeriesBet = 0;
+            });
+
+            // Автосброс просроченных заданий в Работе
+            cloudState.workTasks.forEach(t => {
+                if (t.status === 'taken' && t.deadline && now > t.deadline) {
+                    t.status = 'open';
+                    t.takenBy = null;
+                    t.deadline = 0;
+                }
+            });
+        }
+
+
+
+
+
+
+
+
+        async function syncFromCloud() {
+            try {
+                const res = await fetch(`${SUPABASE_URL}/rest/v1/casino_state?id=eq.1&select=data`, {
+                    cache: "no-store",
+                    headers: { "apikey": SUPABASE_KEY, "Authorization": `Bearer ${SUPABASE_KEY}` }
+                });
+                if (!res.ok) return false;
+                const rows = await res.json();
+                if (Array.isArray(rows) && rows.length > 0) {
+                    const d = rows[0].data || {};
+                    Object.assign(cloudState, d);
+                    ensurePortalDefaults();
+                    isCloudReady = true;
+                    return true;
+                }
+                return false;
+            } catch (e) { return false; }
+        }
+
+        async function loadCloudData(isInitial = false) {
+            if (isSaving) return;
+            const ok = await syncFromCloud();
+            if (ok) {
+                if (isInitial) {
+                    document.getElementById('loading-screen').style.display = 'none';
+                    showAuthScreen('welcome-screen');
+                }
+                updateHubBadges();
+                if (currentSession) refreshUI();
+            } else if (isInitial) {
+                document.getElementById('loading-screen').innerText = "❌ Ошибка сети. Обнови страницу (F5).";
+            }
+        }
+
+        async function saveCloudData() {
+            if (!isCloudReady) return;
+            isSaving = true;
+            cloudState.bank = cloudState.banks.casino;
+            Object.values(cloudState.users).forEach(u => { if (u.wallets) u.bal = u.wallets.casino; });
+            refreshUI();
+            try {
+                await fetch(`${SUPABASE_URL}/rest/v1/casino_state?id=eq.1`, {
+                    method: "PATCH",
+                    headers: {
+                        "apikey": SUPABASE_KEY,
+                        "Authorization": `Bearer ${SUPABASE_KEY}`,
+                        "Content-Type": "application/json",
+                        "Prefer": "return=minimal"
+                    },
+                    body: JSON.stringify({ data: cloudState })
+                });
+            } finally { isSaving = false; }
+        }
+
+        loadCloudData(true);
+        setInterval(() => { loadCloudData(false); }, 4000);
+
+        function addHistory(txt) {
+            const t = new Date().toLocaleTimeString('ru-RU', { hour: '2-digit', minute: '2-digit' });
+            cloudState.history.push(`[${t}] ${txt}`);
+            if (cloudState.history.length > 80) cloudState.history = cloudState.history.slice(-80);
+        }
+
+        function setLog(txt) {
+            const el = document.getElementById('global-log');
+            if (el) el.innerText = txt;
+        }
+
+        function triggerActionCounter(sectorName) {
+            if (!currentSession || currentSession.role !== 'user') return;
+            actionCounterForReview++;
+            if (actionCounterForReview >= 7) {
+                actionCounterForReview = 0;
+                openReviewModal(sectorName);
+            }
+        }
+
+        function hasSub(u, subKey) {
+            if (!u || !u.subs) return false;
+            return (u.subs[subKey] || 0) > Date.now();
+        }
+
+        function hasAnyCasinoSub(u) {
+            return hasSub(u, 'plus') || hasSub(u, 'plus2') || hasSub(u, 'prem');
+        }
+
+        function getBestCasinoSub(u) {
+            if (hasSub(u, 'prem')) return 'prem';
+            if (hasSub(u, 'plus2')) return 'plus2';
+            if (hasSub(u, 'plus')) return 'plus';
+            return 'none';
+        }
+
+        function getRankInfo(sector, pts) {
+            const list = RANKS_DATA[sector] || RANKS_DATA.casino;
+            let level = 1;
+            for (let i = 0; i < list.length; i++) {
+                if (pts >= list[i].min) level = i + 1;
+            }
+            const cur = list[level - 1];
+            const next = list[level] || null;
+            const pct = next ? Math.min(100, Math.round(((pts - cur.min) / (next.min - cur.min)) * 100)) : 100;
+            return { level, name: cur.name, pts, nextMin: next ? next.min : cur.min, pct };
+        }
+
+        function addRankPoints(u, sector, pts) {
+            if (!u || !u.ranks || !u.ranks[sector]) return;
+            u.ranks[sector].pts += pts;
+            u.ranks[sector].lastAct = Date.now();
+        }
+
+        function formatTimeLeft(ms) {
+            if (ms <= 0) return "Истекло";
+            const totalMin = Math.floor(ms / 60000);
+            return `${Math.floor(totalMin / 60)}ч ${totalMin % 60}м`;
+        }
+
+        function canUserActInSector(u, sector) {
+            if (sector === 'work' || sector === 'food') return true;
+            const now = Date.now();
+            if (hasAnyCasinoSub(u) || hasSub(u, 'bankVip')) return true;
+            if (u.trialUntil && now < u.trialUntil) return true;
+            if (u.dailyPassUntil && now < u.dailyPassUntil) return true;
+            return false;
+        }
+
+        function applyWinTax(winAmount) {
+            if (cloudState.taxHoliday || winAmount < 80) return { net: winAmount, tax: 0 };
+            const tax = Math.max(1, Math.round(winAmount * 0.05));
+            const tCas = Math.ceil(tax * 0.6);
+            const tBank = tax - tCas;
+            cloudState.banks.casino += tCas;
+            cloudState.banks.bank += tBank;
+            return { net: winAmount - tax, tax };
+        }
+
+        function applyTransferTax(amount, u) {
+            if (cloudState.taxHoliday) return { net: amount, tax: 0 };
+            const rate = hasSub(u, 'bankVip') ? 0.05 : 0.10;
+            const tax = Math.max(1, Math.round(amount * rate));
+            const tBank = Math.ceil(tax * 0.5);
+            const tCas = tax - tBank;
+            cloudState.banks.bank += tBank;
+            cloudState.banks.casino += tCas;
+            return { net: amount - tax, tax };
+        }
+
+
+
+
+
+
+
+
+        function showAuthScreen(id) {
+            document.querySelectorAll('.auth-box').forEach(el => el.style.display = 'none');
+            document.getElementById('app-screen').style.display = 'none';
+            document.getElementById(id).style.display = 'block';
+        }
+
+        function openPortalHub() {
+            updateHubBadges();
+            showAuthScreen('hub-screen');
+        }
+
+        function updateHubBadges() {
+            const openTasks = cloudState.workTasks.filter(t => t.status === 'open').length;
+            document.getElementById('hub-work-badge').innerHTML = openTasks > 0 ? `<span class="portal-badge">${openTasks} дел</span>` : '';
+            const openLott = cloudState.lotteries.filter(l => l.status === 'open').length;
+            document.getElementById('hub-casino-badge').innerHTML = openLott > 0 ? `<span class="portal-badge">🎟️ Лотерея</span>` : '';
+            document.getElementById('hub-bank-badge').innerHTML = '';
+            document.getElementById('hub-food-badge').innerHTML = '';
+        }
+
+        function selectSector(sec) {
+            if (cloudState.sectorLocks && cloudState.sectorLocks[sec]) {
+                alert("⛔ Доступ к этому разделу временно закрыт решением Государства или Казино.");
+                return;
+            }
+            currentSector = sec;
+            const titles = {
+                casino: '🎰 Новогоднее Казино',
+                bank: '🏦 Банк Портала',
+                work: '💼 Работа и Задания',
+                food: '🛒 Магазин еды'
+            };
+            document.getElementById('sector-role-title').innerText = titles[sec];
+            showAuthScreen('role-screen');
+        }
+
+        function openSectorAdminLogin() {
+            const titles = {
+                casino: '👑 Вход Админа Казино',
+                bank: '🏦 Вход Админа Банка',
+                work: '💼 Вход Админа Работы',
+                food: '🛒 Вход Админа Магазина еды'
+            };
+            document.getElementById('admin-login-title').innerText = titles[currentSector];
+            document.getElementById('admin-pass-input').value = '';
+            document.getElementById('admin-login-err').innerText = '';
+            showAuthScreen('admin-login-screen');
+        }
+
+        function handleGovCornerClick() {
+            if (currentSession && currentSession.role === 'gov') {
+                exitCurrentRole();
+                return;
+            }
+            document.getElementById('gov-pass-input').value = '';
+            document.getElementById('gov-login-err').innerText = '';
+            showAuthScreen('gov-login-screen');
+        }
+
+        function loginGov() {
+            const val = document.getElementById('gov-pass-input').value;
+            if (val === ROLE_PASSWORDS.gov) {
+                currentSector = 'gov';
+                enterApp({ role: 'gov' });
+            } else {
+                document.getElementById('gov-login-err').innerText = "❌ Неверный код Государства!";
+            }
+        }
+
+        function registerUser() {
+            const name = document.getElementById('reg-name').value.trim();
+            const pass = document.getElementById('reg-pass').value.trim();
+            const err = document.getElementById('reg-error');
+            if (!name) { err.innerText = "Введи имя!"; return; }
+            if (pass !== "" && !/^\d{2,4}$/.test(pass)) { err.innerText = "Пароль должен быть из 2–4 цифр!"; return; }
+            const exists = Object.values(cloudState.users).some(u => u.name.toLowerCase() === name.toLowerCase());
+            if (exists || name.toLowerCase() === 'админ' || name.toLowerCase() === 'государство') {
+                err.innerText = "Такое имя уже занято!"; return;
+            }
+            const newId = 'u_' + Date.now();
+            const now = Date.now();
+            cloudState.users[newId] = {
+                name, pass, avatar: '🎅',
+                bal: 20, wallets: { casino: 20, bank: 0, work: 0, food: 0 },
+                foodPoints: 10, trialUntil: now + 172800000, dailyPassUntil: 0,
+                lossesStreak: 0, minSeriesBet: 0, wins: 0, games: 0, lastDaily: 0, lastSuper: 0,
+                subs: {}, freeDiceUsed: 0, freeDiceReset: 0,
+                deviceId: LOCAL_DEVICE_ID,
+                ranks: {
+                    casino: { pts: 0, lastAct: now },
+                    bank: { pts: 0, lastAct: now },
+                    work: { pts: 0, lastAct: now },
+                    food: { pts: 0, lastAct: now }
+                },
+                locks: { casino: false, bank: false, work: false, food: false },
+                hideLists: false, portfolio: {}
+            };
+            DEVICE_OWNERS[newId] = name;
+            localStorage.setItem('portal_device_owners', JSON.stringify(DEVICE_OWNERS));
+            addHistory(`🆕 Создан аккаунт: ${name} (старт 20$ + 10 баллов + 48ч)`);
+            saveCloudData();
+            enterApp({ role: 'user', id: newId });
+        }
+
+        function openAccountList() {
+            showAuthScreen('login-list-screen');
+            document.getElementById('user-pass-prompt').style.display = 'none';
+            const container = document.getElementById('users-list-container');
+            container.innerHTML = '';
+            const entries = Object.entries(cloudState.users);
+            if (!entries.length) {
+                container.innerHTML = '<p style="color:var(--text-muted);">Аккаунтов пока нет.</p>';
+                return;
+            }
+            entries.forEach(([id, u]) => {
+                const div = document.createElement('div');
+                div.className = 'user-list-item';
+                const showBal = currentSector === 'bank' ? '🔒 Тайна Банка' : `${u.wallets[currentSector] || 0}$`;
+                div.innerHTML = `<span>${u.avatar || '🎅'} ${u.name} ${u.pass ? '🔒' : ''}</span> <span style="color:#fbbf24;">${showBal}</span>`;
+                div.onclick = () => {
+                    selectedUserIdForLogin = id;
+                    if (u.pass) {
+                        document.getElementById('prompt-user-name').innerText = `Аккаунт: ${u.name}`;
+                        document.getElementById('login-user-pass').value = '';
+                        document.getElementById('login-user-err').innerText = '';
+                        document.getElementById('user-pass-prompt').style.display = 'block';
+                    } else {
+                        completeUserLogin(id);
+                    }
+                };
+                container.appendChild(div);
+            });
+        }
+
+        function confirmUserLogin() {
+            const u = cloudState.users[selectedUserIdForLogin];
+            const entered = document.getElementById('login-user-pass').value;
+            if (u && entered === u.pass) {
+                completeUserLogin(selectedUserIdForLogin);
+            } else {
+                document.getElementById('login-user-err').innerText = "❌ Неверный пароль!";
+            }
+        }
+
+        function completeUserLogin(uid) {
+            const u = cloudState.users[uid];
+            if (!u) return;
+            if (u.locks && u.locks[currentSector]) {
+                alert("⛔ Доступ к этому разделу заблокирован для твоего аккаунта!");
+                return;
+            }
+            if (!u.deviceId) {
+                u.deviceId = LOCAL_DEVICE_ID;
+            } else if (u.deviceId !== LOCAL_DEVICE_ID) {
+                const knownOwnerIds = Object.keys(DEVICE_OWNERS).filter(k => k !== uid);
+                const suspectName = knownOwnerIds.length > 0 ? DEVICE_OWNERS[knownOwnerIds[0]] : 'Неизвестный';
+                const t = new Date().toLocaleTimeString('ru-RU', { hour: '2-digit', minute: '2-digit' });
+                cloudState.securityAlerts.unshift({
+                    id: 'sec_' + Date.now(),
+                    time: t,
+                    victimId: uid,
+                    victimName: u.name,
+                    deviceId: LOCAL_DEVICE_ID,
+                    suspectName
+                });
+                if (cloudState.securityAlerts.length > 30) cloudState.securityAlerts.pop();
+            }
+            DEVICE_OWNERS[uid] = u.name;
+            localStorage.setItem('portal_device_owners', JSON.stringify(DEVICE_OWNERS));
+            saveCloudData();
+            enterApp({ role: 'user', id: uid });
+        }
+
+        function requestPasswordReset() {
+            const u = cloudState.users[selectedUserIdForLogin];
+            if (!u) return;
+            cloudState.passResets.push({
+                id: 'pr_' + Date.now(),
+                uid: selectedUserIdForLogin,
+                name: u.name,
+                time: new Date().toLocaleTimeString('ru-RU', { hour: '2-digit', minute: '2-digit' })
+            });
+            saveCloudData();
+            document.getElementById('login-user-err').style.color = '#22c55e';
+            document.getElementById('login-user-err').innerText = "✅ Запрос на сброс пароля отправлен в Государство!";
+        }
+
+        function loginAdmin() {
+            const pass = document.getElementById('admin-pass-input').value;
+            if (pass === ROLE_PASSWORDS[currentSector]) {
+                enterApp({ role: 'admin', sector: currentSector });
+            } else {
+                document.getElementById('admin-login-err').innerText = "❌ Неверный пароль!";
+            }
+        }
+
+
+
+
+
+
+
+
+        function enterApp(session) {
+            currentSession = session;
+            activeSubView = 'main';
+            document.querySelectorAll('.auth-box').forEach(el => el.style.display = 'none');
+            document.getElementById('app-screen').style.display = 'block';
+
+            const isGov = session.role === 'gov';
+            const isAdmin = session.role === 'admin';
+            document.getElementById('admin-menu-item').style.display = (isAdmin || isGov) ? 'block' : 'none';
+            document.getElementById('top-subs-btn').style.display = session.role === 'user' ? 'inline-block' : 'none';
+            document.getElementById('top-supp-btn').style.display = session.role === 'user' ? 'inline-block' : 'none';
+
+            if (isGov) {
+                switchTab('admin', '🏛️ Пульт Государства');
+            } else if (isAdmin) {
+                switchTab('admin', '👑 Пульт управления');
+            } else {
+                const startLabels = { casino: '🎡 Казино', bank: '🏦 Банк', work: '💼 Работа', food: '🛒 Магазин еды' };
+                switchTab('sector', startLabels[currentSector]);
+            }
+            refreshUI();
+        }
+
+        function exitCurrentRole() {
+            currentSession = null;
+            document.getElementById('app-screen').style.display = 'none';
+            openPortalHub();
+        }
+
+        function toggleDropdown() {
+            const m = document.getElementById('nav-dropdown');
+            m.style.display = m.style.display === 'block' ? 'none' : 'block';
+        }
+
+        function switchTab(tabId, label) {
+            document.getElementById('nav-dropdown').style.display = 'none';
+            document.getElementById('current-tab-name').innerText = label;
+            document.querySelectorAll('.tab-content').forEach(el => el.style.display = 'none');
+            document.getElementById('tab-' + tabId).style.display = 'block';
+            refreshUI();
+        }
+
+
+
+
+
+
+
+
+
+
+        function refreshUI() {
+            if (!currentSession) return;
+            const isUser = currentSession.role === 'user';
+            const isGov = currentSession.role === 'gov';
+            const u = isUser ? cloudState.users[currentSession.id] : null;
+            if (isUser && !u) { exitCurrentRole(); return; }
+
+            const secMenu = document.getElementById('sector-menu-items');
+            if (isUser) {
+                if (currentSector === 'casino') {
+                    secMenu.innerHTML = `
+                        <div onclick="activeSubView='roulette'; switchTab('sector','🎡 Рулетка')">🎡 Рулетка</div>
+                        <div onclick="activeSubView='dice'; switchTab('sector','🎲 Кубики')">🎲 Кубики</div>
+                        <div onclick="activeSubView='bonuses'; switchTab('sector','🎁 Ежедневные бонусы')">🎁 Ежедневные бонусы</div>
+                        <div onclick="activeSubView='lottery'; switchTab('sector','🎟️ Портальная лотерея')">🎟️ Портальная лотерея</div>
+                    `;
+                } else if (currentSector === 'bank') {
+                    secMenu.innerHTML = `
+                        <div onclick="activeSubView='deposits'; switchTab('sector','📈 Вклады')">📈 Вклады</div>
+                        <div onclick="activeSubView='loans'; switchTab('sector','💳 Кредиты')">💳 Кредиты</div>
+                        <div onclick="activeSubView='stocks'; switchTab('sector','📊 Биржа акций')">📊 Биржа акций</div>
+                    `;
+                } else if (currentSector === 'work') {
+                    secMenu.innerHTML = `<div onclick="activeSubView='main'; switchTab('sector','💼 Объекты и дела')">💼 Объекты и дела</div>`;
+                } else if (currentSector === 'food') {
+                    secMenu.innerHTML = `<div onclick="activeSubView='main'; switchTab('sector','🛒 Меню и заказы')">🛒 Меню и заказы</div>`;
+                }
+            } else {
+                secMenu.innerHTML = '';
+            }
+
+            if (isUser) {
+                const rInfo = getRankInfo(currentSector, u.ranks[currentSector].pts);
+                document.getElementById('nav-username').innerText = `${u.avatar} ${u.name}`;
+                document.getElementById('nav-rank-label').innerText = `${rInfo.name} (${rInfo.level}/10)`;
+                document.getElementById('nav-balance').innerText = u.wallets[currentSector] || 0;
+                const hideAll = cloudState.hideLeaderboard || u.hideLists;
+                document.getElementById('menu-players-item').style.display = hideAll ? 'none' : 'block';
+
+                const bar = document.getElementById('access-timer-bar');
+                if (currentSector === 'work' || currentSector === 'food') {
+                    bar.innerHTML = `✅ Свободный вход • Баллы еды: <b>${u.foodPoints} б.</b> • Налог: <b>${cloudState.taxHoliday ? '0% (Каникулы)' : 'Стандарт'}</b>`;
+                } else if (canUserActInSector(u, currentSector)) {
+                    bar.innerHTML = `✅ Доступ активен • Счёт раздела: <b>${u.wallets[currentSector]}$</b>`;
+                } else {
+                    bar.innerHTML = `⚠️ Нужен дневной пропуск <b>30$</b> (на 24ч в Казино и Банк)`;
+                }
+            } else if (isGov) {
+                const totalBudget = Object.values(cloudState.banks).reduce((a, b) => a + b, 0);
+                document.getElementById('nav-username').innerText = `🏛️ ГОСУДАРСТВО`;
+                document.getElementById('nav-rank-label').innerText = `Высшая власть`;
+                document.getElementById('nav-balance').innerText = totalBudget;
+                document.getElementById('access-timer-bar').innerHTML = `🏛️ Общий бюджет портала: <b>${totalBudget}$</b> | Казна: <b>${cloudState.banks.gov}$</b>`;
+            } else {
+                const secNames = { casino: 'Казино', bank: 'Банка', work: 'Работы', food: 'Магазина еды' };
+                document.getElementById('nav-username').innerText = `👑 Админ ${secNames[currentSector]}`;
+                document.getElementById('nav-rank-label').innerText = `Управление кассой`;
+                document.getElementById('nav-balance').innerText = cloudState.banks[currentSector] || 0;
+                let warn = '';
+                if ((currentSector === 'casino' || currentSector === 'bank') && cloudState.banks[currentSector] <= 500) {
+                    warn = ' • 🚨 КРАСНАЯ ТРЕВОГА КАССЫ (≤ 500$)';
+                } else if ((currentSector === 'casino' || currentSector === 'bank') && cloudState.banks[currentSector] <= 700) {
+                    warn = ' • ⚠️ Жёлтый уровень резерва (≤ 700$)';
+                }
+                document.getElementById('access-timer-bar').innerHTML = `💰 Касса раздела: <b>${cloudState.banks[currentSector]}$</b>${warn}`;
+            }
+
+            if (document.getElementById('tab-sector').style.display === 'block') renderSectorTab();
+            if (document.getElementById('tab-wallets').style.display === 'block') renderWalletsTab();
+            if (document.getElementById('tab-players').style.display === 'block') renderPlayersTab();
+            if (document.getElementById('tab-settings').style.display === 'block') renderSettingsTab();
+            if (document.getElementById('tab-history').style.display === 'block') renderHistoryTab();
+            if (document.getElementById('tab-admin').style.display === 'block') renderAdminTab();
+            if (document.getElementById('tab-leaderboard').style.display === 'block') renderLeaderboardTab();
+        }
+
+
+
+
+
+
+        function renderWalletsTab() {
+            const u = cloudState.users[currentSession.id];
+            if (!u) return;
+            const otherOpts = Object.entries(cloudState.users)
+                .filter(([id]) => id !== currentSession.id)
+                .map(([id, p]) => `<option value="${id}">${p.avatar} ${p.name}</option>`).join('');
+
+            document.getElementById('tab-wallets').innerHTML = `
+                <div class="card-box">
+                    <h3 style="margin-top:0;">💳 Мои 4 счёта (тайна Банка защищена)</h3>
+                    <div class="sub-card">🎰 Счёт Казино: <b style="color:#22c55e;">${u.wallets.casino}$</b></div>
+                    <div class="sub-card">🏦 Счёт Банка (скрытый): <b style="color:#fbbf24;">${u.wallets.bank}$</b></div>
+                    <div class="sub-card">💼 Счёт Работы: <b style="color:#38bdf8;">${u.wallets.work}$</b></div>
+                    <div class="sub-card">🛒 Счёт Еды: <b style="color:#a855f7;">${u.wallets.food}$</b> (Баллы: <b>${u.foodPoints} б.</b>)</div>
+                </div>
+                <div class="card-box">
+                    <h3 style="margin-top:0;">🔄 Перевод между своими счетами (от 10$)</h3>
+                    <select id="self-from" class="select-input">
+                        <option value="casino">Из Казино (${u.wallets.casino}$)</option>
+                        <option value="bank">Из Банка (${u.wallets.bank}$)</option>
+                        <option value="work">Из Работы (${u.wallets.work}$)</option>
+                        <option value="food">Из Еды (${u.wallets.food}$)</option>
+                    </select>
+                    <select id="self-to" class="select-input">
+                        <option value="bank">В Банк</option><option value="casino">В Казино</option>
+                        <option value="work">В Работу</option><option value="food">В Еду</option>
+                    </select>
+                    <input type="number" id="self-amt" class="text-input" value="10" min="10">
+                    <button class="main-btn" onclick="transferSelf()">Перевести себе</button>
+                </div>
+                <div class="card-box">
+                    <h3 style="margin-top:0;">💸 Перевод игроку или запрос денег</h3>
+                    <select id="p2p-target" class="select-input">${otherOpts}</select>
+                    <select id="p2p-wallet" class="select-input">
+                        <option value="casino">Списать со Счёта Казино</option>
+                        <option value="bank">Списать со Счёта Банка</option>
+                        <option value="work">Списать со Счёта Работы</option>
+                        <option value="food">Списать со Счёта Еды</option>
+                    </select>
+                    <input type="number" id="p2p-amt" class="text-input" value="10" min="10">
+                    <input type="text" id="p2p-note" class="text-input" placeholder="Комментарий (необязательно)">
+                    <button class="role-btn btn-green" onclick="sendP2P()">✅ Перевести игроку</button>
+                    <hr style="border-color:var(--border-color); margin:12px 0;">
+                    <select id="req-target" class="select-input">
+                        <option value="casino">🎰 Запросить у Казино</option>
+                        <option value="bank">🏦 Запросить у Банка</option>
+                        <option value="gov">🏛️ Запросить у Государства</option>
+                        ${otherOpts}
+                    </select>
+                    <button class="role-btn btn-blue" onclick="sendMoneyRequest()">📩 Отправить запрос на эту сумму</button>
+                </div>
+            `;
+        }
+
+        function transferSelf() {
+            const u = cloudState.users[currentSession.id];
+            const from = document.getElementById('self-from').value;
+            const to = document.getElementById('self-to').value;
+            const amt = parseInt(document.getElementById('self-amt').value);
+            if (from === to || isNaN(amt) || amt < 10) { setLog("Выбери разные счета и сумму от 10$!"); return; }
+            if ((u.wallets[from] || 0) < amt) { setLog("❌ Недостаточно средств на выбранном счёте!"); return; }
+            u.wallets[from] -= amt;
+            const { net, tax } = applyTransferTax(amt, u);
+            u.wallets[to] = (u.wallets[to] || 0) + net;
+            addHistory(`🔄 ${u.name} перевёл ${amt}$ между своими счетами (налог ${tax}$)`);
+            saveCloudData();
+            setLog(`✅ Переведено ${net}$ (налог ${tax}$)`);
+        }
+
+
+
+
+
+
+        function sendP2P() {
+            const u = cloudState.users[currentSession.id];
+            const toId = document.getElementById('p2p-target').value;
+            const w = document.getElementById('p2p-wallet').value;
+            const amt = parseInt(document.getElementById('p2p-amt').value);
+            const note = document.getElementById('p2p-note').value.trim();
+            const target = cloudState.users[toId];
+            if (!target || isNaN(amt) || amt < 10) { setLog("Минимум 10$!"); return; }
+            if ((u.wallets[w] || 0) < amt) { setLog("❌ Не хватает денег!"); return; }
+            u.wallets[w] -= amt;
+            const { net, tax } = applyTransferTax(amt, u);
+            target.wallets.casino = (target.wallets.casino || 0) + net;
+            addHistory(`💸 ${u.name} перевёл ${net}$ игроку ${target.name} (налог ${tax}$)${note ? ' • ' + note : ''}`);
+            saveCloudData();
+            setLog(`✅ Отправлено ${net}$ игроку ${target.name}`);
+        }
+
+        function sendMoneyRequest() {
+            const u = cloudState.users[currentSession.id];
+            const to = document.getElementById('req-target').value;
+            const amt = parseInt(document.getElementById('p2p-amt').value);
+            const note = document.getElementById('p2p-note').value.trim();
+            if (isNaN(amt) || amt < 10) { setLog("Укажи сумму от 10$!"); return; }
+            cloudState.requests.push({
+                id: 'req_' + Date.now(), fromId: currentSession.id, fromName: u.name,
+                to, amount: amt, note: note || 'Без комментария', status: 'open'
+            });
+            addHistory(`📩 ${u.name} запросил ${amt}$ (${to})`);
+            saveCloudData();
+            setLog(`✅ Запрос на ${amt}$ отправлен!`);
+        }
+
+        function renderSettingsTab() {
+            const u = cloudState.users[currentSession.id];
+            if (!u) return;
+            const avBtns = AVATARS.map(a => `<button class="pill-btn ${u.avatar === a ? 'active' : ''}" onclick="changeAvatar('${a}')">${a}</button>`).join('');
+            document.getElementById('tab-settings').innerHTML = `
+                <div class="card-box">
+                    <h3 style="margin-top:0;">⚙️ Настройки аккаунта</h3>
+                    <div class="sub-card"><b>🎭 Выбери смайлик-аватар:</b><div style="margin-top:8px;">${avBtns}</div></div>
+                    <div class="sub-card"><b>🌓 Тема оформления:</b><br><button class="role-btn btn-gold btn-sm" onclick="toggleThemeMode()">🌙 Тёмная / ☀️ Светлая тема</button></div>
+                    <div class="sub-card">
+                        <b>✏️ Сменить имя (ник):</b>
+                        <input type="text" id="new-nick-input" class="text-input" value="${u.name}">
+                        <button class="role-btn btn-blue btn-sm" onclick="changeNickname()">Сохранить новое имя</button>
+                    </div>
+                    <div class="sub-card">
+                        <b>🔑 Сменить цифровой пароль:</b>
+                        <input type="password" id="old-pass-inp" class="text-input" placeholder="Текущий пароль (если был)">
+                        <input type="password" id="new-pass-inp" class="text-input" maxlength="4" placeholder="Новый пароль (2–4 цифры)">
+                        <button class="role-btn btn-green btn-sm" onclick="changeUserPassword()">Обновить пароль</button>
+                    </div>
+                </div>
+            `;
+        }
+
+        function changeAvatar(av) { cloudState.users[currentSession.id].avatar = av; saveCloudData(); setLog(`✅ Аватар обновлён: ${av}`); }
+        function toggleThemeMode() {
+            document.body.classList.toggle('light-theme');
+            localStorage.setItem('portal_theme', document.body.classList.contains('light-theme') ? 'light' : 'dark');
+        }
+        function changeNickname() {
+            const u = cloudState.users[currentSession.id];
+            const n = document.getElementById('new-nick-input').value.trim();
+            if (!n || n === u.name) return;
+            if (Object.values(cloudState.users).some(x => x.name.toLowerCase() === n.toLowerCase())) { setLog("❌ Это имя уже занято!"); return; }
+            const old = u.name; u.name = n;
+            addHistory(`✏️ Игрок ${old} сменил имя на ${n}`); saveCloudData(); setLog(`✅ Имя изменено на ${n}`);
+        }
+        function changeUserPassword() {
+            const u = cloudState.users[currentSession.id];
+            const oldP = document.getElementById('old-pass-inp').value;
+            const newP = document.getElementById('new-pass-inp').value.trim();
+            if ((u.pass || '') !== oldP) { setLog("❌ Неверный текущий пароль!"); return; }
+            if (newP !== '' && !/^\d{2,4}$/.test(newP)) { setLog("❌ Новый пароль: 2–4 цифры!"); return; }
+            u.pass = newP; saveCloudData(); setLog("✅ Пароль успешно изменён!");
+        }
+
+
+
+
+
+
+
+        function renderPlayersTab() {
+            const list = document.getElementById('players-profiles-list');
+            const sorted = Object.values(cloudState.users).sort((a, b) => (b.wallets.casino || 0) - (a.wallets.casino || 0));
+            list.innerHTML = sorted.map((u, i) => {
+                const medal = i === 0 ? '🥇 ' : (i === 1 ? '🥈 ' : (i === 2 ? '🥉 ' : ''));
+                const r = getRankInfo(currentSector === 'gov' ? 'casino' : currentSector, u.ranks[currentSector === 'gov' ? 'casino' : currentSector].pts);
+                return `<div class="sub-card">
+                    <div style="display:flex; justify-content:space-between; font-weight:bold;"><span>${medal}${u.avatar} ${u.name}</span><span style="color:#22c55e;">${u.wallets.casino}$</span></div>
+                    <div style="font-size:12px; color:var(--text-muted); margin-top:4px;">Звание: <b style="color:#fbbf24;">${r.name}</b> | Побед: ${u.wins || 0} / Игр: ${u.games || 0}</div>
+                </div>`;
+            }).join('');
+        }
+
+        function renderHistoryTab() {
+            const box = document.getElementById('history-container');
+            const items = [...cloudState.history].reverse().slice(0, 40);
+            box.innerHTML = items.length ? items.map(t => `<div class="history-item">${t}</div>`).join('') : '<p style="color:var(--text-muted);">История пуста.</p>';
+        }
+
+        function renderLeaderboardTab() {
+            const tabs = [{ id: 'casino', label: '🎰 Казино' }, { id: 'bank', label: '🏦 Банк' }, { id: 'work', label: '💼 Работа' }, { id: 'food', label: '🛒 Еда' }];
+            const navHtml = tabs.map(t => `<button class="pill-btn ${activeLeaderTab === t.id ? 'active' : ''}" onclick="activeLeaderTab='${t.id}'; renderLeaderboardTab();">${t.label}</button>`).join('');
+            const isUser = currentSession.role === 'user';
+            const uSelf = isUser ? cloudState.users[currentSession.id] : null;
+            const hideAll = isUser && (cloudState.hideLeaderboard || uSelf.hideLists);
+            let entries = Object.entries(cloudState.users);
+            if (hideAll) entries = entries.filter(([id]) => id === currentSession.id);
+            entries.sort((a, b) => (b[1].ranks[activeLeaderTab].pts || 0) - (a[1].ranks[activeLeaderTab].pts || 0));
+            const rowsHtml = entries.map(([id, u], idx) => {
+                const r = getRankInfo(activeLeaderTab, u.ranks[activeLeaderTab].pts || 0);
+                const medal = idx === 0 ? '🥇' : (idx === 1 ? '🥈' : (idx === 2 ? '🥉' : `#${idx + 1}`));
+                return `<div class="sub-card">
+                    <div style="display:flex; justify-content:space-between; font-weight:bold;"><span>${medal} ${u.avatar} ${u.name}</span><span style="color:#fbbf24;">${r.pts} очков</span></div>
+                    <div style="font-size:13px; color:#22c55e; margin-top:3px;">${r.name} (Уровень ${r.level}/10)</div>
+                    <div class="rank-bar-bg"><div class="rank-bar-fill" style="width:${r.pct}%;"></div></div>
+                </div>`;
+            }).join('');
+            document.getElementById('tab-leaderboard').innerHTML = `<div class="card-box"><h3 style="margin-top:0;">🏆 Таблица лидеров (Звания)</h3><div class="pill-tabs">${navHtml}</div>${rowsHtml}</div>`;
+        }
+
+        function closeModal(id) { document.getElementById(id).style.display = 'none'; }
+        function buyDailyPass() {
+            const u = cloudState.users[currentSession.id];
+            const w = currentSector === 'bank' ? 'bank' : 'casino';
+            if ((u.wallets[w] || 0) < 30) { document.getElementById('pass-modal-err').innerText = "❌ Не хватает 30$ на счёте раздела!"; return; }
+            u.wallets[w] -= 30; cloudState.banks[w] += 30; u.dailyPassUntil = Date.now() + 86400000;
+            addHistory(`🎫 ${u.name} оплатил дневной сбор 30$`); saveCloudData(); closeModal('pass-modal-overlay'); setLog("✅ Доступ на 24 часа оплачен!");
+        }
+        function openSubsModal() {
+            const u = cloudState.users[currentSession.id];
+            document.getElementById('subs-shop-list').innerHTML = Object.entries(SUB_CATALOG).map(([key, s]) => {
+                const active = hasSub(u, key);
+                return `<div class="sub-card">
+                    <div style="display:flex; justify-content:space-between; font-weight:bold;"><span>${s.name}</span><span style="color:#fbbf24;">${s.price}$ / ${s.hours}ч</span></div>
+                    <div style="font-size:12px; color:var(--text-muted); margin:4px 0;">${s.desc}</div>
+                    ${active ? `<span style="color:#22c55e; font-size:12px; font-weight:bold;">✅ Активна (${formatTimeLeft(u.subs[key] - Date.now())})</span>` : `<button class="role-btn btn-gold btn-sm" onclick="buySubscriptionSelf('${key}')">Купить за ${s.price}$</button>`}
+                </div>`;
+            }).join('');
+            document.getElementById('subs-modal-overlay').style.display = 'flex';
+        }
+        function buySubscriptionSelf(key) {
+            const u = cloudState.users[currentSession.id]; const s = SUB_CATALOG[key];
+            if (!u || !s) return;
+            const payWallet = (u.wallets[s.sector] || 0) >= s.price ? s.sector : ((u.wallets.bank || 0) >= s.price ? 'bank' : null);
+            if (!payWallet) { setLog(`❌ Не хватает ${s.price}$ для покупки подписки!`); return; }
+            u.wallets[payWallet] -= s.price; cloudState.banks.bank += s.price; u.subs[key] = Date.now() + s.hours * 3600000;
+            addRankPoints(u, s.sector, 15); addHistory(`👑 ${u.name} купил подписку ${s.name} за ${s.price}$ (в Банк)`); saveCloudData(); openSubsModal(); setLog(`🎉 Подписка ${s.name} активирована!`);
+        }
+
+
+
+
+
+
+
+
+
+
+        function openSupportModal() {
+            const myT = cloudState.tickets.filter(t => t.fromId === currentSession.id).reverse();
+            document.getElementById('my-tickets-list').innerHTML = myT.map(t => `<div class="sub-card" style="font-size:12px;"><b>[${t.target.toUpperCase()}]</b> ${t.text}<br><span style="color:#22c55e;">${t.reply ? 'Ответ: ' + t.reply : '⏳ Ожидает ответа'}</span></div>`).join('');
+            document.getElementById('support-modal-overlay').style.display = 'flex';
+        }
+        function sendSupportTicket() {
+            const u = cloudState.users[currentSession.id]; const target = document.getElementById('support-target').value; const text = document.getElementById('support-text').value.trim();
+            if (!text) return;
+            cloudState.tickets.push({ id: 't_' + Date.now(), fromId: currentSession.id, fromName: u.name, target, text, reply: '', status: 'open', time: new Date().toLocaleTimeString('ru-RU', { hour: '2-digit', minute: '2-digit' }) });
+            document.getElementById('support-text').value = ''; saveCloudData(); openSupportModal(); setLog("📨 Обращение отправлено!");
+        }
+        function openReviewModal(preselect) {
+            if (preselect && ['casino', 'bank', 'work', 'food', 'gov'].includes(preselect)) document.getElementById('review-target').value = preselect;
+            document.getElementById('review-modal-overlay').style.display = 'flex';
+        }
+        function submitReview() {
+            const u = cloudState.users[currentSession.id];
+            cloudState.reviews.push({ id: 'rev_' + Date.now(), fromName: u.name, target: document.getElementById('review-target').value, stars: parseInt(document.getElementById('review-stars').value), comment: document.getElementById('review-comment').value.trim() });
+            document.getElementById('review-comment').value = ''; saveCloudData(); closeModal('review-modal-overlay'); setLog("⭐ Спасибо за оценку! Рейтинг обновлён.");
+        }
+
+        function renderSectorTab() {
+            if (currentSector === 'casino') renderCasinoSector();
+            else if (currentSector === 'bank') renderBankSector();
+            else if (currentSector === 'work') renderWorkSector();
+            else if (currentSector === 'food') renderFoodSector();
+        }
+
+        function renderCasinoSector() {
+            const box = document.getElementById('tab-sector');
+            const view = activeSubView === 'main' ? 'roulette' : activeSubView;
+            const pills = `<div class="pill-tabs">
+                <button class="pill-btn ${view==='roulette'?'active':''}" onclick="activeSubView='roulette'; renderCasinoSector();">🎡 Рулетка</button>
+                <button class="pill-btn ${view==='dice'?'active':''}" onclick="activeSubView='dice'; renderCasinoSector();">🎲 Кубики</button>
+                <button class="pill-btn ${view==='bonuses'?'active':''}" onclick="activeSubView='bonuses'; renderCasinoSector();">🎁 Колёса</button>
+                <button class="pill-btn ${view==='lottery'?'active':''}" onclick="activeSubView='lottery'; renderCasinoSector();">🎟️ Лотерея</button>
+            </div>`;
+            if (view === 'roulette') {
+                box.innerHTML = pills + `<div class="card-box"><h3 style="margin-top:0;">🎡 Рулетка</h3><div class="pointer">▼</div><div class="wheel-box"><div id="main-wheel" class="wheel-circle"></div></div>
+                <select id="chance-select" class="select-input" onchange="updateWheelVisuals()"><option value="10">Шанс 10%</option><option value="20">Шанс 20%</option><option value="30">Шанс 30%</option><option value="40">Шанс 40%</option><option value="50" selected>Шанс 50%</option><option value="60">Шанс 60%</option><option value="70">Шанс 70%</option></select>
+                <input type="number" id="bet-input" class="text-input" value="10" min="10" placeholder="Ставка (от 10$)"><button class="main-btn" id="spin-btn" onclick="playRoulette()">Крутить рулетку</button></div>`;
+                updateWheelVisuals();
+            } else if (view === 'dice') {
+                const u = cloudState.users[currentSession.id]; const sub = getBestCasinoSub(u);
+                const maxFree = sub === 'prem' ? 10 : (sub === 'plus2' ? 8 : (sub === 'plus' ? 5 : 0));
+                const left = Math.max(0, maxFree - (u.freeDiceUsed || 0));
+                const prize = sub === 'prem' ? 22 : (sub === 'plus2' ? 20 : (sub === 'plus' ? 18 : 15));
+                box.innerHTML = pills + `<div class="card-box"><h3 style="margin-top:0;">🎲 Шестигранные кубики</h3><p style="font-size:13px; color:var(--text-muted);">Выбей дубль и забери <b>+${prize}$</b>! Бесплатных бросков: <b>${left}</b></p><div class="dice-container"><div class="die" id="die1">⚅</div><div class="die" id="die2">⚅</div></div><button class="main-btn" id="dice-btn" onclick="playDice()">Бросить кубики (${left > 0 ? 'Бесплатно' : '3$'})</button></div>`;
+            } else if (view === 'bonuses') {
+                box.innerHTML = pills + `<div class="card-box"><h3 style="margin-top:0;">🎁 Ежедневная рулетка (24ч)</h3><p style="font-size:12px; color:var(--text-muted);">Призы: 5$, 8$, 12$, 15$</p><div class="pointer">▼</div><div class="wheel-box" style="width:150px; height:150px;"><div id="daily-wheel" class="wheel-circle"></div></div><button class="main-btn" id="daily-btn" onclick="spinBonusWheel('daily')">Крутить (24ч)</button></div>
+                <div class="card-box"><h3 style="margin-top:0;">💎 Супер-рулетка (48ч)</h3><p style="font-size:12px; color:var(--text-muted);">Призы: 10$, 15$, 20$, 30$</p><div class="pointer">▼</div><div class="wheel-box" style="width:150px; height:150px;"><div id="super-wheel" class="wheel-circle"></div></div><button class="main-btn" id="super-btn" onclick="spinBonusWheel('super')">Крутить (48ч)</button></div>`;
+            } else if (view === 'lottery') {
+                const openLotts = cloudState.lotteries.filter(l => l.status === 'open');
+                if (!openLotts.length) {
+                    box.innerHTML = pills + `<div class="card-box"><h3>🎟️ Портальная лотерея</h3><p style="color:var(--text-muted); padding:20px 0;">Сейчас лотерея не проводится</p></div>`;
+                } else {
+                    const lHtml = openLotts.map(l => {
+                        const joined = l.participants.some(p => p.uid === currentSession.id);
+                        const pot = l.participants.length * l.fee;
+                        const names = l.participants.map(p => `${p.avatar} ${p.name}`).join(', ') || 'Пока никого';
+                        return `<div class="sub-card"><div style="font-weight:bold;">🎟️ ${l.title} (Взнос: ${l.fee}$)</div><div style="font-size:13px; color:#22c55e;">💰 Фонд: <b>${pot}$</b> • Участников: ${l.participants.length}</div><div style="font-size:12px; color:var(--text-muted);">Участники: ${names}</div>${joined ? `<div style="color:#fbbf24; font-weight:bold; margin-top:6px;">✅ Ты участвуешь!</div>` : `<button class="role-btn btn-green btn-sm" onclick="joinLottery('${l.id}')">🎫 Зарегистрироваться (${l.fee}$)</button>`}</div>`;
+                    }).join('');
+                    box.innerHTML = pills + `<div class="card-box"><h3 style="margin-top:0;">🎟️ Активные лотереи</h3>${lHtml}</div>`;
+                }
+            }
+        }
+
+
+
+
+
+
+
+
+
+        function updateWheelVisuals() {
+            const sel = document.getElementById('chance-select');
+            const wheel = document.getElementById('main-wheel');
+            if (!sel || !wheel) return;
+            const deg = (parseInt(sel.value) / 100) * 360;
+            wheel.style.background = `conic-gradient(#22c55e 0deg ${deg}deg, #ef4444 ${deg}deg 360deg)`;
+        }
+
+        async function playRoulette() {
+            await syncFromCloud();
+            const u = cloudState.users[currentSession.id];
+            if (!canUserActInSector(u, 'casino')) { document.getElementById('pass-modal-overlay').style.display = 'flex'; return; }
+            const bet = parseInt(document.getElementById('bet-input').value);
+            const pct = parseInt(document.getElementById('chance-select').value);
+            const casBank = cloudState.banks.casino;
+            const isPanic = casBank <= 500;
+            const maxBet = isPanic ? 50 : Math.floor(casBank * 0.70);
+            if (isNaN(bet) || bet < 10) { setLog("Ставка от 10$!"); return; }
+            if (bet > maxBet) { setLog(`❌ Макс. ставка сейчас ${maxBet}$!`); return; }
+            if ((u.wallets.casino || 0) < bet) { setLog("❌ Не хватает денег на Счёте Казино!"); return; }
+
+            const winAmt = Math.round(bet * (100 / pct) * 0.92);
+            if (casBank + bet < winAmt) { setLog("❌ В кассе Казино мало средств для такой выплаты!"); return; }
+
+            document.getElementById('spin-btn').disabled = true;
+            u.wallets.casino -= bet;
+            cloudState.banks.casino += bet;
+            cloudState.casinoHourlyGames.push(Date.now());
+            cloudState.casinoHourlyGames = cloudState.casinoHourlyGames.filter(t => Date.now() - t < 3600000);
+            saveCloudData();
+
+            const edge = isPanic ? 0.70 : 0.85;
+            const won = (Math.random() * 100) < (pct * edge);
+            const greenDeg = (pct / 100) * 360;
+            const targetAngle = won ? (Math.random() * (greenDeg - 6) + 3) : (greenDeg + 3 + Math.random() * (360 - greenDeg - 6));
+            wheelDeg += 1440 + (360 - (wheelDeg % 360)) + (360 - targetAngle);
+            const wEl = document.getElementById('main-wheel');
+            if (wEl) wEl.style.transform = `rotate(${wheelDeg}deg)`;
+
+            setTimeout(() => {
+                const btn = document.getElementById('spin-btn');
+                if (btn) btn.disabled = false;
+                u.games = (u.games || 0) + 1;
+                addRankPoints(u, 'casino', 5);
+                if (won) {
+                    const { net, tax } = applyWinTax(winAmt);
+                    u.wallets.casino += net;
+                    u.wins = (u.wins || 0) + 1;
+                    u.lossesStreak = 0; u.minSeriesBet = 0;
+                    cloudState.banks.casino -= winAmt;
+                    addHistory(`🎡 ${u.name} выиграл ${net}$ в рулетке (налог ${tax}$)`);
+                    setLog(`🎉 ПОБЕДА! +${net}$ (налог ${tax}$)`);
+                } else {
+                    u.lossesStreak = (u.lossesStreak || 0) + 1;
+                    u.minSeriesBet = u.minSeriesBet > 0 ? Math.min(u.minSeriesBet, bet) : bet;
+                    let cbMsg = '';
+                    if (u.lossesStreak >= 5) {
+                        const sub = getBestCasinoSub(u);
+                        const cbRate = (sub === 'prem' || sub === 'plus2') ? 0.25 : (sub === 'plus' ? 0.20 : 0.10);
+                        const cb = Math.max(1, Math.round(u.minSeriesBet * cbRate));
+                        if (cloudState.banks.casino >= cb) {
+                            u.wallets.casino += cb; cloudState.banks.casino -= cb;
+                            cbMsg = ` + Кэшбэк ${cb}$!`;
+                        }
+                        u.lossesStreak = 0; u.minSeriesBet = 0;
+                    }
+                    addHistory(`🎡 ${u.name} проиграл ${bet}$ в рулетке`);
+                    setLog(`😔 Не повезло (-${bet}$)${cbMsg}`);
+                }
+                triggerActionCounter('casino');
+                saveCloudData();
+            }, 2450);
+        }
+
+        async function playDice() {
+            await syncFromCloud();
+            const u = cloudState.users[currentSession.id];
+            if (!canUserActInSector(u, 'casino')) { document.getElementById('pass-modal-overlay').style.display = 'flex'; return; }
+            const sub = getBestCasinoSub(u);
+            const maxFree = sub === 'prem' ? 10 : (sub === 'plus2' ? 8 : (sub === 'plus' ? 5 : 0));
+            const isFree = (u.freeDiceUsed || 0) < maxFree;
+            const cost = isFree ? 0 : 3;
+            const prize = sub === 'prem' ? 22 : (sub === 'plus2' ? 20 : (sub === 'plus' ? 18 : 15));
+            if ((u.wallets.casino || 0) < cost) { setLog("❌ Не хватает 3$!"); return; }
+            if (cloudState.banks.casino + cost < prize) { setLog("❌ В кассе Казино мало средств!"); return; }
+
+            document.getElementById('dice-btn').disabled = true;
+            u.wallets.casino -= cost;
+            cloudState.banks.casino += cost;
+            if (isFree) u.freeDiceUsed = (u.freeDiceUsed || 0) + 1;
+            cloudState.casinoHourlyGames.push(Date.now());
+            saveCloudData();
+
+            const d1 = Math.floor(Math.random() * 6) + 1;
+            const d2 = Math.floor(Math.random() * 6) + 1;
+            setTimeout(() => {
+                const btn = document.getElementById('dice-btn');
+                if (btn) btn.disabled = false;
+                const el1 = document.getElementById('die1'); const el2 = document.getElementById('die2');
+                if (el1) el1.innerText = DICE_FACES[d1 - 1];
+                if (el2) el2.innerText = DICE_FACES[d2 - 1];
+                u.games = (u.games || 0) + 1;
+                addRankPoints(u, 'casino', 5);
+                if (d1 === d2) {
+                    u.wallets.casino += prize; cloudState.banks.casino -= prize; u.wins = (u.wins || 0) + 1;
+                    addHistory(`🎲 ${u.name} выбил дубль ${d1}-${d2} (+${prize}$)`);
+                    setLog(`🎉 ДУБЛЬ ${d1}-${d2}! +${prize}$`);
+                } else {
+                    addHistory(`🎲 ${u.name} выбросил ${d1}-${d2}`);
+                    setLog(`🎲 Выпало ${d1} и ${d2}`);
+                }
+                triggerActionCounter('casino');
+                saveCloudData();
+            }, 700);
+        }
+
+        function spinBonusWheel(type) {
+            const btn = document.getElementById(type === 'daily' ? 'daily-btn' : 'super-btn');
+            if (btn) btn.disabled = true;
+            const u = cloudState.users[currentSession.id];
+            const now = Date.now();
+            const cd = type === 'daily' ? 86400000 : 172800000;
+            const last = type === 'daily' ? (u.lastDaily || 0) : (u.lastSuper || 0);
+            if (now - last < cd) { setLog(`⏳ Бонус перезаряжается (${formatTimeLeft(cd - (now - last))})`); if (btn) btn.disabled = false; return; }
+
+            const basePrizes = type === 'daily' ? new Array(5, 8, 12, 15) : new Array(10, 15, 20, 30);
+            const sub = getBestCasinoSub(u);
+            const mult = sub === 'prem' ? 1.20 : (sub === 'plus2' ? 1.15 : (sub === 'plus' ? 1.10 : 1.0));
+            const idx = Math.floor(Math.random() * 4);
+            const won = Math.round(basePrizes[idx] * mult);
+            if (cloudState.banks.casino < won) { setLog("❌ В кассе Казино пусто!"); if (btn) btn.disabled = false; return; }
+
+            // Мгновенно фиксируем таймер, чтобы нельзя было накрутить колесо 48ч
+            if (type === 'daily') u.lastDaily = now; else u.lastSuper = now;
+            u.wallets.casino += won;
+            cloudState.banks.casino -= won;
+            addHistory(`🎁 ${u.name} забрал бонус ${won}$ (${type === 'daily' ? '24ч' : '48ч'})`);
+            saveCloudData();
+            setLog(`🎉 Выпал бонус +${won}$!`);
+        }
+
+        function joinLottery(lottId) {
+            const u = cloudState.users[currentSession.id];
+            const l = cloudState.lotteries.find(x => x.id === lottId && x.status === 'open');
+            if (!l) return;
+            if (l.participants.some(p => p.uid === currentSession.id)) return;
+            if ((u.wallets.casino || 0) < l.fee) { setLog(`❌ Нужно ${l.fee}$ на Счёте Казино!`); return; }
+            u.wallets.casino -= l.fee;
+            l.participants.push({ uid: currentSession.id, name: u.name, avatar: u.avatar });
+            addRankPoints(u, 'casino', 5);
+            addHistory(`🎟️ ${u.name} вошёл в лотерею «${l.title}» (${l.fee}$)`);
+            saveCloudData();
+            setLog(`✅ Ты зарегистрирован в лотерее!`);
+        }
+
+
+
+
+
+
+
+
+
+
+        function getStockCurrentPrice(stk) {
+            const hGames = (cloudState.casinoHourlyGames || []).filter(t => Date.now() - t < 3600000).length;
+            const bankBlocks = Math.floor((cloudState.banks.bank || 0) / 500);
+            const work24 = cloudState.workTasks.filter(t => t.status === 'paid' && (Date.now() - (t.paidAt || 0) < 86400000)).length;
+            let totalHeld = 0;
+            Object.values(cloudState.users).forEach(u => { totalHeld += (u.portfolio && u.portfolio[stk.id]) || 0; });
+            const demandBlocks = Math.floor(totalHeld / 10);
+            const raw = stk.basePrice + (hGames * (stk.kCasino || 0)) + (bankBlocks * (stk.kBank || 0)) + (work24 * (stk.kWork || 0)) + (demandBlocks * (stk.kDemand || 0));
+            return Math.max(1, Math.round(raw));
+        }
+
+        function renderBankSector() {
+            const box = document.getElementById('tab-sector');
+            const u = cloudState.users[currentSession.id];
+            const view = activeSubView === 'main' ? 'deposits' : activeSubView;
+            const pills = `<div class="pill-tabs">
+                <button class="pill-btn ${view==='deposits'?'active':''}" onclick="activeSubView='deposits'; renderBankSector();">📈 Вклады</button>
+                <button class="pill-btn ${view==='loans'?'active':''}" onclick="activeSubView='loans'; renderBankSector();">💳 Кредиты</button>
+                <button class="pill-btn ${view==='stocks'?'active':''}" onclick="activeSubView='stocks'; renderBankSector();">📊 Биржа акций</button>
+            </div>`;
+
+            if (view === 'deposits') {
+                const myDeps = cloudState.deposits.filter(d => d.uid === currentSession.id);
+                const listHtml = myDeps.map(d => {
+                    const ready = d.status === 'active' && Date.now() >= d.endAt;
+                    return `<div class="sub-card">
+                        <b>Вклад ${d.amount}$ → возврат ${d.payout}$</b> (${d.daysLabel})<br>
+                        <span style="font-size:12px; color:#fbbf24;">Статус: ${d.status === 'pending' ? '⏳ Ждёт одобрения Банкира' : (ready ? '✅ Готов к выдаче!' : '🔒 Работает (' + formatTimeLeft(d.endAt - Date.now()) + ')')}</span>
+                        ${ready ? `<br><button class="role-btn btn-green btn-sm" onclick="claimDeposit('${d.id}')">💰 Забрать ${d.payout}$</button>` : ''}
+                    </div>`;
+                }).join('') || '<p style="color:var(--text-muted); font-size:13px;">Активных вкладов нет (максимум 3).</p>';
+
+                box.innerHTML = pills + `<div class="card-box">
+                    <h3 style="margin-top:0;">📈 Срочные вклады (50$–500$)</h3>
+                    <input type="number" id="dep-amt" class="text-input" value="50" min="50" max="500">
+                    <select id="dep-term" class="select-input">
+                        <option value="48|15|48ч (+15%)">48 часов (+15%)</option>
+                        <option value="72|25|3 дня (+25%)">3 дня (+25%)</option>
+                        <option value="120|45|5 дней (+45%)">5 дней (+45%)</option>
+                        <option value="168|70|7 дней (+70%)">7 дней (+70%)</option>
+                    </select>
+                    <button class="main-btn" onclick="requestDeposit()">Подать заявку на вклад</button>
+                    <div style="margin-top:12px;">${listHtml}</div>
+                </div>`;
+            } else if (view === 'loans') {
+                const myLoans = cloudState.loans.filter(l => l.uid === currentSession.id && l.status !== 'closed');
+                const lHtml = myLoans.map(l => {
+                    if (l.status === 'pending') return `<div class="sub-card">⏳ Заявка на кредит <b>${l.principal}$</b> (к возврату ${l.totalDue}$) — ждёт Банкира</div>`;
+                    const overdueHrs = Date.now() > l.dueAt ? Math.floor((Date.now() - l.dueAt) / 3600000) : 0;
+                    const rem = (l.totalDue - l.paid) + overdueHrs;
+                    return `<div class="sub-card">
+                        <b>Кредит ${l.principal}$</b> • Остаток: <b style="color:#ef4444;">${rem}$</b> ${overdueHrs > 0 ? `(пени +${overdueHrs}$)` : ''}<br>
+                        <input type="number" id="repay-${l.id}" class="text-input" value="${Math.min(10, rem)}" min="1" max="${rem}">
+                        <button class="role-btn btn-green btn-sm" onclick="repayLoan('${l.id}')">Погасить со Счёта Банка</button>
+                    </div>`;
+                }).join('') || '<p style="color:var(--text-muted); font-size:13px;">Активных кредитов нет (максимум 5).</p>';
+
+                box.innerHTML = pills + `<div class="card-box">
+                    <h3 style="margin-top:0;">💳 Кредиты Банка (на 48ч под +25%)</h3>
+                    <select id="loan-amt" class="select-input">
+                        <option value="50">50$ (вернуть 63$)</option>
+                        <option value="100">100$ (вернуть 125$)</option>
+                        <option value="200">200$ (вернуть 250$)</option>
+                    </select>
+                    <button class="main-btn" onclick="requestLoan()">Запросить кредит</button>
+                    <div style="margin-top:12px;">${lHtml}</div>
+                </div>`;
+            } else if (view === 'stocks') {
+                const sHtml = cloudState.stocks.map(s => {
+                    const price = getStockCurrentPrice(s);
+                    const qty = (u.portfolio && u.portfolio[s.id]) || 0;
+                    const val = qty * price;
+                    return `<div class="sub-card ${s.grayZone ? 'gray-zone-card' : ''}">
+                        <div style="display:flex; justify-content:space-between; font-weight:bold;">
+                            <span>${s.name} ${s.grayZone ? '🌫️ (Серая зона)' : ''}</span>
+                            <span style="color:#22c55e;">${price}$ / шт</span>
+                        </div>
+                        <div style="font-size:12px; color:var(--text-muted); margin:4px 0;">У тебя: <b>${qty} шт.</b> (на сумму <b>${val}$</b>)</div>
+                        ${s.grayZone ? '<div style="font-size:12px; color:#ef4444;">Торги заморожены Банкиром</div>' : `
+                            <button class="role-btn btn-green btn-sm" onclick="buyStock('${s.id}')">Купить 1 шт (${price}$)</button>
+                            ${val >= 10 ? `<button class="role-btn btn-gold btn-sm" onclick="sellAllStock('${s.id}')">Продать все (${val}$)</button>` : `<span style="font-size:11px; color:var(--text-muted);">Вывод от 10$</span>`}
+                        `}
+                    </div>`;
+                }).join('');
+                box.innerHTML = pills + `<div class="card-box"><h3 style="margin-top:0;">📊 Живая биржа акций</h3>${sHtml}</div>`;
+            }
+        }
+
+
+
+
+
+
+
+
+
+
+        function requestDeposit() {
+            const u = cloudState.users[currentSession.id];
+            if (!canUserActInSector(u, 'bank')) { document.getElementById('pass-modal-overlay').style.display = 'flex'; return; }
+            const myCount = cloudState.deposits.filter(d => d.uid === currentSession.id && d.status !== 'claimed').length;
+            if (myCount >= 3) { setLog("❌ Максимум 3 активных вклада на игрока!"); return; }
+            const amt = parseInt(document.getElementById('dep-amt').value);
+            if (isNaN(amt) || amt < 50 || amt > 500) { setLog("❌ Вклад от 50$ до 500$!"); return; }
+            if ((u.wallets.bank || 0) < amt) { setLog("❌ Не хватает денег на Счёте Банка!"); return; }
+            const [hrs, pctStr, label] = document.getElementById('dep-term').value.split('|');
+            const bonusPct = parseInt(pctStr) + (hasSub(u, 'bankVip') ? 5 : 0);
+            const payout = Math.round(amt * (1 + bonusPct / 100));
+            u.wallets.bank -= amt;
+            cloudState.banks.bank += amt;
+            cloudState.deposits.push({ id: 'dep_' + Date.now(), uid: currentSession.id, userName: u.name, amount: amt, payout, hours: parseInt(hrs), daysLabel: label, status: 'pending', endAt: 0 });
+            addRankPoints(u, 'bank', Math.floor(amt / 20));
+            addHistory(`📈 ${u.name} подал заявку на вклад ${amt}$ (${label})`);
+            saveCloudData();
+            setLog("✅ Заявка на вклад отправлена Админу Банка!");
+        }
+
+        function claimDeposit(depId) {
+            const u = cloudState.users[currentSession.id];
+            const d = cloudState.deposits.find(x => x.id === depId && x.uid === currentSession.id && x.status === 'active');
+            if (!d || Date.now() < d.endAt) return;
+            if (cloudState.banks.bank < d.payout) { setLog("❌ В кассе Банка пока не хватает резерва!"); return; }
+            cloudState.banks.bank -= d.payout;
+            u.wallets.bank += d.payout;
+            d.status = 'claimed';
+            addHistory(`💰 ${u.name} забрал вклад +${d.payout}$`);
+            saveCloudData();
+            setLog(`🎉 Получено ${d.payout}$ на Счёт Банка!`);
+        }
+
+        function requestLoan() {
+            const u = cloudState.users[currentSession.id];
+            if (!canUserActInSector(u, 'bank')) { document.getElementById('pass-modal-overlay').style.display = 'flex'; return; }
+            const activeL = cloudState.loans.filter(l => l.uid === currentSession.id && l.status !== 'closed').length;
+            if (activeL >= 5) { setLog("❌ Максимум 5 кредитов!"); return; }
+            const amt = parseInt(document.getElementById('loan-amt').value);
+            const totalDue = Math.round(amt * 1.25);
+            cloudState.loans.push({ id: 'ln_' + Date.now(), uid: currentSession.id, userName: u.name, principal: amt, totalDue, paid: 0, status: 'pending', dueAt: 0 });
+            addHistory(`💳 ${u.name} запросил кредит ${amt}$`);
+            saveCloudData();
+            setLog("✅ Заявка на кредит отправлена Банкиру!");
+        }
+
+        function repayLoan(loanId) {
+            const u = cloudState.users[currentSession.id];
+            const l = cloudState.loans.find(x => x.id === loanId && x.status === 'active');
+            if (!l) return;
+            const overdueHrs = Date.now() > l.dueAt ? Math.floor((Date.now() - l.dueAt) / 3600000) : 0;
+            const rem = (l.totalDue - l.paid) + overdueHrs;
+            const pay = parseInt(document.getElementById('repay-' + loanId).value);
+            if (isNaN(pay) || pay < 1 || pay > rem) { setLog("❌ Неверная сумма погашения!"); return; }
+            if (pay < rem && pay < 10) { setLog("❌ Погашение частями от 10$!"); return; }
+            if ((u.wallets.bank || 0) < pay) { setLog("❌ Не хватает денег на Счёте Банка!"); return; }
+            u.wallets.bank -= pay;
+            cloudState.banks.bank += pay;
+            if (pay >= rem) {
+                l.paid = l.totalDue;
+                l.status = 'closed';
+                addHistory(`✅ ${u.name} полностью закрыл кредит ${l.principal}$!`);
+            } else {
+                l.paid += pay;
+                addHistory(`💳 ${u.name} внёс ${pay}$ по кредиту`);
+            }
+            addRankPoints(u, 'bank', Math.floor(pay / 20));
+            saveCloudData();
+            setLog(`✅ Внесено ${pay}$ в счёт кредита!`);
+        }
+
+        function buyStock(stkId) {
+            const u = cloudState.users[currentSession.id];
+            const s = cloudState.stocks.find(x => x.id === stkId);
+            if (!s || s.grayZone) return;
+            const price = getStockCurrentPrice(s);
+            if ((u.wallets.bank || 0) < price) { setLog("❌ Не хватает денег на Счёте Банка!"); return; }
+            u.wallets.bank -= price;
+            cloudState.banks.bank += price;
+            u.portfolio[stkId] = (u.portfolio[stkId] || 0) + 1;
+            addRankPoints(u, 'bank', Math.max(1, Math.floor(price / 20)));
+            addHistory(`📊 ${u.name} купил 1 акцию «${s.name}» за ${price}$`);
+            saveCloudData();
+            setLog(`✅ Куплена 1 акция за ${price}$`);
+        }
+
+        function sellAllStock(stkId) {
+            const u = cloudState.users[currentSession.id];
+            const s = cloudState.stocks.find(x => x.id === stkId);
+            if (!s || s.grayZone) return;
+            const qty = u.portfolio[stkId] || 0;
+            const gross = qty * getStockCurrentPrice(s);
+            if (gross < 10) { setLog("❌ Вывод от 10$!"); return; }
+            const feeRate = hasSub(u, 'bankVip') ? 0.02 : 0.05;
+            const fee = Math.max(1, Math.round(gross * feeRate));
+            const net = gross - fee;
+            if (cloudState.banks.bank < net) { setLog("❌ В кассе Банка не хватает средств для выкупа!"); return; }
+            u.portfolio[stkId] = 0;
+            cloudState.banks.bank -= net;
+            u.wallets.bank += net;
+            addRankPoints(u, 'bank', Math.max(1, Math.floor(gross / 20)));
+            addHistory(`📊 ${u.name} продал акции «${s.name}» на ${net}$ (комиссия ${fee}$)`);
+            saveCloudData();
+            setLog(`💰 Выведено ${net}$ на Счёт Банка!`);
+        }
+
+
+
+
+
+
+
+
+
+
+        function renderWorkSector() {
+            const box = document.getElementById('tab-sector');
+            const u = cloudState.users[currentSession.id];
+            const objTabs = cloudState.workObjects.map(o => `<button class="pill-btn ${activeWorkObj === o.id ? 'active' : ''}" onclick="activeWorkObj='${o.id}'; renderWorkSector();">${o.title}</button>`).join('');
+            const isWorkPro = hasSub(u, 'workPro');
+            const tasks = cloudState.workTasks.filter(t => t.objId === activeWorkObj && t.status !== 'paid');
+            const tHtml = tasks.map(t => {
+                const tooEarly = !isWorkPro && t.createdAt && (Date.now() - t.createdAt < 600000);
+                const forMe = t.assignee === 'all' || t.assignee === currentSession.id;
+                if (!forMe || tooEarly) return '';
+                const ptsMap = { 1: 10, 2: 20, 3: 35, 4: 50, 5: 75 };
+                let btn = '';
+                if (t.status === 'open') btn = `<button class="role-btn btn-green btn-sm" onclick="takeWorkTask('${t.id}')">✋ Взять в работу</button>`;
+                else if (t.status === 'taken' && t.takenBy === currentSession.id) btn = `<button class="role-btn btn-gold btn-sm" onclick="submitWorkTask('${t.id}')">✅ Сдать на проверку</button>`;
+                else if (t.status === 'review' && t.takenBy === currentSession.id) btn = `<span style="color:#fbbf24; font-size:12px;">⏳ На проверке у Админа Работы</span>`;
+                else btn = `<span style="color:var(--text-muted); font-size:12px;">Занято другим игроком</span>`;
+                return `<div class="sub-card">
+                    <div style="display:flex; justify-content:space-between; font-weight:bold;"><span>${t.title}</span><span style="color:#22c55e;">${t.reward}$</span></div>
+                    <div style="font-size:12px; color:var(--text-muted); margin:4px 0;">Сложность: ${'⭐'.repeat(t.diff || 1)} (+${ptsMap[t.diff || 1]} очков)</div>
+                    ${btn}
+                </div>`;
+            }).join('') || '<p style="color:var(--text-muted); padding:15px 0;">Свободных дел на этом объекте пока нет.</p>';
+            box.innerHTML = `<div class="card-box"><h3 style="margin-top:0;">💼 Объекты и задания</h3><div class="pill-tabs">${objTabs}</div>${tHtml}</div>`;
+        }
+
+        function takeWorkTask(tid) {
+            const t = cloudState.workTasks.find(x => x.id === tid && x.status === 'open');
+            if (!t) return;
+            t.status = 'taken';
+            t.takenBy = currentSession.id;
+            t.deadline = Date.now() + (t.hours || 24) * 3600000;
+            addHistory(`💼 ${cloudState.users[currentSession.id].name} взял дело «${t.title}»`);
+            saveCloudData();
+        }
+
+        function submitWorkTask(tid) {
+            const t = cloudState.workTasks.find(x => x.id === tid && x.takenBy === currentSession.id);
+            if (!t) return;
+            t.status = 'review';
+            addHistory(`✅ ${cloudState.users[currentSession.id].name} сдал дело «${t.title}»`);
+            saveCloudData();
+            setLog("✅ Отправлено на проверку!");
+        }
+
+        function renderFoodSector() {
+            const box = document.getElementById('tab-sector');
+            const u = cloudState.users[currentSession.id];
+            const objTabs = cloudState.foodObjects.map(o => `<button class="pill-btn ${activeFoodObj === o.id ? 'active' : ''}" onclick="activeFoodObj='${o.id}'; renderFoodSector();">${o.title}</button>`).join('');
+            const meals = [
+                { id: 'breakfast', label: '🍳 Завтрак' },
+                { id: 'lunch', label: '🍲 Обед' },
+                { id: 'dinner', label: '🍝 Ужин' },
+                { id: 'holiday', label: '🎄 Праздничные блюда' }
+            ];
+            const mealTabs = meals.map(m => `<button class="pill-btn ${activeFoodMeal === m.id ? 'active' : ''}" onclick="activeFoodMeal='${m.id}'; renderFoodSector();">${m.label}</button>`).join('');
+            const items = cloudState.foodMenu.filter(f => f.objId === activeFoodObj && f.meal === activeFoodMeal && f.qty > 0);
+            const curObjTitle = (cloudState.foodObjects.find(o => o.id === activeFoodObj) || {}).title || 'Можайское шоссе, 89 — Квартира 58';
+
+            let menuHtml = '';
+            if (!items.length) {
+                menuHtml = `<div style="padding:35px 10px; font-size:17px; font-weight:bold; color:var(--text-muted);">В наличии нет блюд</div>`;
+            } else {
+                menuHtml = items.map(f => {
+                    const discObj = cloudState.foodDiscounts.find(d => d.uid === currentSession.id && d.foodId === f.id);
+                    let finalPrice = discObj ? discObj.specialPrice : f.price;
+                    if (hasSub(u, 'foodGourmet')) finalPrice = Math.max(1, Math.round(finalPrice * 0.85));
+                    return `<div class="sub-card">
+                        <div style="display:flex; justify-content:space-between; font-weight:bold;"><span>${f.name} (ост. ${f.qty} шт)</span><span style="color:#22c55e;">${finalPrice}$ / ${finalPrice} б.</span></div>
+                        <button class="role-btn btn-green btn-sm" onclick="orderFoodItem('${f.id}','cash',${finalPrice})">💵 Заказать за $</button>
+                        <button class="role-btn btn-purple btn-sm" onclick="orderFoodItem('${f.id}','points',${finalPrice})">🎁 За баллы (${u.foodPoints} б.)</button>
+                    </div>`;
+                }).join('');
+            }
+            box.innerHTML = `<div class="card-box">
+                <h3 style="margin-top:0;">🛒 Магазин еды</h3>
+                <div class="pill-tabs">${objTabs}</div>
+                <div style="font-size:12px; color:#fbbf24; margin-bottom:8px;">📍 Кухня самовывоз: <b>${curObjTitle}</b></div>
+                <div class="pill-tabs">${mealTabs}</div>
+                ${menuHtml}
+                <hr style="border-color:var(--border-color); margin:12px 0;">
+                <div style="font-size:13px;">Бонусные баллы: <b>${u.foodPoints} б.</b> (1 балл = 1$, вывод в $ запрещён)</div>
+                <input type="number" id="conv-food-amt" class="text-input" value="10" min="1">
+                <button class="role-btn btn-gold btn-sm" onclick="convertCashToFoodPoints()">Обменять $ со Счёта Еды в баллы</button>
+            </div>`;
+        }
+
+        function convertCashToFoodPoints() {
+            const u = cloudState.users[currentSession.id];
+            const amt = parseInt(document.getElementById('conv-food-amt').value);
+            if (isNaN(amt) || amt < 1 || (u.wallets.food || 0) < amt) { setLog("❌ Не хватает долларов на Счёте Еды!"); return; }
+            u.wallets.food -= amt;
+            u.foodPoints += amt;
+            saveCloudData();
+            setLog(`✅ Обменяно ${amt}$ в ${amt} баллов!`);
+        }
+
+        function orderFoodItem(foodId, payType, price) {
+            const u = cloudState.users[currentSession.id];
+            const f = cloudState.foodMenu.find(x => x.id === foodId && x.qty > 0);
+            if (!f) return;
+            if (payType === 'cash') {
+                if ((u.wallets.food || 0) < price) { setLog("❌ Не хватает долларов на Счёте Еды!"); return; }
+                u.wallets.food -= price;
+                cloudState.banks.food += price;
+            } else {
+                if ((u.foodPoints || 0) < price) { setLog("❌ Не хватает бонусных баллов!"); return; }
+                u.foodPoints -= price;
+            }
+            f.qty -= 1;
+            const cbRate = hasSub(u, 'foodGourmet') ? 0.15 : 0.10;
+            const cbPts = Math.max(1, Math.ceil(price * cbRate));
+            u.foodPoints += cbPts;
+            addRankPoints(u, 'food', Math.max(1, Math.floor(price / 10)));
+            const objTitle = (cloudState.foodObjects.find(o => o.id === f.objId) || {}).title || 'Можайское шоссе, 89 — Квартира 58';
+            cloudState.foodOrders.unshift({
+                id: 'ord_' + Date.now(),
+                userName: u.name,
+                itemName: f.name,
+                price,
+                pickup: `Кухня самовывоз: ${objTitle}`,
+                time: new Date().toLocaleTimeString('ru-RU', { hour: '2-digit', minute: '2-digit' })
+            });
+            addHistory(`🛒 ${u.name} заказал «${f.name}» (${price}$) • Кухня самовывоз: ${objTitle}`);
+            saveCloudData();
+            setLog(`✅ Заказ оформлен! (+${cbPts} баллов) • Кухня самовывоз: ${objTitle}`);
+        }
+
+
+
+
+
+
+
+
+
+        function renderAdminTab() {
+            const box = document.getElementById('tab-admin');
+            const isGov = currentSession.role === 'gov';
+            const sec = isGov ? 'gov' : currentSession.sector;
+            const userOpts = Object.entries(cloudState.users).map(([id, u]) => `<option value="${id}">${u.avatar} ${u.name}</option>`).join('');
+
+            const tickets = cloudState.tickets.filter(t => t.target === sec && t.status === 'open');
+            const tHtml = tickets.map(t => `<div class="sub-card">
+                <b>🆘 От ${t.fromName} (${t.time}):</b> ${t.text}
+                <input type="text" id="rep-${t.id}" class="text-input" placeholder="Ответ игроку...">
+                <button class="role-btn btn-green btn-sm" onclick="replyTicket('${t.id}')">Ответить и закрыть</button>
+            </div>`).join('') || '<p style="font-size:12px; color:var(--text-muted);">Новых жалоб нет.</p>';
+
+            const reqs = cloudState.requests.filter(r => r.to === sec && r.status === 'open');
+            const rHtml = reqs.map(r => `<div class="sub-card">
+                <b>📩 ${r.fromName} просит ${r.amount}$:</b> ${r.note}<br>
+                <button class="role-btn btn-green btn-sm" onclick="handleMoneyReq('${r.id}', true)">✅ Выдать из кассы</button>
+                <button class="role-btn btn-red btn-sm" onclick="handleMoneyReq('${r.id}', false)">❌ Отказать</button>
+            </div>`).join('') || '<p style="font-size:12px; color:var(--text-muted);">Запросов денег нет.</p>';
+
+            const canMint = isGov || sec === 'casino' || sec === 'bank';
+            let cashHtml = `<div class="card-box"><h3 style="margin-top:0;">💰 Управление кассами</h3>
+                <div style="font-size:13px; margin-bottom:8px;">🏛️ Казна: <b>${cloudState.banks.gov}$</b> | 🎰 Казино: <b>${cloudState.banks.casino}$</b> | 🏦 Банк: <b>${cloudState.banks.bank}$</b> | 💼 Работа: <b>${cloudState.banks.work}$</b> | 🛒 Еда: <b>${cloudState.banks.food}$</b></div>`;
+            if (canMint) {
+                cashHtml += `<input type="number" id="adm-mint-val" class="text-input" value="500">
+                    <button class="role-btn btn-green btn-sm" onclick="admMintCash(1)">+ Пополнить свою кассу</button>
+                    <button class="role-btn btn-red btn-sm" onclick="admMintCash(-1)">- Убавить свою кассу</button>
+                    <select id="adm-grab-from" class="select-input"><option value="casino">Из Кассы Казино</option><option value="bank">Из Кассы Банка</option><option value="work">Из Кассы Работы</option><option value="food">Из Кассы Еды</option><option value="gov">Из Казны Государства</option></select>
+                    <button class="role-btn btn-gold btn-sm" onclick="admTransferCash('grab')">⬅ Забрать в свою кассу</button>
+                    <button class="role-btn btn-blue btn-sm" onclick="admTransferCash('send')">➡ Перевести в выбранную кассу</button>`;
+            } else {
+                cashHtml += `<select id="adm-send-to" class="select-input"><option value="casino">В Кассу Казино</option><option value="bank">В Кассу Банка</option><option value="gov">В Казну Государства</option></select>
+                    <input type="number" id="adm-mint-val" class="text-input" value="100">
+                    <button class="role-btn btn-blue btn-sm" onclick="admTransferCash('send_limited')">➡ Перевести из своей кассы</button>`;
+            }
+            cashHtml += `</div>`;
+
+            let locksHtml = '';
+            if (isGov || sec === 'casino') {
+                locksHtml = `<div class="card-box"><h3 style="margin-top:0;">🔒 Блокировки и скрытие списков</h3>
+                    <button class="role-btn btn-gold btn-sm" onclick="toggleGlobalHideLists()">👁️ Общие списки для всех: ${cloudState.hideLeaderboard ? 'Скрыты' : 'Видны'}</button>
+                    <button class="role-btn btn-red btn-sm" onclick="toggleSectorLock('bank')">🚫 Банк: ${cloudState.sectorLocks.bank ? 'ЗАКРЫТ' : 'Открыт'}</button>
+                    <button class="role-btn btn-red btn-sm" onclick="toggleSectorLock('work')">🚫 Работа: ${cloudState.sectorLocks.work ? 'ЗАКРЫТА' : 'Открыта'}</button>
+                    <button class="role-btn btn-red btn-sm" onclick="toggleSectorLock('food')">🚫 Еда: ${cloudState.sectorLocks.food ? 'ЗАКРЫТА' : 'Открыта'}</button>
+                    <select id="lock-uid" class="select-input">${userOpts}</select>
+                    <button class="role-btn btn-gray btn-sm" onclick="toggleUserLock('casino')">Блок Казино</button>
+                    <button class="role-btn btn-gray btn-sm" onclick="toggleUserLock('bank')">Блок Банка</button>
+                    <button class="role-btn btn-gray btn-sm" onclick="toggleUserLock('work')">Блок Работы</button>
+                    <button class="role-btn btn-gray btn-sm" onclick="toggleUserLock('food')">Блок Еды</button>
+                </div>`;
+            }
+
+
+
+
+
+
+
+
+
+            let specHtml = '';
+            if (sec === 'casino') {
+                const openL = cloudState.lotteries.filter(l => l.status === 'open').map(l => `<div class="sub-card"><b>${l.title}</b> (${l.participants.length} чел. • ${l.participants.length * l.fee}$)<br>
+                    <button class="role-btn btn-green btn-sm" onclick="drawLottery('${l.id}')">🎲 Разыграть (90% победителю)</button>
+                    <button class="role-btn btn-red btn-sm" onclick="cancelLottery('${l.id}')">↩️ Отменить и вернуть</button></div>`).join('');
+                specHtml = `<div class="card-box"><h3 style="margin-top:0;">🎟️ Лотерея и подписки</h3>
+                    <input type="text" id="lott-title" class="text-input" placeholder="Название лотереи">
+                    <input type="number" id="lott-fee" class="text-input" value="20" min="10" max="50" placeholder="Взнос (10–50$)">
+                    <button class="role-btn btn-gold" onclick="createLottery()">➕ Открыть лотерею</button>
+                    ${openL}
+                    <hr style="border-color:var(--border-color);">
+                    <select id="cas-sub-uid" class="select-input">${userOpts}</select>
+                    <button class="role-btn btn-blue btn-sm" onclick="adminGrantSub('plus',50,24)">⭐ Плюс (50$ в Банк)</button>
+                    <button class="role-btn btn-purple btn-sm" onclick="adminGrantSub('plus2',120,24)">💎 Плюс 2.0 (120$ в Банк)</button>
+                    <button class="role-btn btn-red btn-sm" onclick="adminGrantSub('prem',180,24)">👑 Премиум (180$ в Банк)</button>
+                </div>`;
+            } else if (sec === 'bank') {
+                const pendDeps = cloudState.deposits.filter(d => d.status === 'pending').map(d => `<div class="sub-card">📈 <b>${d.userName}</b>: вклад ${d.amount}$ (${d.daysLabel})<br>
+                    <button class="role-btn btn-green btn-sm" onclick="approveDeposit('${d.id}',true)">✅ Одобрить</button>
+                    <button class="role-btn btn-red btn-sm" onclick="approveDeposit('${d.id}',false)">❌ Отклонить</button></div>`).join('') || '<p style="font-size:12px; color:var(--text-muted);">Нет заявок на вклады</p>';
+                const pendLoans = cloudState.loans.filter(l => l.status === 'pending').map(l => {
+                    const cnt = cloudState.loans.filter(x => x.uid === l.uid && x.status === 'active').length;
+                    return `<div class="sub-card">💳 <b>${l.userName}</b>: кредит ${l.principal}$ (активных: ${cnt}/5)<br>
+                    <button class="role-btn btn-green btn-sm" onclick="approveLoan('${l.id}',true)">✅ Выдать</button>
+                    <button class="role-btn btn-red btn-sm" onclick="approveLoan('${l.id}',false)">❌ Отказать</button></div>`;
+                }).join('') || '<p style="font-size:12px; color:var(--text-muted);">Нет заявок на кредиты</p>';
+                const stkManage = cloudState.stocks.map(s => `<div class="sub-card"><b>${s.name}</b> (курс: ${getStockCurrentPrice(s)}$)<br>
+                    <button class="role-btn btn-gray btn-sm" onclick="toggleStockGray('${s.id}')">${s.grayZone ? '☀️ Включить' : '🌫️ Серая зона'}</button>
+                    <button class="role-btn btn-red btn-sm" onclick="deleteStockRefund('${s.id}')">🗑️ Удалить и вернуть $</button></div>`).join('');
+                specHtml = `<div class="card-box"><h3 style="margin-top:0;">🏦 Вклады, Кредиты и Акции</h3>
+                    ${pendDeps}${pendLoans}
+                    <hr style="border-color:var(--border-color);">
+                    <b>➕ Создать новую акцию:</b>
+                    <input type="text" id="new-stk-name" class="text-input" placeholder="Название акции">
+                    <input type="number" id="new-stk-base" class="text-input" value="5" min="2" placeholder="Стартовая цена ($)">
+                    <input type="number" id="new-stk-kcas" class="text-input" step="0.01" value="0.05" placeholder="+ за 1 игру в Казино/ч">
+                    <button class="role-btn btn-gold" onclick="createNewStock()">Создать акцию</button>
+                    ${stkManage}
+                </div>`;
+            }
+
+
+
+
+
+
+
+
+
+
+            else if (sec === 'work') {
+                const objOpts = cloudState.workObjects.map(o => `<option value="${o.id}">${o.title}</option>`).join('');
+                const revTasks = cloudState.workTasks.filter(t => t.status === 'review').map(t => `<div class="sub-card">✅ <b>${cloudState.users[t.takenBy]?.name}</b> сдал: «${t.title}» (${t.reward}$)<br>
+                    <button class="role-btn btn-green btn-sm" onclick="payWorkTask('${t.id}')">💰 Оплатить из Кассы Работы</button></div>`).join('');
+                specHtml = `<div class="card-box"><h3 style="margin-top:0;">💼 Объекты и дела</h3>
+                    <input type="text" id="new-work-obj" class="text-input" placeholder="Новый объект (Дом и квартира)">
+                    <button class="role-btn btn-blue btn-sm" onclick="addWorkObject()">➕ Добавить объект</button>
+                    <hr style="border-color:var(--border-color);">
+                    <select id="task-obj-sel" class="select-input">${objOpts}</select>
+                    <select id="task-preset" class="select-input">
+                        <option value="🧹 Пропылесосить">🧹 Пропылесосить</option>
+                        <option value="🍽️ Помыть посуду (всю)">🍽️ Помыть посуду (всю)</option>
+                        <option value="🍽️ Помыть посуду (часть)">🍽️ Помыть посуду (часть)</option>
+                        <option value="🛏️ Убраться в комнате">🛏️ Убраться в комнате</option>
+                        <option value="🛒 Сходить в магазин за продуктами">🛒 Сходить в магазин за продуктами</option>
+                        <option value="🗑️ Вынести мусор">🗑️ Вынести мусор</option>
+                    </select>
+                    <input type="text" id="task-rooms" class="text-input" placeholder="Комнаты (Кухня, Детская, Коридор, Спальня, Серверная)">
+                    <select id="task-assignee" class="select-input"><option value="all">👥 Все (любой человек)</option>${userOpts}</select>
+                    <select id="task-diff" class="select-input">
+                        <option value="1">Сложность ⭐ 1 (+10 очков)</option>
+                        <option value="2">Сложность ⭐⭐ 2 (+20 очков)</option>
+                        <option value="3">Сложность ⭐⭐⭐ 3 (+35 очков)</option>
+                        <option value="4">Сложность ⭐⭐⭐⭐ 4 (+50 очков)</option>
+                        <option value="5">Сложность ⭐⭐⭐⭐⭐ 5 (+75 очков)</option>
+                    </select>
+                    <input type="number" id="task-reward" class="text-input" value="20" min="10" placeholder="Оплата ($)">
+                    <button class="role-btn btn-gold" onclick="createWorkTask()">📢 Выставить задание</button>
+                    ${revTasks}
+                </div>`;
+            } else if (sec === 'food') {
+                const fObjOpts = cloudState.foodObjects.map(o => `<option value="${o.id}">${o.title}</option>`).join('');
+                const ordersHtml = cloudState.foodOrders.slice(0, 10).map(o => `<div class="sub-card" style="font-size:12px;">🍽️ <b>${o.userName}</b> заказал «${o.itemName}» (${o.price}$)<br>📍 ${o.pickup}</div>`).join('');
+                specHtml = `<div class="card-box"><h3 style="margin-top:0;">🛒 Пульт Магазина еды</h3>
+                    <input type="text" id="new-food-obj" class="text-input" placeholder="Новая точка (Дом и квартира)">
+                    <button class="role-btn btn-blue btn-sm" onclick="addFoodObject()">➕ Добавить точку самовывоза</button>
+                    <hr style="border-color:var(--border-color);">
+                    <select id="food-obj-sel" class="select-input">${fObjOpts}</select>
+                    <select id="food-meal-sel" class="select-input">
+                        <option value="breakfast">🍳 Завтрак</option>
+                        <option value="lunch">🍲 Обед</option>
+                        <option value="dinner">🍝 Ужин</option>
+                        <option value="holiday">🎄 Праздничные блюда</option>
+                    </select>
+                    <input type="text" id="food-item-name" class="text-input" placeholder="Название блюда">
+                    <input type="number" id="food-item-qty" class="text-input" value="5" min="1" placeholder="Количество штук">
+                    <input type="number" id="food-item-price" class="text-input" value="15" min="1" placeholder="Цена ($ или баллов)">
+                    <button class="role-btn btn-gold" onclick="addFoodMenuItem()">➕ Добавить блюдо в меню</button>
+                    <h4 style="margin-bottom:4px;">📋 Заказы на кухню:</h4>${ordersHtml}
+                </div>`;
+            } else if (isGov) {
+                const totalBudget = Object.values(cloudState.banks).reduce((a, b) => a + b, 0);
+                const allUsersTable = Object.entries(cloudState.users).map(([id, u]) => {
+                    const sumW = (u.wallets.casino || 0) + (u.wallets.bank || 0) + (u.wallets.work || 0) + (u.wallets.food || 0);
+                    const stkCount = Object.values(u.portfolio || {}).reduce((a, b) => a + b, 0);
+                    return `<div class="sub-card" style="font-size:12px;">
+                        <b>${u.avatar} ${u.name}</b> • Всего денег: <b style="color:#22c55e;">${sumW}$</b> | Акций: <b>${stkCount} шт.</b><br>
+                        🎰 ${u.wallets.casino}$ | 🏦 ${u.wallets.bank}$ | 💼 ${u.wallets.work}$ | 🛒 ${u.wallets.food}$ (${u.foodPoints} б.)
+                    </div>`;
+                }).join('');
+                const secAlerts = cloudState.securityAlerts.slice(0, 8).map(a => `<div class="sub-card" style="border-color:#ef4444; font-size:12px;">
+                    🚨 <b>[${a.time}]</b> Вход в <b>${a.victimName}</b> с чужого устройства ${a.deviceId} (владелец: <b>${a.suspectName}</b>)
+                </div>`).join('') || '<p style="font-size:12px; color:var(--text-muted);">Нарушений входа нет.</p>';
+                const resetsHtml = cloudState.passResets.map(r => `<div class="sub-card">🔑 <b>${r.name}</b> просит сбросить пароль <button class="role-btn btn-green btn-sm" onclick="approvePassReset('${r.id}')">✅ Сбросить пароль</button></div>`).join('');
+                const badTasks = cloudState.workTasks.map(t => `<div class="sub-card" style="font-size:12px;">💼 ${t.title} (${t.reward}$, ${t.status}) <button class="role-btn btn-red btn-sm" onclick="govDeleteTask('${t.id}')">🗑️ Удалить</button></div>`).join('');
+                const revStats = ['casino', 'bank', 'work', 'food', 'gov'].map(k => {
+                    const arr = cloudState.reviews.filter(x => x.target === k);
+                    const avg = arr.length ? (arr.reduce((a, b) => a + b.stars, 0) / arr.length).toFixed(1) : '0.0';
+                    return `${k.toUpperCase()}: <b>${avg}⭐</b> (${arr.length})`;
+                }).join(' | ');
+
+                specHtml = `<div class="card-box"><h3 style="margin-top:0;">🏛️ Верховный контроль Государства</h3>
+                    <div style="font-size:14px; color:#fbbf24; margin-bottom:8px;">💰 Общий бюджет портала: <b>${totalBudget}$</b></div>
+                    <button class="role-btn btn-gold btn-sm" onclick="cloudState.taxHoliday=!cloudState.taxHoliday; saveCloudData();">⚖️ Налоговые каникулы: ${cloudState.taxHoliday ? 'ВКЛ (0%)' : 'ВЫКЛ (Стандарт)'}</button>
+                    <div class="sub-card" style="font-size:12px;">⭐ Средние оценки: ${revStats}</div>
+                    <h4>🚨 Служба безопасности:</h4>${secAlerts}${resetsHtml}
+                    <h4>📊 Сводная таблица всех игроков и тайных счетов:</h4>${allUsersTable}
+                    <h4>🗑️ Модерация заданий Работы:</h4>${badTasks}
+                </div>`;
+            }
+
+            box.innerHTML = cashHtml + locksHtml + specHtml + `<div class="card-box"><h3 style="margin-top:0;">📩 Заявки и Поддержка</h3>${rHtml}${tHtml}</div>`;
+        }
+
+
+
+
+
+
+
+
+
+
+
+
+        function admMintCash(sign) {
+            const val = parseInt(document.getElementById('adm-mint-val').value);
+            if (isNaN(val) || val <= 0) return;
+            const k = currentSession.role === 'gov' ? 'gov' : currentSession.sector;
+            cloudState.banks[k] = Math.max(0, cloudState.banks[k] + val * sign);
+            saveCloudData();
+        }
+        function admTransferCash(mode) {
+            const val = parseInt(document.getElementById('adm-mint-val').value);
+            if (isNaN(val) || val <= 0) return;
+            const myK = currentSession.role === 'gov' ? 'gov' : currentSession.sector;
+            if (mode === 'send_limited') {
+                const toK = document.getElementById('adm-send-to').value;
+                if (cloudState.banks[myK] < val) return;
+                cloudState.banks[myK] -= val;
+                cloudState.banks[toK] += val;
+            } else {
+                const otherK = document.getElementById('adm-grab-from').value;
+                if (mode === 'grab') {
+                    if (cloudState.banks[otherK] < val) return;
+                    cloudState.banks[otherK] -= val;
+                    cloudState.banks[myK] += val;
+                } else {
+                    if (cloudState.banks[myK] < val) return;
+                    cloudState.banks[myK] -= val;
+                    cloudState.banks[otherK] += val;
+                }
+            }
+            saveCloudData();
+        }
+        function toggleGlobalHideLists() { cloudState.hideLeaderboard = !cloudState.hideLeaderboard; saveCloudData(); }
+        function toggleSectorLock(s) { cloudState.sectorLocks[s] = !cloudState.sectorLocks[s]; saveCloudData(); }
+        function toggleUserLock(s) { const u = cloudState.users[document.getElementById('lock-uid').value]; if (u) { u.locks[s] = !u.locks[s]; saveCloudData(); } }
+        function replyTicket(id) { const t = cloudState.tickets.find(x => x.id === id); if (t) { t.reply = document.getElementById('rep-' + id).value; t.status = 'closed'; saveCloudData(); } }
+        function handleMoneyReq(id, ok) {
+            const r = cloudState.requests.find(x => x.id === id);
+            if (!r) return;
+            r.status = ok ? 'approved' : 'declined';
+            if (ok) {
+                const k = currentSession.role === 'gov' ? 'gov' : currentSession.sector;
+                if (cloudState.banks[k] >= r.amount) {
+                    cloudState.banks[k] -= r.amount;
+                    cloudState.users[r.fromId].wallets.casino += r.amount;
+                }
+            }
+            saveCloudData();
+        }
+        function createLottery() {
+            const title = document.getElementById('lott-title').value.trim() || 'Портальная лотерея';
+            const fee = Math.min(50, Math.max(10, parseInt(document.getElementById('lott-fee').value) || 20));
+            cloudState.lotteries.push({ id: 'lt_' + Date.now(), title, fee, participants: [], status: 'open' });
+            saveCloudData();
+        }
+        function drawLottery(id) {
+            const l = cloudState.lotteries.find(x => x.id === id);
+            if (!l || !l.participants.length) return;
+            const pot = l.participants.length * l.fee;
+            const winner = l.participants[Math.floor(Math.random() * l.participants.length)];
+            const tax = cloudState.taxHoliday ? 0 : Math.round(pot * 0.10);
+            const prize = pot - tax;
+            cloudState.banks.bank += Math.ceil(tax / 2);
+            cloudState.banks.casino += Math.floor(tax / 2);
+            cloudState.users[winner.uid].wallets.casino += prize;
+            l.status = 'closed';
+            addHistory(`🎟️ В лотерее «${l.title}» победил ${winner.name} и забрал ${prize}$!`);
+            saveCloudData();
+        }
+        function cancelLottery(id) {
+            const l = cloudState.lotteries.find(x => x.id === id);
+            if (!l) return;
+            l.participants.forEach(p => { if (cloudState.users[p.uid]) cloudState.users[p.uid].wallets.casino += l.fee; });
+            l.status = 'cancelled';
+            saveCloudData();
+        }
+        function adminGrantSub(key, price, hrs) {
+            const u = cloudState.users[document.getElementById('cas-sub-uid').value];
+            if (!u || (u.wallets.casino || 0) < price) { setLog("❌ У игрока не хватает денег на счёте!"); return; }
+            u.wallets.casino -= price;
+            cloudState.banks.bank += price;
+            u.subs[key] = Date.now() + hrs * 3600000;
+            addHistory(`👑 Админ выдал ${u.name} подписку (${price}$ списано в Банк)`);
+            saveCloudData();
+        }
+
+
+
+
+
+
+
+
+
+        function approveDeposit(id, ok) {
+            const d = cloudState.deposits.find(x => x.id === id);
+            if (!d) return;
+            if (ok) { d.status = 'active'; d.endAt = Date.now() + d.hours * 3600000; }
+            else { d.status = 'declined'; cloudState.banks.bank -= d.amount; cloudState.users[d.uid].wallets.bank += d.amount; }
+            saveCloudData();
+        }
+        function approveLoan(id, ok) {
+            const l = cloudState.loans.find(x => x.id === id);
+            if (!l) return;
+            if (ok && cloudState.banks.bank >= l.principal) {
+                l.status = 'active';
+                l.dueAt = Date.now() + 172800000;
+                cloudState.banks.bank -= l.principal;
+                cloudState.users[l.uid].wallets.bank += l.principal;
+            } else { l.status = 'closed'; }
+            saveCloudData();
+        }
+        function createNewStock() {
+            const name = document.getElementById('new-stk-name').value.trim();
+            const basePrice = Math.max(2, parseInt(document.getElementById('new-stk-base').value) || 5);
+            const kCasino = parseFloat(document.getElementById('new-stk-kcas').value) || 0.05;
+            if (!name) return;
+            cloudState.stocks.push({ id: 'stk_' + Date.now(), name, basePrice, kCasino, kBank: 0.35, kWork: 0.20, kDemand: 0.10, grayZone: false });
+            saveCloudData();
+        }
+        function toggleStockGray(id) { const s = cloudState.stocks.find(x => x.id === id); if (s) { s.grayZone = !s.grayZone; saveCloudData(); } }
+        function deleteStockRefund(id) {
+            const idx = cloudState.stocks.findIndex(x => x.id === id);
+            if (idx === -1) return;
+            const s = cloudState.stocks[idx];
+            const p = getStockCurrentPrice(s);
+            Object.values(cloudState.users).forEach(u => {
+                const q = (u.portfolio && u.portfolio[id]) || 0;
+                if (q > 0) { u.wallets.bank += q * p; delete u.portfolio[id]; }
+            });
+            cloudState.stocks.splice(idx, 1);
+            saveCloudData();
+        }
+        function addWorkObject() { const t = document.getElementById('new-work-obj').value.trim(); if (t) { cloudState.workObjects.push({ id: 'obj_' + Date.now(), title: '🏠 ' + t }); saveCloudData(); } }
+        function createWorkTask() {
+            const objId = document.getElementById('task-obj-sel').value;
+            const preset = document.getElementById('task-preset').value;
+            const rooms = document.getElementById('task-rooms').value.trim();
+            const assignee = document.getElementById('task-assignee').value;
+            const diff = parseInt(document.getElementById('task-diff').value) || 1;
+            const reward = Math.max(10, parseInt(document.getElementById('task-reward').value) || 20);
+            const title = rooms ? `${preset} (${rooms})` : preset;
+            cloudState.workTasks.push({ id: 'wt_' + Date.now(), objId, title, assignee, diff, reward, status: 'open', createdAt: Date.now() });
+            addHistory(`📢 Новое задание в Работе: «${title}» (${reward}$)`);
+            saveCloudData();
+        }
+        function payWorkTask(id) {
+            const t = cloudState.workTasks.find(x => x.id === id && x.status === 'review');
+            if (!t) return;
+            if (cloudState.banks.work < t.reward) { setLog("❌ В Кассе Работы не хватает средств!"); return; }
+            const u = cloudState.users[t.takenBy];
+            cloudState.banks.work -= t.reward;
+            const net = (cloudState.taxHoliday || hasSub(u, 'workPro')) ? t.reward : applyTransferTax(t.reward, u).net;
+            u.wallets.work += net;
+            t.status = 'paid';
+            t.paidAt = Date.now();
+            const ptsMap = { 1: 10, 2: 20, 3: 35, 4: 50, 5: 75 };
+            addRankPoints(u, 'work', ptsMap[t.diff || 1]);
+            addHistory(`💰 ${u.name} получил зарплату ${net}$ за «${t.title}»`);
+            saveCloudData();
+        }
+        function addFoodObject() { const t = document.getElementById('new-food-obj').value.trim(); if (t) { cloudState.foodObjects.push({ id: 'fobj_' + Date.now(), title: '🏠 ' + t }); saveCloudData(); } }
+        function addFoodMenuItem() {
+            const objId = document.getElementById('food-obj-sel').value;
+            const meal = document.getElementById('food-meal-sel').value;
+            const name = document.getElementById('food-item-name').value.trim();
+            const qty = Math.max(1, parseInt(document.getElementById('food-item-qty').value) || 1);
+            const price = Math.max(1, parseInt(document.getElementById('food-item-price').value) || 10);
+            if (!name) return;
+            cloudState.foodMenu.push({ id: 'fm_' + Date.now(), objId, meal, name, qty, price });
+            saveCloudData();
+        }
+        function approvePassReset(id) {
+            const idx = cloudState.passResets.findIndex(x => x.id === id);
+            if (idx === -1) return;
+            const r = cloudState.passResets[idx];
+            if (cloudState.users[r.uid]) cloudState.users[r.uid].pass = '';
+            cloudState.passResets.splice(idx, 1);
+            saveCloudData();
+        }
+        function govDeleteTask(id) {
+            const idx = cloudState.workTasks.findIndex(x => x.id === id);
+            if (idx !== -1) { cloudState.workTasks.splice(idx, 1); saveCloudData(); }
+        }
+    </script>
+</body>
+</html>
