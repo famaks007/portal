@@ -319,7 +319,42 @@
             cursor: pointer;
         }
         .pill-btn.active { background: var(--accent-gold); color: #000; border-color: var(--accent-gold); }
-    </style>
+            .ny-timer-box {
+            background: rgba(15, 23, 42, 0.75);
+            border: 1px solid var(--accent-gold);
+            border-radius: 12px;
+            padding: 10px 12px;
+            margin: 12px 0;
+        }
+        .ny-timer-val {
+            font-size: 18px;
+            font-weight: bold;
+            color: var(--accent-gold);
+            letter-spacing: 0.5px;
+        }
+        .snow-layer {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            pointer-events: none;
+            overflow: hidden;
+            z-index: 50;
+        }
+        .snowflake {
+            position: absolute;
+            top: -20px;
+            color: #ffffff;
+            opacity: 0.65;
+            user-select: none;
+            animation: snowFall linear infinite;
+        }
+        @keyframes snowFall {
+            0% { transform: translateY(-20px) rotate(0deg); }
+            100% { transform: translateY(105vh) rotate(360deg); }
+        }
+
+
+
+</style>
 </head>
 
 
@@ -335,6 +370,15 @@
         <h2 style="margin: 6px 0;">Добро пожаловать в портал!</h2>
         <div style="display:inline-block; background:#fbbf24; color:#000; font-weight:bold; padding:4px 12px; border-radius:99px; font-size:13px; margin-bottom:12px;">Версия 1.1</div>
         <p style="color: var(--text-muted); font-size: 14px;">Единая экосистема: Казино, Банк, Работа и Магазин еды с общим аккаунтом и живой экономикой.</p>
+        
+
+        <div class="ny-timer-box">
+            <div style="font-size: 12px; color: var(--text-muted); margin-bottom: 4px;">🎄 До Нового 2027 года осталось:</div>
+            <div id="ny-countdown" class="ny-timer-val">Загрузка таймера...</div>
+        </div>
+
+
+
         <button class="role-btn btn-gold" onclick="openPortalHub()">🚀 Войти в портал</button>
     </div>
 
@@ -540,6 +584,49 @@
 
 
     <script>
+       
+
+        function startNewYearEffects() {
+            const box = document.createElement('div');
+            box.className = 'snow-layer';
+            const flakes = ['❄', '❅', '❆', '•'];
+            for (let i = 0; i < 22; i++) {
+                const s = document.createElement('div');
+                s.className = 'snowflake';
+                s.innerText = flakes[i % flakes.length];
+                s.style.left = Math.random() * 100 + 'vw';
+                s.style.fontSize = (10 + Math.random() * 12) + 'px';
+                s.style.animationDuration = (7 + Math.random() * 9) + 's';
+                s.style.animationDelay = (-Math.random() * 10) + 's';
+                box.appendChild(s);
+            }
+            document.body.appendChild(box);
+
+            function updateNyTimer() {
+                const el = document.getElementById('ny-countdown');
+                if (!el) return;
+                const now = new Date();
+                const nextYear = now.getMonth() === 0 && now.getDate() <= 7 ? now.getFullYear() : now.getFullYear() + 1;
+                const target = new Date(nextYear, 0, 1, 0, 0, 0);
+                const diff = target - now;
+                if (diff <= 0) {
+                    el.innerText = `🎉 С Новым ${nextYear} годом! 🥂`;
+                    return;
+                }
+                const d = Math.floor(diff / 86400000);
+                const h = Math.floor((diff % 86400000) / 3600000);
+                const m = Math.floor((diff % 3600000) / 60000);
+                const s = Math.floor((diff % 60000) / 1000);
+                el.innerText = `${d} дн. ${String(h).padStart(2,'0')}:${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}`;
+            }
+            updateNyTimer();
+            setInterval(updateNyTimer, 1000);
+        }
+        window.addEventListener('DOMContentLoaded', startNewYearEffects);
+
+
+
+
         const SUPABASE_URL = "https://yitfuirllpovnreofklw.supabase.co";
         const SUPABASE_KEY = "sb_publishable_TJJXH4wSnd4Y_ZdR9zlkDw_1ER98jPS";
 
