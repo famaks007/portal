@@ -1250,7 +1250,7 @@
 	        }
 
 
-
+	
 
 
 
@@ -2185,6 +2185,7 @@
                     <button class="role-btn btn-gray btn-sm" onclick="toggleUserLock('bank')">Блок Банка</button>
                     <button class="role-btn btn-gray btn-sm" onclick="toggleUserLock('work')">Блок Работы</button>
                     <button class="role-btn btn-gray btn-sm" onclick="toggleUserLock('food')">Блок Еды</button>
+                    <button class="role-btn btn-green btn-sm" onclick="unlockAllUsers()">🔓 Разблокировать всех</button>
                 </div>`;
             }
 
@@ -2263,6 +2264,8 @@
                         <option value="🛒 Сходить в магазин за продуктами">🛒 Сходить в магазин за продуктами</option>
                         <option value="🗑️ Вынести мусор">🗑️ Вынести мусор</option>
                     </select>
+
+                    <input type="text" id="task-custom" class="text-input" placeholder="Или впиши своё дело рукой (если не из списка выше)">
                     <input type="text" id="task-rooms" class="text-input" placeholder="Комнаты (Кухня, Детская, Коридор, Спальня, Серверная)">
                     <select id="task-assignee" class="select-input"><option value="all">👥 Все (любой человек)</option>${userOpts}</select>
                     <select id="task-diff" class="select-input">
@@ -2373,7 +2376,22 @@
         }
         function toggleGlobalHideLists() { cloudState.hideLeaderboard = !cloudState.hideLeaderboard; saveCloudData(); }
         function toggleSectorLock(s) { cloudState.sectorLocks[s] = !cloudState.sectorLocks[s]; saveCloudData(); }
-        function toggleUserLock(s) { const u = cloudState.users[document.getElementById('lock-uid').value]; if (u) { u.locks[s] = !u.locks[s]; saveCloudData(); } }
+       function toggleUserLock(s) {
+    const u = cloudState.users[document.getElementById('lock-uid').value];
+    if (!u) return;
+    if (!u.locks) u.locks = { casino: false, bank: false, work: false, food: false };
+    u.locks[s] = !u.locks[s];
+    saveCloudData();
+    alert(u.locks[s] ? `🔒 Раздел ЗАБЛОКИРОВАН для ${u.name}` : `🔓 Раздел РАЗБЛОКИРОВАН для ${u.name}`);
+}
+function unlockAllUsers() {
+    Object.values(cloudState.users).forEach(u => {
+        u.locks = { casino: false, bank: false, work: false, food: false };
+    });
+    saveCloudData();
+    alert("🔓 Все личные блокировки со всех игроков сняты!");
+}
+
         function replyTicket(id) { const t = cloudState.tickets.find(x => x.id === id); if (t) { t.reply = document.getElementById('rep-' + id).value; t.status = 'closed'; saveCloudData(); } }
         function handleMoneyReq(id, ok) {
             const r = cloudState.requests.find(x => x.id === id);
@@ -2472,18 +2490,21 @@
             cloudState.stocks.splice(idx, 1);
             saveCloudData();
         }
-        function addWorkObject() { const t = document.getElementById('new-work-obj').value.trim(); if (t) { cloudState.workObjects.push({ id: 'obj_' + Date.now(), title: '🏠 ' + t }); saveCloudData(); } }
-        function createWorkTask() {
+                function addWorkObject() { const t = document.getElementById('new-work-obj').value.trim(); if (t) { cloudState.workObjects.push({ id: 'obj_' + Date.now(), title: '🏠 ' + t }); saveCloudData(); } }
+                function createWorkTask() {
             const objId = document.getElementById('task-obj-sel').value;
             const preset = document.getElementById('task-preset').value;
+            const custom = document.getElementById('task-custom').value.trim();
+            const baseTask = custom ? `📝 ${custom}` : preset;
             const rooms = document.getElementById('task-rooms').value.trim();
             const assignee = document.getElementById('task-assignee').value;
             const diff = parseInt(document.getElementById('task-diff').value) || 1;
             const reward = Math.max(10, parseInt(document.getElementById('task-reward').value) || 20);
-            const title = rooms ? `${preset} (${rooms})` : preset;
+            const title = rooms ? `${baseTask} (${rooms})` : baseTask;
             cloudState.workTasks.push({ id: 'wt_' + Date.now(), objId, title, assignee, diff, reward, status: 'open', createdAt: Date.now() });
-            addHistory(`📢 Новое задание в Работе: «${title}» (${reward}$)`);
+            addHistory(`💼 Новое задание в Работе: «${title}» (${reward}$)`);
             saveCloudData();
+
         }
         function payWorkTask(id) {
             const t = cloudState.workTasks.find(x => x.id === id && x.status === 'review');
