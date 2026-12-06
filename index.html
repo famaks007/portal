@@ -2291,9 +2291,38 @@
                     <button class="role-btn btn-gold" onclick="createWorkTask()">📢 Выставить задание</button>
                     ${revTasks}
                 </div>`;
-            } else if (sec === 'food') {
+
+
+
+                       } else if (sec === 'food') {
                 const fObjOpts = cloudState.foodObjects.map(o => `<option value="${o.id}">${o.title}</option>`).join('');
                 const ordersHtml = cloudState.foodOrders.slice(0, 10).map(o => `<div class="sub-card" style="font-size:12px;">🍽️ <b>${o.userName}</b> заказал «${o.itemName}» (${o.price}$)<br>📍 ${o.pickup}</div>`).join('');
+                if (!window.adminFoodMenuOpen) window.adminFoodMenuOpen = false;
+                if (!window.adminFoodMenuMeal) window.adminFoodMenuMeal = 'breakfast';
+                const mealsList = [
+                    { id: 'breakfast', label: '🍳 Завтрак' },
+                    { id: 'lunch', label: '🍲 Обед' },
+                    { id: 'dinner', label: '🍝 Ужин' },
+                    { id: 'holiday', label: '🎄 Праздничные' }
+                ];
+                const mealTabsHtml = mealsList.map(m => `<button class="role-btn btn-sm ${window.adminFoodMenuMeal === m.id ? 'btn-gold' : 'btn-gray'}" onclick="window.adminFoodMenuMeal='${m.id}'; renderAdminTab();">${m.label}</button>`).join('');
+                const filteredMenu = (cloudState.foodMenu || []).filter(item => item.meal === window.adminFoodMenuMeal);
+                const menuItemsHtml = filteredMenu.map(item => {
+                    const obj = (cloudState.foodObjects || []).find(o => o.id === item.objId);
+                    const objTitle = obj ? obj.title : 'Кухня';
+                    return `<div class="sub-card" style="display:flex; justify-content:space-between; align-items:center; gap:8px; font-size:13px;">
+                        <div style="text-align:left;">
+                            <b>${item.name}</b> • <span style="color:#22c55e;">${item.price}$</span><br>
+                            <span style="font-size:11px; color:var(--text-muted);">${objTitle} • Остаток: <b style="color:var(--accent-gold);">${item.qty} шт.</b></span>
+                        </div>
+                        <div style="display:flex; align-items:center; gap:4px; flex-shrink:0;">
+                            <button class="role-btn btn-gray btn-sm" style="margin:0; padding:6px 10px;" onclick="changeFoodMenuQty('${item.id}', -1)">➖</button>
+                            <button class="role-btn btn-green btn-sm" style="margin:0; padding:6px 10px;" onclick="changeFoodMenuQty('${item.id}', 1)">➕</button>
+                            <button class="role-btn btn-red btn-sm" style="margin:0; padding:6px 10px;" onclick="deleteFoodMenuItem('${item.id}')">❌</button>
+                        </div>
+                    </div>`;
+                }).join('') || '<p style="font-size:12px; color:var(--text-muted); margin:8px 0;">В этой категории пока нет блюд.</p>';
+
                 specHtml = `<div class="card-box"><h3 style="margin-top:0;">🛒 Пульт Магазина еды</h3>
                     <input type="text" id="new-food-obj" class="text-input" placeholder="Новая точка (Дом и квартира)">
                     <button class="role-btn btn-blue btn-sm" onclick="addFoodObject()">➕ Добавить точку самовывоза</button>
@@ -2310,7 +2339,19 @@
                     <input type="number" id="food-item-price" class="text-input" value="15" min="1" placeholder="Цена ($ или баллов)">
                     <button class="role-btn btn-gold" onclick="addFoodMenuItem()">➕ Добавить блюдо в меню</button>
                     <h4 style="margin-bottom:4px;">📋 Заказы на кухню:</h4>${ordersHtml}
+                </div>
+                <div class="card-box">
+                    <button class="role-btn btn-blue" style="margin:0;" onclick="window.adminFoodMenuOpen=!window.adminFoodMenuOpen; renderAdminTab();">
+                        📋 Меню сейчас (${(cloudState.foodMenu || []).length} поз.) ${window.adminFoodMenuOpen ? '▲' : '▼'}
+                    </button>
+                    ${window.adminFoodMenuOpen ? `<div style="margin-top:10px;">
+                        <div style="display:flex; flex-wrap:wrap; justify-content:center; gap:4px; margin-bottom:8px;">${mealTabsHtml}</div>
+                        ${menuItemsHtml}
+                    </div>` : ''}
                 </div>`;
+
+
+
             } else if (isGov) {
                 const totalBudget = Object.values(cloudState.banks).reduce((a, b) => a + b, 0);
                 const allUsersTable = Object.entries(cloudState.users).map(([id, u]) => {
@@ -2331,6 +2372,9 @@
                     const avg = arr.length ? (arr.reduce((a, b) => a + b.stars, 0) / arr.length).toFixed(1) : '0.0';
                     return `${k.toUpperCase()}: <b>${avg}⭐</b> (${arr.length})`;
                 }).join(' | ');
+
+
+
 
                 specHtml = `<div class="card-box"><h3 style="margin-top:0;">🏛️ Верховный контроль Государства</h3>
                     <div style="font-size:14px; color:#fbbf24; margin-bottom:8px;">💰 Общий бюджет портала: <b>${totalBudget}$</b></div>
@@ -2544,6 +2588,36 @@ function unlockAllUsers() {
             cloudState.foodMenu.push({ id: 'fm_' + Date.now(), objId, meal, name, qty, price });
             saveCloudData();
         }
+
+        function changeFoodMenuQty(id, delta) {
+            const idx = (cloudState.foodMenu || []).findIndex(x => x.id === id);
+            if (idx === -1) return;
+            const item = cloudState.foodMenu[idx];
+            item.qty = (item.qty || 0) + delta;
+            if (item.qty <= 0) {
+                cloudState.foodMenu.splice(idx, 1);
+                setLog(`🗑️ Блюдо «${item.name}» закончилось и убрано из меню`);
+            } else {
+                setLog(`🍽️ «${item.name}»: теперь в наличии ${item.qty} шт.`);
+            }
+            saveCloudData();
+        }
+
+        function deleteFoodMenuItem(id) {
+            const idx = (cloudState.foodMenu || []).findIndex(x => x.id === id);
+            if (idx === -1) return;
+            const removed = cloudState.foodMenu.splice(idx, 1)[0];
+            setLog(`❌ Блюдо «${removed.name}» удалено из меню`);
+            saveCloudData();
+        }
+
+      
+
+
+
+
+
+
         function approvePassReset(id) {
             const idx = cloudState.passResets.findIndex(x => x.id === id);
             if (idx === -1) return;
