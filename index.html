@@ -1671,23 +1671,27 @@
 
 
 
+
         function playDice() {
             const u = cloudState.users[currentSession.id];
             if (!u || isGameAnimating) return;
             if (!canUserActInSector(u, 'casino')) { document.getElementById('pass-modal-overlay').style.display = 'flex'; return; }
+            if (!u.wallets) u.wallets = { casino: Number(u.bal) || 0, bank: 0, work: 0, food: 0 };
             const sub = getBestCasinoSub(u);
             const maxFree = sub === 'prem' ? 10 : (sub === 'plus2' ? 8 : (sub === 'plus' ? 5 : 0));
             const isFree = (u.freeDiceUsed || 0) < maxFree;
             const cost = isFree ? 0 : 3;
             const prize = sub === 'prem' ? 22 : (sub === 'plus2' ? 20 : (sub === 'plus' ? 18 : 15));
-            if ((u.wallets.casino || 0) < cost) { setLog("❌ Не хватает 3$!"); return; }
-            if ((cloudState.banks.casino || 0) + cost < prize) { setLog("❌ В кассе Казино мало средств!"); return; }
+            const curBal = Number(u.wallets.casino) || 0;
+            if (curBal < cost) { setLog("❌ Не хватает 3$!"); return; }
+            if ((Number(cloudState.banks.casino) || 0) + cost < prize) { setLog("❌ В кассе Казино мало средств!"); return; }
 
             isGameAnimating = true;
             const btn = document.getElementById('dice-btn');
             if (btn) btn.disabled = true;
-            u.wallets.casino -= cost;
-            cloudState.banks.casino += cost;
+            u.wallets.casino = curBal - cost;
+            u.bal = u.wallets.casino;
+            cloudState.banks.casino = (Number(cloudState.banks.casino) || 0) + cost;
             if (isFree) u.freeDiceUsed = (u.freeDiceUsed || 0) + 1;
             cloudState.casinoHourlyGames.push(Date.now());
             document.getElementById('nav-balance').innerText = u.wallets.casino;
@@ -1719,7 +1723,11 @@
                 u.games = (u.games || 0) + 1;
                 addRankPoints(u, 'casino', 5);
                 if (d1 === d2) {
-                    u.wallets.casino += prize; cloudState.banks.casino -= prize; u.wins = (u.wins || 0) + 1;
+                    u.wallets.casino = (Number(u.wallets.casino) || 0) + prize;
+                    u.bal = u.wallets.casino;
+                    cloudState.banks.casino = (Number(cloudState.banks.casino) || 0) - prize;
+                    u.wins = (u.wins || 0) + 1;
+                    document.getElementById('nav-balance').innerText = u.wallets.casino;
                     addHistory(`🎲 ${u.name} выбил дубль ${d1}-${d2} (+${prize}$)`);
                     setLog(`🎉 ДУБЛЬ ${d1}-${d2}! +${prize}$`);
                 } else {
@@ -1730,6 +1738,9 @@
                 saveCloudData();
             }, 750);
         }
+
+
+
 
         function spinBonusWheel(type) {
             const u = cloudState.users[currentSession.id];
