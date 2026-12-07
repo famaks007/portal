@@ -515,7 +515,7 @@
             if (!nick || !pass) return alert("!");
             if (Object.values(cloudState.users).some(u => u.nick.toLowerCase() === nick.toLowerCase())) return alert("Exists!");
             const devAcc = Number(localStorage.getItem("portal_dev_regs") || 0);
-            if (devAcc >= 2) return alert("🚫 Max 2!");
+            
 
             const uid = "u_" + Date.now();
             cloudState.users[uid] = {
