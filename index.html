@@ -3,185 +3,166 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>Игровой Портал — Версия 2.0</title>
+    <title>Портал 2027 — Версия 1.8</title>
     <style>
-        :root {
-            --bg-main: #171514;
-            --bg-card: #221f1d;
-            --bg-sub: #2d2926;
-            --border-color: #453e39;
-            --text-main: #f4efe9;
-            --text-muted: #b0a69c;
-            --accent-gold: #e69d2e;
-            --accent-orange: #e06d24;
-            --accent-green: #2d8a66;
-            --accent-red: #9e353a;
+        :root, [data-theme="dark"] {
+            --bg-main: #181412; --bg-card: #241f1c; --bg-sub: #2e2724;
+            --text-main: #f4ece6; --text-muted: #a6988e; --border-color: #3d342f;
+            --accent-gold: #e69d2e; --accent-green: #34b384; --accent-red: #eb5e65;
+            --shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
         }
-        body.theme-light {
-            --bg-main: #f5f2ed; --bg-card: #ffffff; --bg-sub: #ebe5dc;
-            --border-color: #d6ccc0; --text-main: #26201b; --text-muted: #6b5e53;
+        [data-theme="light"] {
+            --bg-main: #f7f3ee; --bg-card: #ffffff; --bg-sub: #f0e9e0;
+            --text-main: #2c241e; --text-muted: #78695e; --border-color: #e0d6cb;
+            --accent-gold: #d98218; --accent-green: #22996d; --accent-red: #d9434a;
+            --shadow: 0 6px 20px rgba(44, 36, 30, 0.08);
         }
-        body.theme-sunset {
-            --bg-main: #261612; --bg-card: #361e18; --bg-sub: #472820;
-            --border-color: #6b3d30; --text-main: #fff1eb; --text-muted: #d9b4a7;
+        [data-theme="sunset"] {
+            --bg-main: #26181c; --bg-card: #362228; --bg-sub: #472c34;
+            --text-main: #ffece6; --text-muted: #c9a39b; --border-color: #5c3a43;
+            --accent-gold: #ff7b54; --accent-green: #4ecdc4; --accent-red: #ff5252;
+            --shadow: 0 8px 24px rgba(20, 8, 12, 0.4);
         }
-        body.theme-orange {
-            --bg-main: #2b180b; --bg-card: #3d2210; --bg-sub: #522e16;
-            --border-color: #7d4722; --text-main: #fff3e6; --text-muted: #e3be9b;
+        [data-theme="orange"] {
+            --bg-main: #24170e; --bg-card: #332114; --bg-sub: #452c1b;
+            --text-main: #fff3e6; --text-muted: #cca88b; --border-color: #5c3b24;
+            --accent-gold: #ff922b; --accent-green: #40c057; --accent-red: #fa5252;
+            --shadow: 0 8px 24px rgba(24, 12, 4, 0.4);
         }
-        body.theme-terracotta {
-            --bg-main: #241714; --bg-card: #33201c; --bg-sub: #452b26;
-            --border-color: #69423a; --text-main: #f7ece8; --text-muted: #ccb2ab;
+        [data-theme="terracotta"] {
+            --bg-main: #291b18; --bg-card: #3b2723; --bg-sub: #4d332e;
+            --text-main: #faede8; --text-muted: #c7a69f; --border-color: #63423c;
+            --accent-gold: #e07a5f; --accent-green: #81b29a; --accent-red: #e63946;
+            --shadow: 0 8px 24px rgba(20, 10, 8, 0.4);
         }
-        body.theme-blue {
-            --bg-main: #111b26; --bg-card: #192736; --bg-sub: #22354a;
-            --border-color: #334f6e; --text-main: #ebf3fa; --text-muted: #9eb6cf;
+        [data-theme="blue"] {
+            --bg-main: #151e29; --bg-card: #1e2b3b; --bg-sub: #27384d;
+            --text-main: #eaf2fa; --text-muted: #98aec7; --border-color: #344a66;
+            --accent-gold: #4dabf7; --accent-green: #38d9a9; --accent-red: #ff6b6b;
+            --shadow: 0 8px 24px rgba(8, 14, 22, 0.4);
         }
-        body.theme-mint {
-            --bg-main: #11211c; --bg-card: #182e27; --bg-sub: #213d34;
-            --border-color: #325c4f; --text-main: #e8f7f2; --text-muted: #9ec7ba;
+        [data-theme="mint"] {
+            --bg-main: #132420; --bg-card: #1b332e; --bg-sub: #24453e;
+            --text-main: #e6faf5; --text-muted: #93c4b8; --border-color: #305c53;
+            --accent-gold: #3bc9db; --accent-green: #51cf66; --accent-red: #ff6b6b;
+            --shadow: 0 8px 24px rgba(6, 18, 15, 0.4);
         }
-        body.theme-lavender {
-            --bg-main: #1d1726; --bg-card: #282036; --bg-sub: #362b47;
-            --border-color: #51416b; --text-main: #f2edfa; --text-muted: #baa9d4;
+        [data-theme="lavender"] {
+            --bg-main: #1e192b; --bg-card: #2b243d; --bg-sub: #382f4f;
+            --text-main: #f3efff; --text-muted: #b0a4cc; --border-color: #493d66;
+            --accent-gold: #b197fc; --accent-green: #63e6be; --accent-red: #ff8787;
+            --shadow: 0 8px 24px rgba(12, 9, 20, 0.4);
         }
         * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
         body {
             margin: 0; padding: 0; background: var(--bg-main); color: var(--text-main);
-            min-height: 100vh; overflow-x: hidden; transition: background 0.25s ease;
+            min-height: 100vh; overflow-x: hidden; transition: background 0.3s, color 0.3s;
         }
-        .container { max-width: 520px; margin: 0 auto; padding: 14px; position: relative; z-index: 2; transition: max-width 0.25s ease; }
-        body.pc-mode .container { max-width: 1080px; }
-        body.pc-mode .pc-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; align-items: start; }
-        body.pc-mode .pc-grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; align-items: start; }
+        .container { max-width: 520px; margin: 0 auto; padding: 14px; position: relative; z-index: 2; }
+        body.pc-mode .container { max-width: 1040px; }
+        body.pc-mode .pc-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
         .card-box {
             background: var(--bg-card); border: 1px solid var(--border-color);
-            border-radius: 16px; padding: 16px; margin-bottom: 12px;
-            box-shadow: 0 8px 24px rgba(0,0,0,0.26);
+            border-radius: 18px; padding: 16px; margin-bottom: 14px; box-shadow: var(--shadow);
         }
         .sub-card {
             background: var(--bg-sub); border: 1px solid var(--border-color);
-            border-radius: 12px; padding: 10px 12px; margin-bottom: 8px;
+            border-radius: 12px; padding: 11px; margin-bottom: 8px;
         }
+
+
+
+
+
+
         .role-btn {
-            width: 100%; padding: 11px 14px; border: none; border-radius: 11px;
-            font-size: 14px; font-weight: 600; cursor: pointer; margin-bottom: 8px;
-            color: #fff; transition: transform 0.15s ease, opacity 0.15s ease;
-            display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+            border: none; border-radius: 12px; padding: 11px 14px; font-size: 14px;
+            font-weight: 700; cursor: pointer; transition: transform 0.12s; color: #fff;
         }
-        .role-btn:active { transform: scale(0.98); }
-        .btn-gold { background: linear-gradient(135deg, #e08b24, #b86614); }
-        .btn-green { background: linear-gradient(135deg, #2e8f69, #1f664a); }
-        .btn-red { background: linear-gradient(135deg, #a6383e, #7a2328); }
-        .btn-gray { background: var(--bg-sub); border: 1px solid var(--border-color); color: var(--text-main); }
-        .btn-sm { width: auto; padding: 7px 11px; font-size: 12px; border-radius: 9px; margin-bottom: 0; }
+        .role-btn:active { transform: scale(0.97); }
+        .btn-gold { background: linear-gradient(135deg, var(--accent-gold), #c77d14); color: #1a120b; }
+        .btn-green { background: var(--accent-green); color: #0f241c; }
+        .btn-red { background: var(--accent-red); color: #fff; }
+        .btn-gray { background: var(--bg-sub); color: var(--text-main); border: 1px solid var(--border-color); }
+        .btn-sm { padding: 6px 10px; font-size: 12px; border-radius: 9px; }
         .text-input, .select-input {
-            width: 100%; padding: 10px 12px; border-radius: 11px;
-            border: 1px solid var(--border-color); background: var(--bg-sub);
-            color: var(--text-main); font-size: 14px; margin-bottom: 8px; outline: none;
-        }
-        .text-input:focus, .select-input:focus { border-color: var(--accent-gold); }
-
-
-
-
-
-
-
-
-
-
-
-
-        .wheel-wrap {
-            position: relative; width: 224px; height: 224px; margin: 14px auto;
-            border-radius: 50%; padding: 11px;
-            background: linear-gradient(145deg, #f2be5c, #8c5a10);
-            box-shadow: 0 10px 26px rgba(0,0,0,0.45), inset 0 2px 5px rgba(255,255,255,0.4);
-        }
-        .wheel-pointer {
-            position: absolute; top: -6px; left: 50%; transform: translateX(-50%);
-            width: 0; height: 0; border-left: 11px solid transparent;
-            border-right: 11px solid transparent; border-top: 20px solid #ffd56b;
-            filter: drop-shadow(0 3px 4px rgba(0,0,0,0.65)); z-index: 5;
-        }
-        .roulette-disc {
-            width: 100%; height: 100%; border-radius: 50%; border: 3px solid #2e1e09;
-            background: repeating-conic-gradient(from 0deg, #9c2b31 0deg 30deg, #252a32 30deg 60deg);
-            transition: transform 2.4s cubic-bezier(0.14, 0.86, 0.22, 1);
-            position: relative;
-        }
-        .roulette-hub {
-            position: absolute; inset: 35%; border-radius: 50%;
-            background: radial-gradient(circle, #f5c96b 0%, #87560e 100%);
-            border: 3px solid #2b1c08; display: flex; align-items: center;
-            justify-content: center; font-size: 12px; font-weight: 800; color: #2b1c08;
-        }
-        .dice-row { display: flex; justify-content: center; gap: 16px; margin: 14px 0; }
-        .die-box {
-            width: 58px; height: 58px; border-radius: 14px;
-            background: linear-gradient(145deg, #fffbf2, #e5dac5);
-            color: #261e18; font-size: 28px; font-weight: 800;
-            display: flex; align-items: center; justify-content: center;
-            box-shadow: 0 6px 14px rgba(0,0,0,0.38), inset 0 -3px 0 #c7b89e;
-            border: 2px solid #d9a738;
-        }
-        .shake { animation: dieShake 0.45s ease-in-out; }
-        @keyframes dieShake {
-            0%, 100% { transform: rotate(0deg) scale(1); }
-            25% { transform: rotate(-18deg) scale(1.1); }
-            50% { transform: rotate(18deg) scale(1.1); }
-            75% { transform: rotate(-10deg) scale(1.05); }
-        }
-        .navbar {
-            display: flex; justify-content: space-between; align-items: center;
-            background: var(--bg-card); border: 1px solid var(--border-color);
-            border-radius: 14px; padding: 10px 12px; margin-bottom: 12px;
-            position: sticky; top: 8px; z-index: 25; box-shadow: 0 6px 18px rgba(0,0,0,0.3);
-        }
-        .nav-right { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
-        .top-icon-btn {
-            position: relative; background: var(--bg-sub); border: 1px solid var(--border-color);
-            color: var(--text-main); border-radius: 10px; padding: 6px 9px;
-            font-size: 15px; cursor: pointer;
-        }
-        .unread-badge {
-            position: absolute; top: -7px; right: -7px;
-            background: #ff4522; color: #ffffff; font-size: 11px; font-weight: 800;
-            min-width: 20px; height: 20px; border-radius: 99px;
-            border: 2px solid var(--bg-card);
-            box-shadow: 0 2px 6px rgba(255, 69, 34, 0.65);
-            display: flex; align-items: center; justify-content: center; padding: 0 4px;
+            width: 100%; padding: 10px 12px; border-radius: 11px; border: 1px solid var(--border-color);
+            background: var(--bg-sub); color: var(--text-main); font-size: 14px; margin-bottom: 8px; outline: none;
         }
         .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
         .tile-btn {
-            background: linear-gradient(145deg, var(--bg-sub), var(--bg-card));
-            border: 1px solid var(--border-color); border-radius: 16px;
-            padding: 18px 12px; text-align: center; cursor: pointer;
-            color: var(--text-main); transition: border-color 0.2s ease, transform 0.2s ease;
+            background: var(--bg-sub); border: 1px solid var(--border-color); border-radius: 16px;
+            padding: 16px 10px; text-align: center; cursor: pointer; transition: transform 0.15s;
         }
-        .tile-btn:hover { border-color: var(--accent-gold); transform: translateY(-2px); }
-        .tab-content { display: none; }
-        .modal-bg {
-            display: none; position: fixed; inset: 0; background: rgba(12, 10, 9, 0.84);
-            z-index: 100; align-items: center; justify-content: center; padding: 14px;
+        .tile-btn:active { transform: scale(0.96); }
+        .top-bar {
+            display: flex; justify-content: space-between; align-items: center; gap: 6px;
+            background: var(--bg-card); border: 1px solid var(--border-color);
+            border-radius: 16px; padding: 10px 12px; margin-bottom: 12px;
+        }
+        .top-icon-btn {
+            position: relative; background: var(--bg-sub); border: 1px solid var(--border-color);
+            color: var(--text-main); border-radius: 10px; padding: 7px 9px; font-size: 15px; cursor: pointer;
+        }
+        .unread-badge {
+            position: absolute; top: -6px; right: -6px; background: #ff3b30; color: #fff;
+            font-size: 11px; font-weight: 800; padding: 2px 6px; border-radius: 10px;
+            box-shadow: 0 0 10px rgba(255, 59, 48, 0.85); animation: pulseBadge 1.4s infinite;
+        }
+        @keyframes pulseBadge { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.15); } }
+        .wheel-wrap { position: relative; width: 170px; height: 170px; margin: 12px auto; }
+        .wheel-pointer {
+            position: absolute; top: -10px; left: 50%; transform: translateX(-50%);
+            border-left: 10px solid transparent; border-right: 10px solid transparent;
+            border-top: 18px solid var(--accent-gold); z-index: 5;
+        }
+        .roulette-disc {
+            width: 100%; height: 100%; border-radius: 50%; border: 5px solid var(--accent-gold);
+            background: repeating-conic-gradient(#8c2633 0deg 30deg, #2b292e 30deg 60deg);
+            transition: transform 2.4s cubic-bezier(0.15, 0.85, 0.25, 1);
+            display: flex; align-items: center; justify-content: center;
+        }
+        .roulette-hub {
+            width: 44px; height: 44px; border-radius: 50%; background: var(--bg-card);
+            border: 3px solid var(--accent-gold); display: flex; align-items: center;
+            justify-content: center; font-weight: 800; font-size: 12px;
+        }
+        .dice-row { display: flex; justify-content: center; gap: 14px; margin: 12px 0; }
+        .die-box {
+            width: 54px; height: 54px; border-radius: 13px; background: var(--bg-card);
+            border: 2px solid var(--accent-gold); display: flex; align-items: center;
+            justify-content: center; font-size: 26px; font-weight: 900; color: var(--accent-gold);
+        }
+        .die-box.shake { animation: diceRoll 0.45s ease-in-out; }
+        @keyframes diceRoll {
+            0% { transform: rotate(0deg) scale(1); }
+            30% { transform: rotate(-18deg) scale(1.12); }
+            70% { transform: rotate(18deg) scale(1.12); }
+            100% { transform: rotate(0deg) scale(1); }
+        }
+        .stock-chart {
+            display: flex; align-items: flex-end; gap: 4px; height: 58px;
+            background: var(--bg-card); border-radius: 10px; padding: 6px;
+            margin: 6px 0; border: 1px solid var(--border-color);
+        }
+        .stock-bar { flex: 1; border-radius: 4px 4px 0 0; min-height: 6px; transition: height 0.3s; }
+        .modal-backdrop {
+            position: fixed; inset: 0; background: rgba(0, 0, 0, 0.72);
+            display: none; align-items: center; justify-content: center; z-index: 100; padding: 14px;
         }
         .modal-card {
             background: var(--bg-card); border: 1px solid var(--border-color);
-            border-radius: 18px; padding: 18px; width: 100%; max-width: 480px;
-            max-height: 88vh; overflow-y: auto;
+            border-radius: 18px; width: 100%; max-width: 440px; max-height: 88vh;
+            overflow-y: auto; padding: 16px;
         }
-        .season-layer { position: fixed; inset: 0; pointer-events: none; overflow: hidden; z-index: 1; }
-        .fall-item { position: absolute; top: -25px; user-select: none; opacity: 0.78; animation: seasonFall linear infinite; }
-        @keyframes seasonFall {
-            0% { transform: translateY(-25px) translateX(0) rotate(0deg); }
-            50% { transform: translateY(50vh) translateX(18px) rotate(180deg); }
-            100% { transform: translateY(105vh) translateX(-10px) rotate(360deg); }
-        }
-        .summer-branch { position: fixed; font-size: 40px; z-index: 2; pointer-events: none; opacity: 0.88; }
-        .summer-bird {
-            position: fixed; font-size: 22px; z-index: 3; pointer-events: none;
-            transition: left 3.2s ease-in-out, top 3.2s ease-in-out;
+        #season-layer { position: fixed; inset: 0; pointer-events: none; z-index: 1; overflow: hidden; }
+        .season-particle { position: absolute; top: -30px; opacity: 0.72; animation: fallDown linear infinite; }
+        @keyframes fallDown { 0% { transform: translateY(-20px) rotate(0deg); } 100% { transform: translateY(105vh) rotate(360deg); } }
+        .season-bird { position: absolute; font-size: 18px; opacity: 0.65; animation: flyAcross linear infinite; }
+        @keyframes flyAcross {
+            0% { transform: translateX(-40px) translateY(0px); }
+            50% { transform: translateX(50vw) translateY(-18px); }
+            100% { transform: translateX(108vw) translateY(5px); }
         }
     </style>
 </head>
@@ -190,91 +171,79 @@
 
 
 
-
-
-
-
-
-
 <body>
-    <div id="season-container" class="season-layer"></div>
-
-    <div id="maintenance-overlay" style="display:none; position:fixed; inset:0; background:rgba(20,16,14,0.98); z-index:9999; flex-direction:column; justify-content:center; align-items:center; padding:24px; text-align:center;">
-        <div style="font-size:56px; margin-bottom:12px;">🚧</div>
-        <h2 style="color:var(--accent-gold); margin:0 0 10px 0;">Ведутся технические работы</h2>
-        <p style="color:var(--text-muted); max-width:360px; font-size:15px; line-height:1.5;">Портал временно закрыт для игроков на обновление.<br>Менеджер, Админы и Государство продолжают работу.</p>
-        <div style="margin-top:16px; font-size:12px; color:var(--text-muted);">Страница обновится автоматически после завершения...</div>
+    <div id="season-layer"></div>
+    <div id="maintenance-overlay" style="display:none; position:fixed; inset:0; background:var(--bg-main); z-index:999; flex-direction:column; align-items:center; justify-content:center; text-align:center; padding:24px;">
+        <div style="font-size:48px;">🚧</div>
+        <h2>Технические работы</h2>
+        <p style="color:var(--text-muted); max-width:340px;">Портал временно закрыт на обслуживание. Как только всё завершится, страница обновится автоматически!</p>
     </div>
 
     <div class="container">
-        <div id="welcome-screen" class="card-box" style="text-align:center; margin-top:24px;">
-            <div style="font-size:46px; margin-bottom:8px;">🏰</div>
-            <h2 style="margin:0 0 6px 0;">Добро пожаловать в портал!</h2>
-            <div style="color:var(--accent-gold); font-weight:700; font-size:14px; margin-bottom:10px;">Версия 2.0</div>
-            <p style="color:var(--text-muted); font-size:13px; line-height:1.45;">Единая экосистема с тремя изолированными уровнями доступа, честной экономикой и общим банковским резервом.</p>
-            <div id="ny-timer-card" class="sub-card" style="margin:12px 0; border-color:var(--accent-gold);">
-                <div style="font-size:12px; color:var(--text-muted);">🎄 До Нового года осталось:</div>
-                <div id="ny-countdown" style="font-size:19px; font-weight:800; color:var(--accent-gold); margin-top:3px;">...</div>
+        <div id="welcome-screen">
+            <div class="card-box" style="text-align:center; margin-top:26px;">
+                <div style="font-size:12px; color:var(--accent-gold); font-weight:800;">ВЕРСИЯ 1.8</div>
+                <div style="font-size:44px; margin:6px 0;">🎄🏛️</div>
+                <h1 style="margin:0 0 6px 0; font-size:24px;">Портал 2027</h1>
+                <div style="font-size:13px; color:var(--text-muted); margin-bottom:14px;">До Нового года: <b id="ny-countdown" style="color:var(--accent-gold);">...</b></div>
+                <button class="role-btn btn-gold" style="width:100%; font-size:16px; padding:14px;" onclick="showScreen('gate-screen')">🚀 Начать</button>
             </div>
-            <button class="role-btn btn-gold" onclick="showScreen('gate-screen')">🚀 Войти в портал</button>
         </div>
 
-        <div id="gate-screen" class="card-box" style="display:none; margin-top:20px;">
-            <h3 style="margin-top:0; text-align:center;">🔐 Выберите уровень входа</h3>
-            <button class="role-btn btn-gray" onclick="openTierLogin(1)">🥉 Войти в 1 (Ступень 1 — Гости)</button>
-            <button class="role-btn btn-gray" onclick="openTierLogin(2)">🥈 Войти во 2 (Ступень 2 + Менеджер)</button>
-            <button class="role-btn btn-gold" onclick="openTierLogin(3)">🥇 Войти в 3 (Ступень 3 + Админы)</button>
-            <hr style="border:0; border-top:1px solid var(--border-color); margin:12px 0;">
-            <button class="role-btn btn-green" onclick="openRegisterModal()">➕ Создать аккаунт (Ступень 1)</button>
-            <button class="role-btn btn-gray btn-sm" style="width:100%; margin-top:4px;" onclick="showScreen('welcome-screen')">← Назад на заставку</button>
+        <div id="gate-screen" style="display:none;">
+            <div class="card-box" style="margin-top:20px;">
+                <h2 style="margin:0 0 6px 0; text-align:center;">Выберите вход</h2>
+                <p style="font-size:12px; color:var(--text-muted); text-align:center; margin-bottom:14px;">Ступень доступа определяется вашим аккаунтом</p>
+                <div style="display:flex; flex-direction:column; gap:10px;">
+                    <button class="role-btn btn-gray" onclick="openTierLogin(1)">🥉 Войти в 1</button>
+                    <button class="role-btn btn-gray" onclick="openTierLogin(2)">🥈 Войти во 2</button>
+                    <button class="role-btn btn-gold" onclick="openTierLogin(3)">🥇 Войти в 3</button>
+                    <button class="role-btn btn-green" onclick="openRegisterModal()">➕ Создать аккаунт (Ступень 1)</button>
+                </div>
+                <button class="role-btn btn-gray btn-sm" style="width:100%; margin-top:12px;" onclick="showScreen('welcome-screen')">← Назад</button>
+            </div>
         </div>
 
         <div id="app-screen" style="display:none;">
-            <div class="navbar">
+            <div class="top-bar">
                 <div>
-                    <div id="nav-title" style="font-weight:700; font-size:15px;">Портал</div>
-                    <div id="nav-subtitle" style="font-size:11px; color:var(--text-muted);">...</div>
+                    <div id="nav-title" style="font-weight:800; font-size:15px;">Портал</div>
+                    <div id="nav-subtitle" style="font-size:11px; color:var(--text-muted);">Версия 1.8</div>
                 </div>
-                <div class="nav-right" id="nav-actions"></div>
+                <div id="nav-actions" style="display:flex; gap:5px; flex-wrap:wrap; justify-content:flex-end;"></div>
             </div>
-
             <div id="tab-hub" class="tab-content"></div>
-            <div id="tab-casino" class="tab-content"></div>
-            <div id="tab-bank" class="tab-content"></div>
-            <div id="tab-work" class="tab-content"></div>
-            <div id="tab-food" class="tab-content"></div>
-            <div id="tab-chat" class="tab-content"></div>
-            <div id="tab-leaders" class="tab-content"></div>
-            <div id="tab-settings" class="tab-content"></div>
-            <div id="tab-manager" class="tab-content"></div>
-            <div id="tab-admin" class="tab-content"></div>
-            <div id="tab-gov" class="tab-content"></div>
+            <div id="tab-casino" class="tab-content" style="display:none;"></div>
+            <div id="tab-bank" class="tab-content" style="display:none;"></div>
+            <div id="tab-work" class="tab-content" style="display:none;"></div>
+            <div id="tab-food" class="tab-content" style="display:none;"></div>
+            <div id="tab-chat" class="tab-content" style="display:none;"></div>
+            <div id="tab-leaders" class="tab-content" style="display:none;"></div>
+            <div id="tab-settings" class="tab-content" style="display:none;"></div>
+            <div id="tab-manager" class="tab-content" style="display:none;"></div>
+            <div id="tab-admin" class="tab-content" style="display:none;"></div>
+            <div id="tab-gov" class="tab-content" style="display:none;"></div>
         </div>
     </div>
 
-    <div id="main-modal" class="modal-bg" onclick="if(event.target===this) closeModal()">
-        <div class="modal-card" id="main-modal-body"></div>
+    <div id="main-modal" class="modal-backdrop" onclick="if(event.target===this) closeModal()">
+        <div id="main-modal-body" class="modal-card"></div>
     </div>
 
-
-
-
-
-
-
-
-
-
     <script>
-        const PORTAL_VERSION = "2.0";
         const SUPABASE_URL = "https://supabase.co";
-        const SUPABASE_KEY = "sb_publishable_TJJXH4wSnd4Y_ZdR9zlkDw_1ER98jPS";
+        const SUPABASE_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InVndmZ3emF6cWt2em50ZHNra3R5Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzU0NTIyMDQsImV4cCI6MjA5MTAyODIwNH0.8_sU0L_J0J6r7Q3Z_2Z6w2s6Y2g6Z6J6q6Z6Z6Z6Z6w";
+        const PORTAL_VERSION = "1.8";
 
-        function hashStr(s) {
-            const str = String(s || "").trim().toLowerCase();
+
+
+
+
+        function hashStr(str) {
             let h = 2166136261;
-            for (let i = 0; i < str.length; i++) {
-                h ^= str.charCodeAt(i);
+            const s = String(str || "");
+            for (let i = 0; i < s.length; i++) {
+                h ^= s.charCodeAt(i);
                 h = Math.imul(h, 16777619);
             }
             return (h >>> 0).toString(16);
@@ -302,130 +271,121 @@
             seasonEffect: "winter",
             adminPinHash: hashStr("55"),
             stockPrice: 5.00,
-            stockHistory: [5.00],
+            stockHistory: [4.80, 4.92, 5.00],
             lotteries: {
                 1: { active: false, ticketPrice: 10, pot: 0, players: [], endTime: 0 },
                 2: { active: false, ticketPrice: 10, pot: 0, players: [], endTime: 0 },
                 3: { active: false, ticketPrice: 10, pot: 0, players: [], endTime: 0 }
             },
+            channels: { 1: [], 2: [], 3: [] },
+            publicChats: { 1: [], 2: [], 3: [] },
+            privateChats: {},
             tickets: [],
             moneyRequests: [],
             promoCodes: {},
-            channels: { 1: [], 2: [], 3: [] },
-            privateChats: {},
+            aptInvites: [],
             workTasks: [
-                { id: "w1", address: "Можайское шоссе, 89 — Квартира 58", room: "Кухня", title: "Помыть посуду", stars: 2, reward: 20, status: "open", takenBy: "" }
+                { id: "w1", address: "Можайское шоссе, 89 — Квартира 58", room: "Кухня", title: "Помыть посуду после ужина", stars: 3, reward: 25, status: "open", takenBy: "" },
+                { id: "w2", address: "Можайское шоссе, 89 — Квартира 58", room: "Комната", title: "Пропылесосить ковёр", stars: 4, reward: 35, status: "open", takenBy: "" }
             ],
             foodMenu: [
-                { id: "f1", meal: "Обед", name: "Домашний борщ", price: 5, qty: 4 }
+                { id: "f1", meal: "Завтрак", name: "Оладьи со сметаной", price: 4, qty: 10 },
+                { id: "f2", meal: "Обед", name: "Домашний борщ", price: 6, qty: 8 },
+                { id: "f3", meal: "Ужин", name: "Запечённая картошка с курицей", price: 7, qty: 8 }
             ],
-            foodOrders: [],
-            aptInvites: []
+            foodOrders: []
         };
 
         let currentSession = null;
-        let currentSector = "casino";
         let activeTab = "hub";
-        let lastSyncHash = "";
+        let currentSector = "casino";
         let wheelAngle = 0;
         let isWheelSpinning = false;
-        let birdTimer = null;
+        let lastSyncHash = "";
 
         function round2(n) { return Math.round((Number(n) || 0) * 100) / 100; }
         function escHtml(s) {
-            return String(s || "").replace(/[&<>"']/g, m => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", "\"": "&quot;", "'": "&#39;" }[m]));
-        }
-
-        function checkPin(promptText) {
-            const val = prompt(promptText || "🛡️ Введите PIN-код подтверждения операции:");
-            if (val === null) return false;
-            if (hashStr(val) !== (cloudState.adminPinHash || hashStr("55"))) {
-                alert("❌ Неверный PIN-код! Операция отменена.");
-                return false;
-            }
-            return true;
+            return String(s || "").replace(/[&<>"']/g, m => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[m]));
         }
 
         function checkLockout() {
-            const until = Number(localStorage.getItem("portal_lock_until") || 0);
+            const until = Number(localStorage.getItem("portal_lockout_until") || 0);
+            if (until && Date.now() >= until) {
+                localStorage.removeItem("portal_lockout_until");
+                localStorage.setItem("portal_fail_cnt", "0");
+                return false;
+            }
             if (Date.now() < until) {
-                const sec = Math.ceil((until - Date.now()) / 1000);
-                alert(`⏳ Слишком много неверных попыток! Подождите ${sec} сек.`);
+                alert(`⏳ Подождите ${Math.ceil((until - Date.now()) / 1000)} сек. до следующей попытки.`);
                 return true;
             }
             return false;
         }
 
         function registerFailAttempt() {
-            const fails = Number(localStorage.getItem("portal_fails") || 0) + 1;
-            if (fails >= 3) {
-                localStorage.setItem("portal_lock_until", String(Date.now() + 60000));
-                localStorage.setItem("portal_fails", "0");
-                alert("🔒 3 неверных попытки! Вход заблокирован на 60 секунд.");
+            let cnt = Number(localStorage.getItem("portal_fail_cnt") || 0) + 1;
+            if (cnt >= 5) {
+                localStorage.setItem("portal_lockout_until", String(Date.now() + 60000));
+                localStorage.setItem("portal_fail_cnt", "0");
+                alert("🔒 Вход заблокирован на 60 секунд (5 неверных попыток).");
             } else {
-                localStorage.setItem("portal_fails", String(fails));
-                alert(`❌ Неверные данные! Осталось попыток: ${3 - fails}`);
+                localStorage.setItem("portal_fail_cnt", String(cnt));
+                alert(`❌ Неверные данные! Осталось попыток: ${5 - cnt}`);
             }
         }
 
-        function clearFailAttempts() { localStorage.setItem("portal_fails", "0"); }
+        function clearFailAttempts() {
+            localStorage.setItem("portal_fail_cnt", "0");
+            localStorage.removeItem("portal_lockout_until");
+        }
+
+        function checkPin(msg) {
+            const p = prompt(msg || "Введите секретный PIN-код для подтверждения операции:");
+            if (p === null) return false;
+            if (hashStr(p.trim()) !== (cloudState.adminPinHash || hashStr("55"))) {
+                alert("❌ Неверный PIN-код!");
+                return false;
+            }
+            return true;
+        }
 
         function applyUserPreferences() {
             const theme = localStorage.getItem("portal_theme") || "dark";
-            document.body.className = "";
-            if (theme !== "dark") document.body.classList.add("theme-" + theme);
+            document.documentElement.setAttribute("data-theme", theme);
             const isPc = localStorage.getItem("portal_pc_mode") === "1";
-            if (isPc) document.body.classList.add("pc-mode");
+            document.body.classList.toggle("pc-mode", isPc);
         }
 
-        let lastRenderedSeason = "";
         function renderSeasonEffects(season) {
-            if (lastRenderedSeason === season) return;
-            lastRenderedSeason = season;
-            const box = document.getElementById("season-container");
-            if (!box) return;
-            if (birdTimer) { clearInterval(birdTimer); birdTimer = null; }
-            box.innerHTML = "";
+            const layer = document.getElementById("season-layer");
+            if (!layer || layer.dataset.season === season) return;
+            layer.dataset.season = season;
+            layer.innerHTML = "";
             if (!season || season === "none") return;
-
             if (season === "summer") {
-                box.innerHTML = `<div class="summer-branch" style="top:18%; left:-6px;">🌿</div>
-                    <div class="summer-branch" style="top:46%; right:-6px; transform:scaleX(-1);">🌿</div>
-                    <div id="summer-bird-1" class="summer-bird" style="top:18%; left:22px;">🐦</div>`;
-                const spots = [
-                    { left: "22px", top: "17%" },
-                    { left: "calc(100vw - 48px)", top: "45%" },
-                    { left: "45vw", top: "12%" },
-                    { left: "22px", top: "17%" }
-                ];
-                let idx = 0;
-                birdTimer = setInterval(() => {
-                    const b = document.getElementById("summer-bird-1");
-                    if (!b) return;
-                    idx = (idx + 1) % spots.length;
-                    b.style.left = spots[idx].left;
-                    b.style.top = spots[idx].top;
-                }, 4200);
+                for (let i = 0; i < 6; i++) {
+                    const b = document.createElement("div");
+                    b.className = "season-bird";
+                    b.textContent = i % 2 === 0 ? "🕊️" : "🌿";
+                    b.style.top = (8 + i * 13) + "vh";
+                    b.style.animationDuration = (14 + i * 3) + "s";
+                    b.style.animationDelay = (i * 2) + "s";
+                    layer.appendChild(b);
+                }
                 return;
             }
-
-            const icons = { winter: ["❄️", "❅"], spring: ["🌸", "🌷"], autumn: ["🍂", "🍁"] };
-            const list = icons[season] || ["❄️"];
+            const icons = { winter: ["❄️", "❅"], spring: ["🌸", "🌷"], autumn: ["🍂", "🍁"] }[season] || ["❄️"];
             for (let i = 0; i < 18; i++) {
-                const el = document.createElement("div");
-                el.className = "fall-item";
-                el.textContent = list[i % list.length];
-                el.style.left = Math.round(Math.random() * 96) + "vw";
-                el.style.fontSize = (13 + Math.round(Math.random() * 10)) + "px";
-                el.style.animationDuration = (7 + Math.random() * 7).toFixed(1) + "s";
-                el.style.animationDelay = (-Math.random() * 10).toFixed(1) + "s";
-                box.appendChild(el);
+                const p = document.createElement("div");
+                p.className = "season-particle";
+                p.textContent = icons[i % icons.length];
+                p.style.left = (Math.random() * 98) + "vw";
+                p.style.fontSize = (12 + Math.random() * 10) + "px";
+                p.style.animationDuration = (7 + Math.random() * 7) + "s";
+                p.style.animationDelay = (Math.random() * 6) + "s";
+                layer.appendChild(p);
             }
         }
-
-
-
-
 
 
 
@@ -443,10 +403,12 @@
                     const remote = rows[0].data;
                     cloudState = Object.assign(cloudState, remote);
                     if (!cloudState.channels) cloudState.channels = { 1: [], 2: [], 3: [] };
+                    if (!cloudState.publicChats) cloudState.publicChats = { 1: [], 2: [], 3: [] };
                     if (!cloudState.lotteries) cloudState.lotteries = { 1: {}, 2: {}, 3: {} };
                     if (!cloudState.tickets) cloudState.tickets = [];
                     if (!cloudState.moneyRequests) cloudState.moneyRequests = [];
                     if (!cloudState.promoCodes) cloudState.promoCodes = {};
+                    if (!cloudState.stockHistory) cloudState.stockHistory = [cloudState.stockPrice || 5];
                 }
                 renderSeasonEffects(cloudState.seasonEffect || "winter");
                 checkLotteriesAutoClose();
@@ -501,8 +463,7 @@
             const el = document.getElementById("ny-countdown");
             if (!el) return;
             const now = new Date();
-            const nextYear = now.getFullYear() + 1;
-            const target = new Date(nextYear, 0, 1, 0, 0, 0);
+            const target = new Date(now.getFullYear() + 1, 0, 1, 0, 0, 0);
             const diff = Math.max(0, target - now);
             const d = Math.floor(diff / 86400000);
             const h = Math.floor((diff % 86400000) / 3600000);
@@ -511,10 +472,112 @@
             el.textContent = `${d}д ${h}ч ${m}м ${s}с`;
         }
 
+        function openRegisterModal() {
+            if (checkLockout()) return;
+            openModal(`
+                <h3 style="margin-top:0;">➕ Создать аккаунт (Ступень 1)</h3>
+                <input id="reg-nick" class="text-input" placeholder="Придумайте никнейм">
+                <input id="reg-pass" type="password" class="text-input" placeholder="Придумайте пароль">
+                <select id="reg-avatar" class="select-input">
+                    <option value="🦊">🦊 Лис</option><option value="🐺">🐺 Волк</option>
+                    <option value="🦁">🦁 Лев</option><option value="🐯">🐯 Тигр</option>
+                    <option value="🐼">🐼 Панда</option><option value="🚀">🚀 Ракета</option>
+                </select>
+                <button class="role-btn btn-green" onclick="submitRegister()">Создать и войти</button>
+                <button class="role-btn btn-gray btn-sm" style="width:100%;" onclick="closeModal()">Отмена</button>
+            `);
+        }
 
+        function submitRegister() {
+            const nick = (document.getElementById("reg-nick").value || "").trim();
+            const pass = (document.getElementById("reg-pass").value || "").trim();
+            const avatar = document.getElementById("reg-avatar").value || "🦊";
+            if (!nick || !pass) return alert("Введите никнейм и пароль!");
+            if (Object.values(cloudState.users).some(u => u.nick.toLowerCase() === nick.toLowerCase())) {
+                return alert("Такой никнейм уже занят!");
+            }
+            const devAccounts = Number(localStorage.getItem("portal_dev_regs") || 0);
+            if (devAccounts >= 2) return alert("🚫 С этого устройства уже создано максимум аккаунтов (2).");
 
+            const uid = "u_" + Date.now();
+            cloudState.users[uid] = {
+                id: uid, nick, passHash: hashStr(pass), avatar, color: "#e69d2e",
+                tier: 1, apt: "Квартира 58", lastSeen: Date.now(), banUntil: 0,
+                wallets: { casino: 50, bank: 0, work: 0, food: 10 },
+                ranks: { casino: 0, bank: 0, work: 0, food: 0 },
+                deposits: [], loans: [], stocks: 0, streak: 1, lastBonusDay: "",
+                lossStreak: 0, usedPromos: [], logs: []
+            };
+            addUserLog(uid, "Создание аккаунта (Ступень 1)");
+            localStorage.setItem("portal_dev_regs", String(devAccounts + 1));
+            currentSession = { role: "user", uid };
+            closeModal();
+            saveCloudData();
+            enterPortal();
+        }
 
+        function buildTierUserSelect(tier) {
+            const list = Object.values(cloudState.users || {}).filter(u => Number(u.tier || 1) === tier);
+            if (!list.length) {
+                return `<div style="font-size:12px; color:var(--text-muted); margin-bottom:8px;">В Ступени ${tier} пока нет игроков.</div>`;
+            }
+            return `<select id="login-nick" class="select-input">
+                ${list.map(u => `<option value="${escHtml(u.nick)}">${u.avatar} ${escHtml(u.nick)}</option>`).join("")}
+            </select>`;
+        }
 
+        function openTierLogin(tier) {
+            if (checkLockout()) return;
+            if (tier === 3) {
+                openModal(`
+                    <h3 style="margin-top:0;">🥇 Вход в 3 (Проверка доступа)</h3>
+                    <input id="t3-word" type="password" class="text-input" placeholder="Секретное слово">
+                    <input id="t3-pass" type="password" class="text-input" placeholder="Пароль доступа">
+                    <button class="role-btn btn-gold" onclick="verifyTier3Gate()">Продолжить</button>
+                    <button class="role-btn btn-gray btn-sm" style="width:100%;" onclick="closeModal()">Отмена</button>
+                `);
+                return;
+            }
+            if (tier === 1) {
+                openModal(`
+                    <h3 style="margin-top:0;">🥉 Вход в 1</h3>
+                    <input id="login-nick" class="text-input" placeholder="Ваш логин (никнейм)">
+                    <input id="login-pass" type="password" class="text-input" placeholder="Ваш пароль">
+                    <button class="role-btn btn-green" onclick="submitUserLogin(1)">Войти</button>
+                    <button class="role-btn btn-gray btn-sm" style="width:100%; margin-top:6px;" onclick="closeModal()">Отмена</button>
+                `);
+                return;
+            }
+            openModal(`
+                <h3 style="margin-top:0;">🥈 Вход во 2</h3>
+                ${buildTierUserSelect(2)}
+                <input id="login-pass" type="password" class="text-input" placeholder="Введите ваш пароль">
+                <button class="role-btn btn-green" onclick="submitUserLogin(2)">Войти</button>
+                <hr style="border:0; border-top:1px solid var(--border-color); margin:10px 0;">
+                <button class="role-btn btn-gold" onclick="openManagerLogin()">👔 Войти как Менеджер</button>
+                <button class="role-btn btn-gray btn-sm" style="width:100%; margin-top:6px;" onclick="closeModal()">Отмена</button>
+            `);
+        }
+
+        function verifyTier3Gate() {
+            if (checkLockout()) return;
+            const w = (document.getElementById("t3-word").value || "").trim().toLowerCase();
+            const p = (document.getElementById("t3-pass").value || "").trim();
+            if (hashStr(w) !== AUTH_HASHES.tier3Word || hashStr(p) !== AUTH_HASHES.tier3Pass) {
+                registerFailAttempt();
+                return;
+            }
+            clearFailAttempts();
+            openModal(`
+                <h3 style="margin-top:0;">🥇 Ступень 3 — Выбор профиля</h3>
+                ${buildTierUserSelect(3)}
+                <input id="login-pass" type="password" class="text-input" placeholder="Введите ваш пароль">
+                <button class="role-btn btn-green" onclick="submitUserLogin(3)">Войти как игрок (Ступень 3)</button>
+                <hr style="border:0; border-top:1px solid var(--border-color); margin:10px 0;">
+                <button class="role-btn btn-gold" onclick="openAdminLogin()">👑 Войти как Админ</button>
+                <button class="role-btn btn-gray btn-sm" style="width:100%; margin-top:6px;" onclick="closeModal()">Отмена</button>
+            `);
+        }
 
 
 
@@ -543,10 +606,11 @@
             const pass = (document.getElementById("reg-pass").value || "").trim();
             const avatar = document.getElementById("reg-avatar").value || "🦊";
             if (!nick || !pass) return alert("Введите никнейм и пароль!");
-            const exists = Object.values(cloudState.users).some(u => u.nick.toLowerCase() === nick.toLowerCase());
-            if (exists) return alert("Такой никнейм уже занят!");
-            const devAccounts = Number(localStorage.getItem("portal_dev_regs") || 0);
-            if (devAccounts >= 2) return alert("🚫 С этого устройства уже создано максимум аккаунтов (2).");
+            if (Object.values(cloudState.users).some(u => u.nick.toLowerCase() === nick.toLowerCase())) {
+                return alert("Такой никнейм уже занят!");
+            }
+            const devAcc = Number(localStorage.getItem("portal_dev_regs") || 0);
+            if (devAcc >= 2) return alert("🚫 С этого устройства уже создано максимум аккаунтов (2).");
 
             const uid = "u_" + Date.now();
             cloudState.users[uid] = {
@@ -558,11 +622,23 @@
                 lossStreak: 0, usedPromos: [], logs: []
             };
             addUserLog(uid, "Создание аккаунта (Ступень 1)");
-            localStorage.setItem("portal_dev_regs", String(devAccounts + 1));
+            localStorage.setItem("portal_dev_regs", String(devAcc + 1));
             currentSession = { role: "user", uid };
             closeModal();
             saveCloudData();
             enterPortal();
+        }
+
+
+
+
+
+        function buildTierUserSelect(tier) {
+            const list = Object.values(cloudState.users || {}).filter(u => Number(u.tier || 1) === tier);
+            if (!list.length) return `<div style="font-size:12px; color:var(--text-muted); margin-bottom:8px;">В Ступени ${tier} пока нет игроков.</div>`;
+            return `<select id="login-nick" class="select-input">
+                ${list.map(u => `<option value="${escHtml(u.nick)}">${u.avatar} ${escHtml(u.nick)}</option>`).join("")}
+            </select>`;
         }
 
         function openTierLogin(tier) {
@@ -577,33 +653,40 @@
                 `);
                 return;
             }
-            const extraBtn = (tier === 2)
-                ? `<hr style="border:0; border-top:1px solid var(--border-color); margin:10px 0;">
-                   <button class="role-btn btn-gold" onclick="openManagerLogin()">👔 Войти как Менеджер</button>`
-                : "";
+            if (tier === 1) {
+                openModal(`
+                    <h3 style="margin-top:0;">🥉 Вход в 1</h3>
+                    <input id="login-nick" class="text-input" placeholder="Ваш логин (никнейм)">
+                    <input id="login-pass" type="password" class="text-input" placeholder="Ваш пароль">
+                    <button class="role-btn btn-green" onclick="submitUserLogin(1)">Войти</button>
+                    <button class="role-btn btn-gray btn-sm" style="width:100%; margin-top:6px;" onclick="closeModal()">Отмена</button>
+                `);
+                return;
+            }
             openModal(`
-                <h3 style="margin-top:0;">${tier === 1 ? "🥉 Вход в 1" : "🥈 Вход во 2"}</h3>
-                <input id="login-nick" class="text-input" placeholder="Ваш логин (никнейм)">
-                <input id="login-pass" type="password" class="text-input" placeholder="Ваш пароль">
-                <button class="role-btn btn-green" onclick="submitUserLogin(${tier})">Войти</button>
-                ${extraBtn}
+                <h3 style="margin-top:0;">🥈 Вход во 2</h3>
+                ${buildTierUserSelect(2)}
+                <input id="login-pass" type="password" class="text-input" placeholder="Введите ваш пароль">
+                <button class="role-btn btn-green" onclick="submitUserLogin(2)">Войти</button>
+                <hr style="border:0; border-top:1px solid var(--border-color); margin:10px 0;">
+                <button class="role-btn btn-gold" onclick="openManagerLogin()">👔 Войти как Менеджер</button>
                 <button class="role-btn btn-gray btn-sm" style="width:100%; margin-top:6px;" onclick="closeModal()">Отмена</button>
             `);
         }
 
         function verifyTier3Gate() {
             if (checkLockout()) return;
-            const w = document.getElementById("t3-word").value;
-            const p = document.getElementById("t3-pass").value;
+            const w = (document.getElementById("t3-word").value || "").trim().toLowerCase();
+            const p = (document.getElementById("t3-pass").value || "").trim();
             if (hashStr(w) !== AUTH_HASHES.tier3Word || hashStr(p) !== AUTH_HASHES.tier3Pass) {
                 registerFailAttempt();
                 return;
             }
             clearFailAttempts();
             openModal(`
-                <h3 style="margin-top:0;">🥇 Ступень 3 — Выбор роли</h3>
-                <input id="login-nick" class="text-input" placeholder="Логин игрока 3-й ступени">
-                <input id="login-pass" type="password" class="text-input" placeholder="Пароль игрока">
+                <h3 style="margin-top:0;">🥇 Ступень 3 — Выбор профиля</h3>
+                ${buildTierUserSelect(3)}
+                <input id="login-pass" type="password" class="text-input" placeholder="Введите ваш пароль">
                 <button class="role-btn btn-green" onclick="submitUserLogin(3)">Войти как игрок (Ступень 3)</button>
                 <hr style="border:0; border-top:1px solid var(--border-color); margin:10px 0;">
                 <button class="role-btn btn-gold" onclick="openAdminLogin()">👑 Войти как Админ</button>
@@ -614,29 +697,21 @@
 
 
 
-
-
-
-
-
-
-
         function submitUserLogin(requiredTier) {
             if (checkLockout()) return;
-            const nick = (document.getElementById("login-nick").value || "").trim().toLowerCase();
-            const pass = document.getElementById("login-pass").value || "";
+            const nickEl = document.getElementById("login-nick");
+            if (!nickEl) return alert("В этой ступени пока нет аккаунтов!");
+            const nick = (nickEl.value || "").trim().toLowerCase();
+            const pass = (document.getElementById("login-pass").value || "").trim();
             const user = Object.values(cloudState.users).find(u => u.nick.toLowerCase() === nick);
-            if (!user || user.passHash !== hashStr(pass)) {
-                registerFailAttempt();
-                return;
-            }
+            if (!user || user.passHash !== hashStr(pass)) { registerFailAttempt(); return; }
             if (Number(user.tier || 1) !== requiredTier) {
-                alert(`🚫 Ваш аккаунт относится к Ступени ${user.tier || 1}. Используйте кнопку «Войти в ${user.tier || 1}».`);
+                alert(`🚫 Ваш аккаунт относится к Ступени ${user.tier || 1}.`);
                 return;
             }
             if (user.banUntil && (user.banUntil === -1 || Date.now() < user.banUntil)) {
                 const left = user.banUntil === -1 ? "Навсегда" : `осталось ${Math.ceil((user.banUntil - Date.now()) / 60000)} мин.`;
-                alert(`⛔ Ваш аккаунт заблокирован Государством (${left}).`);
+                alert(`⛔ Ваш аккаунт заблокирован (${left}).`);
                 return;
             }
             clearFailAttempts();
@@ -651,18 +726,15 @@
             openModal(`
                 <h3 style="margin-top:0;">👔 Вход для Менеджера</h3>
                 <input id="mgr-pass" type="password" class="text-input" placeholder="Пароль Менеджера">
-                <button class="role-btn btn-gold" onclick="submitManagerLogin()">Войти в кабинет Менеджера</button>
+                <button class="role-btn btn-gold" onclick="submitManagerLogin()">Войти</button>
                 <button class="role-btn btn-gray btn-sm" style="width:100%;" onclick="closeModal()">Отмена</button>
             `);
         }
 
         function submitManagerLogin() {
             if (checkLockout()) return;
-            const p = document.getElementById("mgr-pass").value;
-            if (hashStr(p) !== AUTH_HASHES.manager) {
-                registerFailAttempt();
-                return;
-            }
+            const p = (document.getElementById("mgr-pass").value || "").trim();
+            if (hashStr(p) !== AUTH_HASHES.manager) { registerFailAttempt(); return; }
             clearFailAttempts();
             currentSession = { role: "manager" };
             closeModal();
@@ -687,11 +759,8 @@
         function submitAdminLogin() {
             if (checkLockout()) return;
             const sec = document.getElementById("adm-sector").value;
-            const p = document.getElementById("adm-pass").value;
-            if (hashStr(p) !== AUTH_HASHES.admins[sec]) {
-                registerFailAttempt();
-                return;
-            }
+            const p = (document.getElementById("adm-pass").value || "").trim();
+            if (hashStr(p) !== AUTH_HASHES.admins[sec]) { registerFailAttempt(); return; }
             clearFailAttempts();
             currentSector = sec;
             currentSession = { role: "admin", sector: sec };
@@ -712,21 +781,14 @@
 
         function submitGovLogin() {
             if (checkLockout()) return;
-            const w = document.getElementById("gov-word").value;
-            const p = document.getElementById("gov-pass").value;
-            if (hashStr(w) !== AUTH_HASHES.govWord || hashStr(p) !== AUTH_HASHES.govPass) {
-                registerFailAttempt();
-                return;
-            }
+            const w = (document.getElementById("gov-word").value || "").trim().toLowerCase();
+            const p = (document.getElementById("gov-pass").value || "").trim();
+            if (hashStr(w) !== AUTH_HASHES.govWord || hashStr(p) !== AUTH_HASHES.govPass) { registerFailAttempt(); return; }
             clearFailAttempts();
             currentSession = { role: "gov" };
             closeModal();
             enterPortal();
         }
-
-
-
-
 
 
 
@@ -746,6 +808,22 @@
             showScreen("welcome-screen");
         }
 
+        function getTotalMsgCount(u) {
+            const tier = Number(u.tier || 1);
+            const c1 = (cloudState.channels?.[tier] || []).length;
+            const c2 = (cloudState.publicChats?.[tier] || []).length;
+            let c3 = 0;
+            Object.keys(cloudState.privateChats || {}).forEach(k => {
+                if (k.split("_").includes(u.id)) c3 += cloudState.privateChats[k].length;
+            });
+            return c1 + c2 + c3;
+        }
+
+        function getUnreadCount(u) {
+            const seen = Number(localStorage.getItem("read_cnt_" + u.id) || 0);
+            return Math.max(0, getTotalMsgCount(u) - seen);
+        }
+
         function switchTab(tab) {
             activeTab = tab;
             document.querySelectorAll(".tab-content").forEach(el => el.style.display = "none");
@@ -753,67 +831,39 @@
             if (target) target.style.display = "block";
             if (tab === "chat" && currentSession && currentSession.role === "user") {
                 const u = cloudState.users[currentSession.uid];
-                if (u) {
-                    const chCount = (cloudState.channels[u.tier || 1] || []).length;
-                    let privCount = 0;
-                    Object.keys(cloudState.privateChats || {}).forEach(k => {
-                        if (k.split("_").includes(u.id)) privCount += cloudState.privateChats[k].length;
-                    });
-                    localStorage.setItem("read_cnt_" + u.id, String(chCount + privCount));
-                }
+                if (u) localStorage.setItem("read_cnt_" + u.id, String(getTotalMsgCount(u)));
             }
             lastSyncHash = "";
             refreshUI(true);
-        }
-
-        function getUnreadCount(u) {
-            const chCount = (cloudState.channels[u.tier || 1] || []).length;
-            let privCount = 0;
-            Object.keys(cloudState.privateChats || {}).forEach(k => {
-                if (k.split("_").includes(u.id)) privCount += cloudState.privateChats[k].length;
-            });
-            const total = chCount + privCount;
-            const seen = Number(localStorage.getItem("read_cnt_" + u.id) || 0);
-            return Math.max(0, total - seen);
         }
 
         function refreshUI(force) {
             const mOverlay = document.getElementById("maintenance-overlay");
             const isMaint = !!cloudState.maintenanceMode;
             const blocked = isMaint && (!currentSession || currentSession.role === "user");
-            if (window.wasMaint && !isMaint && (!currentSession || currentSession.role === "user")) {
-                location.reload();
-                return;
-            }
+            if (window.wasMaint && !isMaint && (!currentSession || currentSession.role === "user")) { location.reload(); return; }
             if (blocked) window.wasMaint = true;
             if (mOverlay) mOverlay.style.display = blocked ? "flex" : "none";
             if (!currentSession) return;
 
             if (currentSession.role === "user") {
                 const u = cloudState.users[currentSession.uid];
-                if (!u || (u.banUntil && (u.banUntil === -1 || Date.now() < u.banUntil))) {
-                    logoutPortal();
-                    return;
-                }
-                if (!window.lastPing || Date.now() - window.lastPing > 25000) {
-                    window.lastPing = Date.now();
-                    u.lastSeen = Date.now();
-                }
+                if (!u || (u.banUntil && (u.banUntil === -1 || Date.now() < u.banUntil))) { logoutPortal(); return; }
+                if (!window.lastPing || Date.now() - window.lastPing > 25000) { window.lastPing = Date.now(); u.lastSeen = Date.now(); }
             }
 
-            const activeEl = document.activeElement;
-            const isTyping = activeEl && (activeEl.tagName === "INPUT" || activeEl.tagName === "TEXTAREA" || activeEl.tagName === "SELECT");
+            const ae = document.activeElement;
+            const isTyping = ae && (ae.tagName === "INPUT" || ae.tagName === "TEXTAREA" || ae.tagName === "SELECT");
             if (!force && (isTyping || isWheelSpinning)) return;
 
-            const stateSignature = JSON.stringify({
-                t: activeTab, s: currentSector, m: cloudState.maintenanceMode,
-                se: cloudState.seasonEffect, sp: cloudState.stockPrice,
-                u: currentSession.uid ? cloudState.users[currentSession.uid] : null,
+            const sig = JSON.stringify({
+                t: activeTab, s: currentSector, m: cloudState.maintenanceMode, se: cloudState.seasonEffect,
+                sp: cloudState.stockPrice, u: currentSession.uid ? cloudState.users[currentSession.uid] : null,
                 tk: cloudState.tickets.length, mr: cloudState.moneyRequests.length,
                 ch: currentSession.uid ? getUnreadCount(cloudState.users[currentSession.uid]) : 0
             });
-            if (!force && stateSignature === lastSyncHash) return;
-            lastSyncHash = stateSignature;
+            if (!force && sig === lastSyncHash) return;
+            lastSyncHash = sig;
 
             renderNavbar();
             if (activeTab === "hub") renderHub();
@@ -852,7 +902,7 @@
                 title.textContent = names[currentSession.role] || "Управление";
                 sub.textContent = `Версия ${PORTAL_VERSION}`;
                 act.innerHTML = `
-                    <button class="top-icon-btn" onclick="switchTab('settings')" title="Настройки вида">⚙️</button>
+                    <button class="top-icon-btn" onclick="switchTab('settings')" title="Настройки">⚙️</button>
                     <button class="top-icon-btn" onclick="logoutPortal()" title="Выход">🚪 Выйти</button>
                 `;
             }
@@ -862,37 +912,32 @@
 
 
 
-
-
-
-
-
         const SECTION_FAQ = {
             casino: [
-                ["Как устроена рулетка?", "В рулетке 2 цвета: бордовый сектор — выигрыш (x2), графитовый — проигрыш. Шансы сбалансированы и честны."],
-                ["Когда срабатывает кэшбэк?", "Если не повезло 5 раз подряд, система автоматически возвращает 15% от последней ставки."],
-                ["Почему меняется лимит ставки?", "Если резерв кассы Казино снижается, срабатывает защита кассы и максимальная ставка временно ограничивается."],
-                ["Как работает лотерея?", "Лотерея проводится отдельно внутри вашей ступени (1, 2 или 3). Победитель забирает 90% банка розыгрыша."],
+                ["Как устроена рулетка?", "Бордовый сектор — выигрыш (x2), графитовый — проигрыш. Шансы сбалансированы."],
+                ["Когда срабатывает кэшбэк?", "После 5 проигрышей подряд система возвращает 15% от последней ставки."],
+                ["Почему меняется лимит ставки?", "При снижении кассы Казино максимальная ставка временно снижается до 50$."],
+                ["Как работает лотерея?", "Лотерея проводится отдельно внутри вашей ступени (1, 2 или 3). Победитель забирает 90% банка."],
                 ["Зачем нужны очки ранга?", "За каждую игру начисляются очки ранга для таблицы лидеров вашей ступени."]
             ],
             bank: [
                 ["Кто видит мой баланс Банка?", "Никто, кроме вас и Государства — в Банке действует строгая банковская тайна."],
                 ["Как работают вклады?", "Откройте вклад от 50$ до 500$ (до 3 активных) и заберите его с прибылью +20% через 24 часа."],
-                ["Что будет при просрочке кредита?", "Кредит выдаётся на 48 часов под +25%. Можно гасить частями от 10$, при просрочке капает пени +1$/ч."],
-                ["Почему акции растут плавно?", "Биржа защищена от резких скачков при большом онлайне: курс меняется реалистично и постепенно."],
-                ["Кому можно переводить деньги?", "Переводы доступны только игрокам внутри вашей ступени (комиссия 10%, в налоговые каникулы — 0%)."]
+                ["Как устроены кредиты?", "Кредит до 200$ выдаётся на 48 часов под +25%. Можно гасить частями, при просрочке капает пени."],
+                ["Почему акции растут плавно?", "Биржа защищена от резких скачков: курс меняется реалистично, а историю видно на графике."],
+                ["Кому можно переводить деньги?", "Переводы доступны только игрокам внутри вашей ступени (комиссия 10%, в каникулы — 0%)."]
             ],
             work: [
                 ["Кто имеет доступ к Работе?", "Раздел открыт только для семейной Ступени 3 (ваших 3 квартир)."],
-                ["Как заработать деньги?", "Выберите свободное задание в списке, выполните его дома и нажмите «Сдать на проверку»."],
-                ["От чего зависит награда?", "Награда и очки ранга зависят от сложности задания (от 1 до 5 звёзд)."],
-                ["Кто подтверждает выполнение?", "Админ Работы проверяет сданное дело и выплачивает вознаграждение на кошелёк."],
-                ["Как работают 3 квартиры?", "В настройках профиля можно выбрать свою квартиру и звать соседей в гости."]
+                ["Как заработать деньги?", "Выберите свободное задание, выполните его дома и нажмите «Взять дело»."],
+                ["От чего зависит награда?", "Награда зависит от сложности задания (от 1 до 5 звёзд)."],
+                ["Кто подтверждает выполнение?", "Админ Работы проверяет сданное дело и выплачивает вознаграждение."],
+                ["Как работают 3 квартиры?", "В настройках можно выбрать свою квартиру и звать соседей в гости."]
             ],
             food: [
-                ["Чем оплачиваются заказы?", "Заказы оплачиваются бонусными баллами Еды (1 балл = 1$). Перевести баллы в доллары нельзя."],
-                ["Откуда берутся баллы?", "При регистрации выдаётся 10 стартовых баллов, также их можно получить в Банке или через запрос."],
-                ["Как сделать заказ?", "Выберите блюдо из доступного меню и нажмите «Заказать» — заявка сразу уйдёт на кухню."],
+                ["Чем оплачиваются заказы?", "Заказы оплачиваются бонусными баллами Еды (1 балл = 1$)."],
+                ["Откуда берутся баллы?", "При регистрации выдаётся 10 стартовых баллов, также их начисляет Админ Еды."],
+                ["Как сделать заказ?", "Выберите блюдо из доступного меню и нажмите «Заказать»."],
                 ["Что если блюдо закончилось?", "Если остаток стал 0 шт., заказ закрыт, пока Админ Еды не пополнит меню."],
                 ["Как забрать заказ?", "Доставка оформляется на адрес вашей квартиры или самовывозом с кухни."]
             ]
@@ -903,13 +948,13 @@
             const itemsHtml = list.map(q => `
                 <details class="sub-card" style="cursor:pointer;">
                     <summary style="font-weight:700; font-size:13px;">❓ ${q[0]}</summary>
-                    <div style="font-size:12px; color:var(--text-muted); margin-top:6px; line-height:1.45;">${q[1]}</div>
+                    <div style="font-size:12px; color:var(--text-muted); margin-top:6px;">${q[1]}</div>
                 </details>
             `).join("");
             openModal(`
                 <h3 style="margin-top:0;">ℹ️ Справка по разделу</h3>
                 ${itemsHtml}
-                <button class="role-btn btn-gold" style="margin-top:8px;" onclick="openSupportModal()">📩 Не разобрался — написать в поддержку</button>
+                <button class="role-btn btn-gold" style="margin-top:8px;" onclick="openSupportModal()">📩 Написать в поддержку</button>
                 <button class="role-btn btn-gray btn-sm" style="width:100%;" onclick="closeModal()">Закрыть</button>
             `);
         }
@@ -918,14 +963,14 @@
             const u = cloudState.users[currentSession.uid];
             const today = new Date().toISOString().slice(0, 10);
             if (u.lastBonusDay === today) return alert("Сегодня вы уже забирали ежедневный бонус!");
-            const yesterday = new Date(Date.now() - 86400000).toISOString().slice(0, 10);
-            u.streak = (u.lastBonusDay === yesterday) ? Math.min(7, (u.streak || 1) + 1) : 1;
+            const yest = new Date(Date.now() - 86400000).toISOString().slice(0, 10);
+            u.streak = (u.lastBonusDay === yest) ? Math.min(7, (u.streak || 1) + 1) : 1;
             u.lastBonusDay = today;
             const bonus = u.streak * 10;
             u.wallets.casino = round2(u.wallets.casino + bonus);
-            addUserLog(u.id, `Ежедневный бонус (День ${u.streak}): +${bonus}$`);
+            addUserLog(u.id, `Бонус дня (${u.streak} дн.): +${bonus}$`);
             saveCloudData();
-            alert(`🎁 Бонус за ${u.streak}-й день подряд: +${bonus}$ в Казино!`);
+            alert(`🎁 Бонус за ${u.streak}-й день: +${bonus}$ в Казино!`);
         }
 
         function sendAptInvite() {
@@ -958,8 +1003,7 @@
                     <div style="font-size:32px;">🛒</div>
                     <div style="font-weight:700; margin-top:6px;">Магазин еды</div>
                     <div style="font-size:12px; color:var(--text-muted);">${round2(u.wallets.food)} б.</div>
-                </div>
-            ` : "";
+                </div>` : "";
 
             const aptBlock = isTier3 ? `
                 <div class="card-box">
@@ -971,23 +1015,19 @@
                             <option value="Квартира 2">Квартира 2</option>
                             <option value="Квартира 3">Квартира 3</option>
                         </select>
-                        <input id="apt-msg" class="text-input" style="margin:0;" placeholder="Например: Заходите на чай!">
+                        <input id="apt-msg" class="text-input" style="margin:0;" placeholder="Заходите на чай!">
                     </div>
                     <button class="role-btn btn-gold btn-sm" style="width:100%; margin-bottom:8px;" onclick="sendAptInvite()">🚪 Отправить приглашение</button>
                     ${(cloudState.aptInvites || []).slice(0, 4).map(inv => `
                         <div class="sub-card" style="font-size:12px;">
                             <b>${escHtml(inv.from)}</b> (${escHtml(inv.fromApt)}) → <b>${escHtml(inv.toApt)}</b> [${inv.time}]: ${escHtml(inv.text)}
-                        </div>
-                    `).join("")}
-                </div>
-            ` : "";
+                        </div>`).join("")}
+                </div>` : "";
 
             document.getElementById("tab-hub").innerHTML = `
                 <div class="card-box">
                     <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
-                        <div>
-                            <div style="font-size:12px; color:var(--text-muted);">Серия входов: <b>${u.streak || 1} дн.</b></div>
-                        </div>
+                        <div style="font-size:12px; color:var(--text-muted);">Серия входов: <b>${u.streak || 1} дн.</b></div>
                         <button class="role-btn ${bonusReady ? 'btn-gold' : 'btn-gray'} btn-sm" onclick="claimDailyStreak()">
                             ${bonusReady ? '🎁 Забрать бонус дня' : '✅ Бонус получен'}
                         </button>
@@ -1001,19 +1041,13 @@
                         <div class="tile-btn" onclick="switchTab('bank')">
                             <div style="font-size:32px;">🏦</div>
                             <div style="font-weight:700; margin-top:6px;">Банк</div>
-                            <div style="font-size:12px; color:var(--text-muted);">Секретный счёт</div>
+                            <div style="font-size:12px; color:var(--text-muted);">Тайный счёт и Биржа</div>
                         </div>
                         ${tier3Tiles}
                     </div>
                 </div>
-                ${aptBlock}
-            `;
+                ${aptBlock}`;
         }
-
-
-
-
-
 
 
 
@@ -1028,7 +1062,9 @@
             const lotHtml = lot.active ? `
                 <div class="sub-card">
                     <div>🎟️ <b>Лотерея Ступени ${tier}</b> • Банк: <b>${round2(lot.pot)}$</b> (билет ${lot.ticketPrice}$)</div>
-                    <div style="font-size:12px; color:var(--text-muted); margin:4px 0;">Закрытие: ${new Date(lot.endTime).toLocaleString("ru-RU")} • Участников: ${lot.players.length}</div>
+                    <div style="font-size:12px; color:var(--text-muted); margin:4px 0;">
+                        Закрытие: ${new Date(lot.endTime).toLocaleString("ru-RU")} • Билетов: ${lot.players.length}
+                    </div>
                     <button class="role-btn btn-green btn-sm" onclick="buyLotteryTicket()">Купить билет (${lot.ticketPrice}$)</button>
                 </div>` : `<div class="sub-card" style="font-size:12px; color:var(--text-muted);">🎟️ Активной лотереи для Ступени ${tier} сейчас нет.</div>`;
 
@@ -1038,21 +1074,31 @@
                         <h3 style="margin:0;">🎄 Новогоднее Казино</h3>
                         <button class="role-btn btn-gray btn-sm" onclick="openSectionInfo('casino')">ℹ️ Инфо</button>
                     </div>
-                    <div style="font-size:13px; color:var(--text-muted); margin:6px 0;">Баланс: <b>${round2(u.wallets.casino)}$</b> • Макс. ставка: <b>${maxBet}$</b></div>
+                    <div style="font-size:13px; color:var(--text-muted); margin:6px 0;">
+                        Баланс: <b>${round2(u.wallets.casino)}$</b> • Макс. ставка: <b>${maxBet}$</b>
+                    </div>
                     <div class="pc-grid">
                         <div class="sub-card" style="text-align:center;">
                             <div style="font-weight:700;">🎡 Рулетка (Бордовый = x2, Графит = 0)</div>
-                            <div class="wheel-wrap"><div class="wheel-pointer"></div><div id="roulette-disc" class="roulette-disc" style="transform:rotate(${wheelAngle}deg);"><div class="roulette-hub">2X</div></div></div>
+                            <div class="wheel-wrap">
+                                <div class="wheel-pointer"></div>
+                                <div id="roulette-disc" class="roulette-disc" style="transform:rotate(${wheelAngle}deg);">
+                                    <div class="roulette-hub">2X</div>
+                                </div>
+                            </div>
                             <input id="roulette-bet" type="number" class="text-input" value="20" min="5" max="${maxBet}" placeholder="Ставка ($)">
                             <button class="role-btn btn-gold" onclick="spinRoulette(${maxBet})">Крутить рулетку</button>
-                            <div id="roulette-res" style="font-size:13px; font-weight:700; min-height:18px;"></div>
+                            <div id="roulette-res" style="font-size:13px; font-weight:700; min-height:18px; margin-top:4px;"></div>
                         </div>
                         <div class="sub-card" style="text-align:center;">
                             <div style="font-weight:700;">🎲 Кубики (Сумма &ge; 8 = x2)</div>
-                            <div class="dice-row"><div id="die-1" class="die-box">4</div><div id="die-2" class="die-box">5</div></div>
+                            <div class="dice-row">
+                                <div id="die-1" class="die-box">4</div>
+                                <div id="die-2" class="die-box">5</div>
+                            </div>
                             <input id="dice-bet" type="number" class="text-input" value="20" min="5" max="${maxBet}" placeholder="Ставка ($)">
                             <button class="role-btn btn-green" onclick="rollDice(${maxBet})">Бросить кубики</button>
-                            <div id="dice-res" style="font-size:13px; font-weight:700; min-height:18px;"></div>
+                            <div id="dice-res" style="font-size:13px; font-weight:700; min-height:18px; margin-top:4px;"></div>
                         </div>
                     </div>
                     ${lotHtml}
@@ -1090,7 +1136,7 @@
                     u.lossStreak = (u.lossStreak || 0) + 1;
                     let cb = 0;
                     if (u.lossStreak >= 5) { cb = round2(bet * 0.15); u.wallets.casino = round2(u.wallets.casino + cb); u.lossStreak = 0; }
-                    addUserLog(u.id, `Рулетка: проигрыш -${bet}$${cb ? ` (кэшбэк +${cb}$)` : ""}`);
+                    addUserLog(u.id, `Рулетка: проигрыш -${bet}$`);
                     document.getElementById("roulette-res").textContent = cb ? `😔 Проигрыш. Кэшбэк +${cb}$!` : `😔 Выпал графитовый сектор (-${bet}$)`;
                 }
                 saveCloudData();
@@ -1130,8 +1176,7 @@
         function buyLotteryTicket() {
             const u = cloudState.users[currentSession.uid];
             const lot = cloudState.lotteries[u.tier || 1];
-            if (!lot || !lot.active) return;
-            if (u.wallets.casino < lot.ticketPrice) return alert("Недостаточно средств в Казино!");
+            if (!lot || !lot.active || u.wallets.casino < lot.ticketPrice) return alert("Недостаточно средств!");
             u.wallets.casino = round2(u.wallets.casino - lot.ticketPrice);
             lot.pot = round2(lot.pot + lot.ticketPrice);
             lot.players.push(u.id);
@@ -1164,21 +1209,31 @@
 
 
 
-
-
-
-
-
-
-
         function renderBank() {
             const u = cloudState.users[currentSession.uid];
-            const sameTierUsers = Object.values(cloudState.users)
+            const sameTier = Object.values(cloudState.users)
                 .filter(x => x.id !== u.id && Number(x.tier || 1) === Number(u.tier || 1));
-            const opts = sameTierUsers.map(x => `<option value="${x.id}">${escHtml(x.nick)}</option>`).join("");
-            const hist = cloudState.stockHistory || [cloudState.stockPrice];
+            const opts = sameTier.map(x => `<option value="${x.id}">${escHtml(x.nick)}</option>`).join("");
+            const hist = (cloudState.stockHistory && cloudState.stockHistory.length)
+                ? cloudState.stockHistory : [cloudState.stockPrice];
             const prevPrice = hist.length > 1 ? hist[hist.length - 2] : cloudState.stockPrice;
             const diff = round2(cloudState.stockPrice - prevPrice);
+            const maxP = Math.max(...hist, 10);
+
+            const chartBars = hist.map((val, i) => {
+                const prev = i > 0 ? hist[i - 1] : val;
+                const col = val >= prev ? "var(--accent-green)" : "var(--accent-red)";
+                const hPct = Math.max(15, Math.round((val / maxP) * 100));
+                return `<div class="stock-bar" style="height:${hPct}%; background:${col};" title="${val}$"></div>`;
+            }).join("");
+
+            const activeLoan = (u.loans || [])[0];
+            const loanHtml = activeLoan
+                ? `<div style="font-size:12px; margin-top:6px;">
+                    Долг: <b>${round2(activeLoan.left)}$</b> (до ${new Date(activeLoan.due).toLocaleDateString("ru-RU")})
+                    <button class="role-btn btn-green btn-sm" style="margin-top:4px; width:100%;" onclick="repayLoan(25)">Погасить 25$</button>
+                   </div>`
+                : `<button class="role-btn btn-gray btn-sm" style="width:100%; margin-top:6px;" onclick="takeLoan(100)">Взять кредит 100$ (вернуть 125$)</button>`;
 
             document.getElementById("tab-bank").innerHTML = `
                 <div class="card-box">
@@ -1187,9 +1242,9 @@
                         <button class="role-btn btn-gray btn-sm" onclick="openSectionInfo('bank')">ℹ️ Инфо</button>
                     </div>
                     <div class="sub-card" style="margin-top:8px;">
-                        <div>💳 Личный счёт Банка: <b style="color:var(--accent-gold); font-size:17px;">${round2(u.wallets.bank)}$</b></div>
+                        <div>💳 Счёт в Банке: <b style="color:var(--accent-gold); font-size:18px;">${round2(u.wallets.bank)}$</b></div>
                         <div style="font-size:12px; color:var(--text-muted); margin-top:4px;">
-                            Казино: ${round2(u.wallets.casino)}$ • Акции: ${u.stocks || 0} шт.
+                            Казино: ${round2(u.wallets.casino)}$ • Акции: ${u.stocks || 0} шт. (на ${round2((u.stocks || 0) * cloudState.stockPrice)}$)
                         </div>
                         <div style="display:flex; gap:6px; flex-wrap:wrap; margin-top:8px;">
                             <button class="role-btn btn-gray btn-sm" onclick="moveBankCasino('toCasino')">Банк → Казино (20$)</button>
@@ -1199,6 +1254,17 @@
                     </div>
                     <div class="pc-grid">
                         <div class="sub-card">
+                            <b>📊 Живая Биржа акций</b>
+                            <div style="font-size:13px; margin-top:4px;">
+                                Курс: <b>${cloudState.stockPrice}$</b> (${diff >= 0 ? "▲ +" + diff : "▼ " + diff}$)
+                            </div>
+                            <div class="stock-chart">${chartBars}</div>
+                            <div style="display:flex; gap:6px;">
+                                <button class="role-btn btn-green btn-sm" style="flex:1;" onclick="tradeStock(1)">Купить 1</button>
+                                <button class="role-btn btn-red btn-sm" style="flex:1;" onclick="tradeStock(-1)">Продать 1</button>
+                            </div>
+                        </div>
+                        <div class="sub-card">
                             <b>💸 Перевод игроку Ступени ${u.tier}</b>
                             <select id="tr-to" class="select-input" style="margin-top:6px;">
                                 ${opts || '<option value="">Нет игроков</option>'}
@@ -1207,45 +1273,31 @@
                             <button class="role-btn btn-green btn-sm" style="width:100%;" onclick="transferMoney()">Перевести</button>
                         </div>
                         <div class="sub-card">
-                            <b>📊 Плавная Биржа акций</b>
-                            <div style="font-size:13px; margin:6px 0;">
-                                Курс: <b>${cloudState.stockPrice}$</b> (${diff >= 0 ? "▲ +" + diff : "▼ " + diff}$)
-                            </div>
-                            <div style="display:flex; gap:6px;">
-                                <button class="role-btn btn-green btn-sm" style="flex:1;" onclick="tradeStock(1)">Купить 1</button>
-                                <button class="role-btn btn-red btn-sm" style="flex:1;" onclick="tradeStock(-1)">Продать 1</button>
-                            </div>
-                        </div>
-                        <div class="sub-card">
                             <b>📈 Вклады (+20% за 24ч)</b>
                             <button class="role-btn btn-gold btn-sm" style="width:100%; margin-top:6px;" onclick="openDeposit(100)">Открыть вклад 100$</button>
                             ${(u.deposits || []).map((d, i) => `
                                 <div style="font-size:12px; margin-top:5px;">
                                     Вклад ${d.amount}$ → ${round2(d.amount * 1.2)}$
                                     ${Date.now() >= d.end ? `<button class="role-btn btn-green btn-sm" onclick="claimDeposit(${i})">Забрать</button>` : "(ждём)"}
-                                </div>
-                            `).join("")}
+                                </div>`).join("")}
                         </div>
                         <div class="sub-card">
-                            <b>🎟️ Промокод от Государства</b>
-                            <input id="promo-in" class="text-input" style="margin-top:6px;" placeholder="Введите код">
+                            <b>💳 Кредитный отдел (48ч)</b>
+                            ${loanHtml}
+                            <hr style="border:0; border-top:1px solid var(--border-color); margin:8px 0;">
+                            <b>🎟️ Промокод</b>
+                            <input id="promo-in" class="text-input" style="margin-top:4px;" placeholder="Код">
                             <button class="role-btn btn-gold btn-sm" style="width:100%;" onclick="activatePromo()">Активировать</button>
                         </div>
                     </div>
                     <details class="sub-card">
-                        <summary style="font-size:12px; cursor:pointer;">📜 Моя личная история действий (${(u.logs || []).length})</summary>
+                        <summary style="font-size:12px; cursor:pointer;">📜 Моя история действий (${(u.logs || []).length})</summary>
                         <div style="font-size:11px; color:var(--text-muted); margin-top:6px;">
                             ${(u.logs || []).map(l => `<div>• ${escHtml(l)}</div>`).join("") || "Пока пусто"}
                         </div>
                     </details>
                 </div>`;
         }
-
-
-
-
-
-
 
 
 
@@ -1269,13 +1321,13 @@
             const toId = document.getElementById("tr-to").value;
             const amt = round2(document.getElementById("tr-amt").value);
             const target = cloudState.users[toId];
-            if (!target || amt <= 0 || u.wallets.bank < amt) return alert("Проверьте получателя и баланс Банка!");
+            if (!target || amt <= 0 || u.wallets.bank < amt) return alert("Проверьте получателя и баланс!");
             const tax = cloudState.taxHoliday ? 0 : round2(amt * 0.1);
             u.wallets.bank = round2(u.wallets.bank - amt);
             target.wallets.bank = round2(target.wallets.bank + (amt - tax));
             cloudState.treasury.bank = round2(cloudState.treasury.bank + tax);
             addUserLog(u.id, `Перевод ${target.nick}: -${amt}$`);
-            addUserLog(target.id, `Получен перевод от ${u.nick}: +${round2(amt - tax)}$`);
+            addUserLog(target.id, `Перевод от ${u.nick}: +${round2(amt - tax)}$`);
             saveCloudData();
         }
 
@@ -1286,16 +1338,44 @@
                 if (u.wallets.bank < p) return alert("Недостаточно средств в Банке!");
                 u.wallets.bank = round2(u.wallets.bank - p);
                 u.stocks = (u.stocks || 0) + 1;
-                cloudState.stockPrice = round2(Math.min(50, p + 0.04));
+                cloudState.stockPrice = round2(Math.min(50, p + 0.05));
             } else {
                 if ((u.stocks || 0) < 1) return alert("Нет акций для продажи!");
                 u.stocks -= 1;
                 u.wallets.bank = round2(u.wallets.bank + p);
-                cloudState.stockPrice = round2(Math.max(1.5, p - 0.04));
+                cloudState.stockPrice = round2(Math.max(1.5, p - 0.05));
             }
+            if (!cloudState.stockHistory) cloudState.stockHistory = [];
             cloudState.stockHistory.push(cloudState.stockPrice);
-            if (cloudState.stockHistory.length > 12) cloudState.stockHistory.shift();
+            if (cloudState.stockHistory.length > 14) cloudState.stockHistory.shift();
             addUserLog(u.id, `${dir > 0 ? "Покупка" : "Продажа"} акции по ${p}$`);
+            saveCloudData();
+        }
+
+        function takeLoan(sum) {
+            const u = cloudState.users[currentSession.uid];
+            if ((u.loans || []).length > 0 || cloudState.treasury.bank < sum) {
+                return alert("Кредит уже открыт или в Банке нет резерва!");
+            }
+            u.wallets.bank = round2(u.wallets.bank + sum);
+            cloudState.treasury.bank = round2(cloudState.treasury.bank - sum);
+            if (!u.loans) u.loans = [];
+            u.loans.push({ left: round2(sum * 1.25), due: Date.now() + 172800000 });
+            addUserLog(u.id, `Взят кредит +${sum}$`);
+            saveCloudData();
+        }
+
+        function repayLoan(amt) {
+            const u = cloudState.users[currentSession.uid];
+            const loan = (u.loans || [])[0];
+            if (!loan) return;
+            const pay = Math.min(amt, loan.left, u.wallets.bank);
+            if (pay <= 0) return alert("Недостаточно средств в Банке!");
+            u.wallets.bank = round2(u.wallets.bank - pay);
+            cloudState.treasury.bank = round2(cloudState.treasury.bank + pay);
+            loan.left = round2(loan.left - pay);
+            if (loan.left <= 0) u.loans.shift();
+            addUserLog(u.id, `Погашение кредита: -${pay}$`);
             saveCloudData();
         }
 
@@ -1319,6 +1399,9 @@
             addUserLog(u.id, `Выплата по вкладу: +${win}$`);
             saveCloudData();
         }
+
+
+
 
         function activatePromo() {
             const u = cloudState.users[currentSession.uid];
@@ -1350,7 +1433,7 @@
             const u = cloudState.users[currentSession.uid];
             const amt = round2(document.getElementById("mr-amt").value);
             const reason = (document.getElementById("mr-reason").value || "").trim();
-            if (amt < 10 || amt > 50) return alert("Сумма запроса должна быть строго от 10$ до 50$!");
+            if (amt < 10 || amt > 50) return alert("Сумма запроса должна быть от 10$ до 50$!");
             if (!reason) return alert("Обязательно напишите причину запроса!");
             cloudState.moneyRequests.unshift({
                 id: "mr_" + Date.now(), uid: u.id, nick: u.nick, tier: u.tier,
@@ -1379,8 +1462,7 @@
                             ${t.status === "open"
                                 ? `<button class="role-btn btn-green btn-sm" style="margin-top:6px;" onclick="takeWorkTask('${t.id}')">Взять дело</button>`
                                 : `<div style="font-size:12px; color:var(--accent-gold); margin-top:4px;">Статус: ${t.status} (${escHtml(t.takenBy)})</div>`}
-                        </div>
-                    `).join("")}
+                        </div>`).join("")}
                 </div>`;
         }
 
@@ -1411,8 +1493,7 @@
                             ${f.qty > 0
                                 ? `<button class="role-btn btn-gold btn-sm" onclick="orderFoodItem('${f.id}')">Заказать</button>`
                                 : `<span style="font-size:12px; color:var(--accent-red);">Нет</span>`}
-                        </div>
-                    `).join("")}
+                        </div>`).join("")}
                 </div>`;
         }
 
@@ -1432,13 +1513,6 @@
 
 
 
-
-
-
-
-
-
-
         let chatMode = "board";
         let chatPartner = "";
         let lastChatLen = -1;
@@ -1452,21 +1526,26 @@
             const box = document.getElementById("tab-chat");
             const prevScroll = document.getElementById("chat-feed")?.scrollTop || 0;
 
+            if (!cloudState.publicChats) cloudState.publicChats = { 1: [], 2: [], 3: [] };
             let msgs = [];
-            if (chatMode === "board") {
-                msgs = cloudState.channels[tier] || [];
-            } else if (chatPartner) {
+            if (chatMode === "board") msgs = cloudState.channels[tier] || [];
+            else if (chatMode === "pub") msgs = cloudState.publicChats[tier] || [];
+            else if (chatPartner) {
                 const key = [u.id, chatPartner].sort().join("_");
                 msgs = cloudState.privateChats[key] || [];
             }
 
+            const canWrite = (chatMode === "pub") || (chatMode === "priv" && chatPartner);
+
             box.innerHTML = `
                 <div class="card-box">
-                    <div style="display:flex; gap:6px; margin-bottom:10px;">
+                    <div style="display:flex; gap:5px; margin-bottom:10px;">
                         <button class="role-btn ${chatMode === 'board' ? 'btn-gold' : 'btn-gray'} btn-sm" style="flex:1;"
-                            onclick="chatMode='board'; lastChatLen=-1; renderChat()">📢 Объявления (${tier})</button>
+                            onclick="chatMode='board'; lastChatLen=-1; renderChat()">📢 Объявления</button>
+                        <button class="role-btn ${chatMode === 'pub' ? 'btn-gold' : 'btn-gray'} btn-sm" style="flex:1;"
+                            onclick="chatMode='pub'; lastChatLen=-1; renderChat()">🌍 Общий (${tier})</button>
                         <button class="role-btn ${chatMode === 'priv' ? 'btn-gold' : 'btn-gray'} btn-sm" style="flex:1;"
-                            onclick="chatMode='priv'; lastChatLen=-1; renderChat()">💬 Личные чаты</button>
+                            onclick="chatMode='priv'; lastChatLen=-1; renderChat()">💬 Личные</button>
                     </div>
                     ${chatMode === "priv" ? `
                         <select class="select-input" onchange="chatPartner=this.value; lastChatLen=-1; renderChat()">
@@ -1474,48 +1553,63 @@
                         </select>` : ""}
                     <div id="chat-feed" style="height:260px; overflow-y:auto; background:var(--bg-sub); border-radius:12px; padding:10px; margin-bottom:8px;">
                         ${msgs.map(m => `
-                            <div style="margin-bottom:7px; font-size:13px;">
-                                <b style="color:${m.color || '#e69d2e'}">${escHtml(m.author)}</b>
-                                <span style="font-size:10px; color:var(--text-muted);">${m.time || ""}</span>: ${escHtml(m.text)}
+                            <div style="margin-bottom:7px; font-size:13px; display:flex; justify-content:space-between; gap:6px;">
+                                <div>
+                                    <b style="color:${m.color || '#e69d2e'}">${escHtml(m.author)}</b>
+                                    <span style="font-size:10px; color:var(--text-muted);">${m.time || ""}</span>: ${escHtml(m.text)}
+                                </div>
+                                ${m.author !== u.nick && chatMode !== "board"
+                                    ? `<button class="role-btn btn-gray btn-sm" style="padding:2px 6px; font-size:10px;" onclick="reportChatMsg('${escHtml(m.author)}','${escHtml(m.text)}')">🚩</button>`
+                                    : ""}
                             </div>`).join("") || "<div style='color:var(--text-muted); font-size:12px;'>Сообщений пока нет</div>"}
                     </div>
-                    ${chatMode === "priv" && chatPartner ? `
+                    ${canWrite ? `
                         <div style="display:flex; gap:6px;">
-                            <input id="chat-msg-in" class="text-input" style="margin:0;" placeholder="Сообщение...">
-                            <button class="role-btn btn-green btn-sm" onclick="sendPrivateMsg()">➤</button>
-                        </div>` : `<div style="font-size:11px; color:var(--text-muted);">Пишут только Менеджер, Админы и Государство.</div>`}
+                            <input id="chat-msg-in" class="text-input" style="margin:0;" placeholder="Написать сообщение...">
+                            <button class="role-btn btn-green btn-sm" onclick="sendChatMsg()">➤</button>
+                        </div>` : `<div style="font-size:11px; color:var(--text-muted);">В Объявления пишут Менеджер, Админы и Государство.</div>`}
                 </div>`;
 
             const feed = document.getElementById("chat-feed");
             if (feed) {
-                if (lastChatLen !== msgs.length) {
-                    feed.scrollTop = feed.scrollHeight;
-                    lastChatLen = msgs.length;
-                } else {
-                    feed.scrollTop = prevScroll;
-                }
+                if (lastChatLen !== msgs.length) { feed.scrollTop = feed.scrollHeight; lastChatLen = msgs.length; }
+                else feed.scrollTop = prevScroll;
             }
         }
 
-        function sendPrivateMsg() {
-            if (window.lastChatSend && Date.now() - window.lastChatSend < 3000) {
-                return alert("Подождите 3 секунды между сообщениями!");
-            }
+        function reportChatMsg(author, txt) {
+            openSupportModal();
+            setTimeout(() => {
+                const catEl = document.getElementById("sup-cat");
+                const txtEl = document.getElementById("sup-text");
+                if (catEl) catEl.value = "3";
+                if (txtEl) txtEl.value = `Жалоба на сообщение от ${author}: "${txt}"`;
+            }, 60);
+        }
+
+        function sendChatMsg() {
+            if (window.lastChatSend && Date.now() - window.lastChatSend < 3000) return alert("Подождите 3 секунды!");
             const u = cloudState.users[currentSession.uid];
+            const tier = Number(u.tier || 1);
             const txt = (document.getElementById("chat-msg-in").value || "").trim();
-            if (!txt || !chatPartner) return;
+            if (!txt) return;
             window.lastChatSend = Date.now();
-            const key = [u.id, chatPartner].sort().join("_");
-            if (!cloudState.privateChats[key]) cloudState.privateChats[key] = [];
-            cloudState.privateChats[key].push({
+            const msgObj = {
                 id: "m_" + Date.now(), author: u.nick, color: u.color, text: txt,
                 time: new Date().toLocaleTimeString("ru-RU", { hour: "2-digit", minute: "2-digit" })
-            });
-            if (cloudState.privateChats[key].length > 60) cloudState.privateChats[key].shift();
+            };
+            if (chatMode === "pub") {
+                if (!cloudState.publicChats) cloudState.publicChats = { 1: [], 2: [], 3: [] };
+                cloudState.publicChats[tier].push(msgObj);
+                if (cloudState.publicChats[tier].length > 60) cloudState.publicChats[tier].shift();
+            } else if (chatMode === "priv" && chatPartner) {
+                const key = [u.id, chatPartner].sort().join("_");
+                if (!cloudState.privateChats[key]) cloudState.privateChats[key] = [];
+                cloudState.privateChats[key].push(msgObj);
+                if (cloudState.privateChats[key].length > 60) cloudState.privateChats[key].shift();
+            }
             saveCloudData();
         }
-
-
 
 
 
@@ -1529,7 +1623,7 @@
                     <option value="">-- Обязательно выберите категорию --</option>
                     <option value="1">Категория 1 (Игры и Казино)</option>
                     <option value="2">Категория 2 (Банк, переводы, акции)</option>
-                    <option value="3">Категория 3 (Общие вопросы и порядок)</option>
+                    <option value="3">Категория 3 (Чаты и общий порядок)</option>
                 </select>
                 <textarea id="sup-text" class="text-input" rows="3" placeholder="Обязательно напишите комментарий..."></textarea>
                 <button class="role-btn btn-gold" onclick="submitSupportTicket()">Отправить обращение</button>
@@ -1556,9 +1650,9 @@
             cloudState.tickets.unshift({
                 id: "tk_" + Date.now(), uid: u.id, nick: u.nick, tier: u.tier,
                 cat: Number(cat), text, complexity: "low", status: "open",
-                forwardedToGov: false, reply: "", govChat: [], createdAt: Date.now()
+                forwardedToGov: false, reply: "", createdAt: Date.now()
             });
-            addUserLog(u.id, `Жалоба в поддержку (Категория ${cat})`);
+            addUserLog(u.id, `Обращение в поддержку (Категория ${cat})`);
             closeModal();
             saveCloudData();
             alert("✅ Обращение отправлено Менеджеру!");
@@ -1580,15 +1674,6 @@
                         </div>`).join("")}
                 </div>`;
         }
-
-
-
-
-
-
-
-
-
 
         function renderSettings() {
             const curTheme = localStorage.getItem("portal_theme") || "dark";
@@ -1664,12 +1749,21 @@
 
 
 
-
-
-
-
-
         let mgrFilter = "all";
+
+        function publishAnnouncement(selectId, inputId, roleLabel) {
+            const ch = document.getElementById(selectId).value;
+            const txt = (document.getElementById(inputId).value || "").trim();
+            if (!txt) return alert("Введите текст объявления!");
+            if (!cloudState.channels) cloudState.channels = { 1: [], 2: [], 3: [] };
+            cloudState.channels[ch].push({
+                id: "b_" + Date.now(), author: roleLabel, color: "#ff7b39", text: txt,
+                time: new Date().toLocaleTimeString("ru-RU", { hour: "2-digit", minute: "2-digit" })
+            });
+            document.getElementById(inputId).value = "";
+            saveCloudData();
+            alert(`📢 Объявление опубликовано в Ступень ${ch}!`);
+        }
 
         function renderManager() {
             const openTickets = (cloudState.tickets || []).filter(
@@ -1711,34 +1805,25 @@
                                     <button class="role-btn btn-green btn-sm" onclick="decideMoneyReq('${r.id}', true)">✅ Одобрить</button>
                                     <button class="role-btn btn-red btn-sm" onclick="decideMoneyReq('${r.id}', false)">❌ Отклонить</button>
                                 </div>`).join("") || "<div class='sub-card'>Запросов денег нет</div>"}
-                            <h4 style="margin-top:12px;">📢 Объявление в Ступень 1 / 2</h4>
+                            <h4 style="margin-top:12px;">📢 Написать в Объявления</h4>
                             <select id="mgr-ch" class="select-input">
                                 <option value="1">Доска Ступени 1</option>
                                 <option value="2">Доска Ступени 2</option>
                             </select>
                             <input id="mgr-msg" class="text-input" placeholder="Текст объявления...">
-                            <button class="role-btn btn-gold btn-sm" onclick="postBoardMsg('👔 Менеджер')">Опубликовать</button>
+                            <button class="role-btn btn-gold btn-sm" onclick="publishAnnouncement('mgr-ch','mgr-msg','👔 Менеджер')">Опубликовать</button>
                         </div>
                     </div>
                 </div>`;
         }
 
-        function setTicketComp(id, c) {
-            const t = cloudState.tickets.find(x => x.id === id);
-            if (t) { t.complexity = c; saveCloudData(); }
-        }
-
+        function setTicketComp(id, c) { const t = cloudState.tickets.find(x => x.id === id); if (t) { t.complexity = c; saveCloudData(); } }
         function replyAndCloseTicket(id) {
             const t = cloudState.tickets.find(x => x.id === id);
             const ans = prompt("Ответ игроку:");
             if (t && ans) { t.reply = ans; t.status = "closed"; saveCloudData(); }
         }
-
-        function forwardTicketGov(id) {
-            const t = cloudState.tickets.find(x => x.id === id);
-            if (t) { t.forwardedToGov = true; saveCloudData(); }
-        }
-
+        function forwardTicketGov(id) { const t = cloudState.tickets.find(x => x.id === id); if (t) { t.forwardedToGov = true; saveCloudData(); } }
         function decideMoneyReq(id, ok) {
             const r = cloudState.moneyRequests.find(x => x.id === id);
             if (!r) return;
@@ -1751,29 +1836,13 @@
             saveCloudData();
         }
 
-        function postBoardMsg(authorName) {
-            const ch = document.getElementById("mgr-ch").value;
-            const txt = (document.getElementById("mgr-msg").value || "").trim();
-            if (!txt) return;
-            cloudState.channels[ch].push({
-                id: "b_" + Date.now(), author: authorName, color: "#ff7b39", text: txt,
-                time: new Date().toLocaleTimeString("ru-RU", { hour: "2-digit", minute: "2-digit" })
-            });
-            saveCloudData();
-        }
-
-
-
-
-
 
 
 
 
         function switchAdminSector(dir) {
             const order = ["casino", "bank", "work", "food"];
-            const idx = (order.indexOf(currentSector) + dir + 4) % 4;
-            currentSector = order[idx];
+            currentSector = order[(order.indexOf(currentSector) + dir + 4) % 4];
             lastSyncHash = "";
             renderAdmin();
         }
@@ -1786,20 +1855,16 @@
 
             if (currentSector === "casino") {
                 body = `
-                    <h4>🎟️ Запуск лотереи для выбранной ступени</h4>
-                    <select id="lot-tier" class="select-input">
-                        <option value="1">Ступень 1</option>
-                        <option value="2">Ступень 2</option>
-                        <option value="3">Ступень 3</option>
-                    </select>
+                    <h4>🎟️ Запуск лотереи для ступени</h4>
+                    <select id="lot-tier" class="select-input"><option value="1">Ступень 1</option><option value="2">Ступень 2</option><option value="3">Ступень 3</option></select>
                     <input id="lot-price" type="number" class="text-input" value="10" placeholder="Цена билета ($)">
-                    <label style="font-size:12px;">Закрыть по календарю (дата и время):</label>
+                    <label style="font-size:12px;">Закрыть по календарю:</label>
                     <input id="lot-date" type="datetime-local" class="text-input">
                     <input id="lot-hours" type="number" class="text-input" placeholder="Или через сколько часов">
-                    <button class="role-btn btn-gold" onclick="startTierLottery()">Запустить лотерею (PIN 55)</button>`;
+                    <button class="role-btn btn-gold" onclick="startTierLottery()">Запустить лотерею (PIN)</button>`;
             } else if (currentSector === "bank") {
                 body = `
-                    <h4>💸 Прямое списание / начисление (Фонд Банка: ${round2(cloudState.treasury.bank)}$)</h4>
+                    <h4>💸 Управление счетами (Фонд Банка: ${round2(cloudState.treasury.bank)}$)</h4>
                     <select id="bk-uid" class="select-input">${allUsersOpts}</select>
                     <input id="bk-amt" type="number" class="text-input" placeholder="Сумма ($)">
                     <div style="display:flex; gap:6px;">
@@ -1808,7 +1873,7 @@
                     </div>`;
             } else if (currentSector === "work") {
                 body = `
-                    <h4>💼 Новое задание (Ступень 3)</h4>
+                    <h4>💼 Задания (Ступень 3)</h4>
                     <input id="wk-title" class="text-input" placeholder="Название дела">
                     <input id="wk-rew" type="number" class="text-input" value="25" placeholder="Награда ($)">
                     <button class="role-btn btn-green" onclick="addWorkTaskAdmin()">Добавить задание</button>
@@ -1819,11 +1884,17 @@
                         </div>`).join("")}`;
             } else if (currentSector === "food") {
                 body = `
-                    <h4>🛒 Добавить блюдо в меню (Ступень 3)</h4>
+                    <h4>🛒 Кухня и меню (Ступень 3)</h4>
                     <input id="fd-name" class="text-input" placeholder="Название блюда">
                     <input id="fd-price" type="number" class="text-input" value="5" placeholder="Цена в баллах">
                     <input id="fd-qty" type="number" class="text-input" value="5" placeholder="Количество">
-                    <button class="role-btn btn-green" onclick="addFoodAdmin()">Добавить в меню</button>`;
+                    <button class="role-btn btn-green" onclick="addFoodAdmin()">Добавить в меню</button>
+                    <h4 style="margin-top:10px;">🍽️ Заказы с кухни (${(cloudState.foodOrders || []).length})</h4>
+                    ${(cloudState.foodOrders || []).map((o, i) => `
+                        <div class="sub-card" style="display:flex; justify-content:space-between; font-size:12px;">
+                            <div><b>${escHtml(o.nick)}</b> (${escHtml(o.apt)}): ${escHtml(o.dish)}</div>
+                            <button class="role-btn btn-green btn-sm" onclick="cloudState.foodOrders.splice(${i},1); saveCloudData();">✅ Выдано</button>
+                        </div>`).join("")}`;
             }
 
             document.getElementById("tab-admin").innerHTML = `
@@ -1834,6 +1905,16 @@
                         <button class="role-btn btn-gray btn-sm" onclick="switchAdminSector(1)">▶️</button>
                     </div>
                     ${body}
+                    <div class="sub-card" style="margin-top:12px;">
+                        <b>📢 Опубликовать в Объявления</b>
+                        <select id="adm-ch" class="select-input" style="margin-top:6px;">
+                            <option value="1">Доска Ступени 1</option>
+                            <option value="2">Доска Ступени 2</option>
+                            <option value="3">Доска Ступени 3</option>
+                        </select>
+                        <input id="adm-msg" class="text-input" placeholder="Текст объявления от Админа...">
+                        <button class="role-btn btn-gold btn-sm" onclick="publishAnnouncement('adm-ch','adm-msg','👑 Админ')">Опубликовать</button>
+                    </div>
                     <hr style="border:0; border-top:1px solid var(--border-color); margin:12px 0;">
                     <button class="role-btn btn-gold" onclick="openGovLoginFromAdmin()">🏛️ Войти в Государство</button>
                 </div>`;
@@ -1873,10 +1954,7 @@
             const title = (document.getElementById("wk-title").value || "").trim();
             const reward = round2(document.getElementById("wk-rew").value) || 20;
             if (!title) return;
-            cloudState.workTasks.unshift({
-                id: "w_" + Date.now(), address: "Можайское шоссе, 89 — Квартира 58",
-                room: "Дом", title, stars: 3, reward, status: "open", takenBy: ""
-            });
+            cloudState.workTasks.unshift({ id: "w_" + Date.now(), address: "Можайское шоссе, 89 — Квартира 58", room: "Дом", title, stars: 3, reward, status: "open", takenBy: "" });
             saveCloudData();
         }
 
@@ -1885,10 +1963,7 @@
             const t = cloudState.workTasks.find(x => x.id === id);
             if (!t) return;
             const u = Object.values(cloudState.users).find(x => x.nick === t.takenBy);
-            if (u) {
-                u.wallets.work = round2(u.wallets.work + t.reward);
-                addUserLog(u.id, `Зарплата за "${t.title}": +${t.reward}$`);
-            }
+            if (u) { u.wallets.work = round2(u.wallets.work + t.reward); addUserLog(u.id, `Зарплата за "${t.title}": +${t.reward}$`); }
             t.status = "paid";
             saveCloudData();
         }
@@ -1901,9 +1976,6 @@
             cloudState.foodMenu.unshift({ id: "f_" + Date.now(), meal: "Меню", name, price, qty });
             saveCloudData();
         }
-
-
-
 
 
 
@@ -1974,6 +2046,18 @@
                         </div>
                     </div>
                     <div class="sub-card" style="margin-top:8px;">
+                        <b>📢 Указ в Объявления</b>
+                        <div style="display:flex; gap:6px; margin-top:6px;">
+                            <select id="gov-ch" class="select-input" style="margin:0; width:38%;">
+                                <option value="1">Ступень 1</option>
+                                <option value="2">Ступень 2</option>
+                                <option value="3">Ступень 3</option>
+                            </select>
+                            <input id="gov-msg" class="text-input" style="margin:0;" placeholder="Текст указа...">
+                            <button class="role-btn btn-gold btn-sm" onclick="publishAnnouncement('gov-ch','gov-msg','🏛️ Государство')">➤</button>
+                        </div>
+                    </div>
+                    <div class="sub-card" style="margin-top:8px;">
                         <b>⚙️ Управление порталом и Сезонами</b>
                         <div style="display:flex; gap:6px; flex-wrap:wrap; margin-top:6px;">
                             <button class="role-btn ${cloudState.maintenanceMode ? 'btn-red' : 'btn-gray'} btn-sm"
@@ -2000,11 +2084,6 @@
                     </div>
                 </div>`;
         }
-
-
-
-
-
 
 
 
@@ -2035,7 +2114,10 @@
 
         function setUserTier(uid, t) {
             if (!checkPin()) return;
-            if (cloudState.users[uid]) { cloudState.users[uid].tier = t; saveCloudData(); }
+            if (cloudState.users[uid]) {
+                cloudState.users[uid].tier = t;
+                saveCloudData();
+            }
         }
 
         function govBalanceEdit(uid, dir) {
@@ -2069,12 +2151,18 @@
         function govReplyTicket(id) {
             const t = cloudState.tickets.find(x => x.id === id);
             const ans = prompt("Ответ игроку от Государства:");
-            if (t && ans) { t.reply = ans; saveCloudData(); }
+            if (t && ans) {
+                t.reply = ans;
+                saveCloudData();
+            }
         }
 
         function govCloseTicket(id) {
             const t = cloudState.tickets.find(x => x.id === id);
-            if (t) { t.status = "closed"; saveCloudData(); }
+            if (t) {
+                t.status = "closed";
+                saveCloudData();
+            }
         }
 
         function changeGovPin() {
