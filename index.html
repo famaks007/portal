@@ -390,16 +390,29 @@
             } catch (e) {}
         }
 
-        async function saveCloudData() {
+                async function saveCloudData() {
             try {
-                await fetch(`${SUPABASE_URL}/rest/v1/casino_state?id=eq.1`, {
-                    method: "PATCH",
-                    headers: { apikey: SUPABASE_KEY, Authorization: `Bearer ${SUPABASE_KEY}`, "Content-Type": "application/json" },
-                    body: JSON.stringify({ data: cloudState })
+                const res = await fetch(`${SUPABASE_URL}/rest/v1/casino_state`, {
+                    method: "POST",
+                    headers: {
+                        apikey: SUPABASE_KEY,
+                        Authorization: `Bearer ${SUPABASE_KEY}`,
+                        "Content-Type": "application/json",
+                        Prefer: "resolution=merge-duplicates"
+                    },
+                    body: JSON.stringify({ id: 1, data: cloudState })
                 });
+                if (!res.ok) {
+                    const errTxt = await res.text();
+                    alert("Ошибка базы: " + res.status + " " + errTxt);
+                    return;
+                }
                 lastSyncHash = "";
                 refreshUI(true);
-            } catch (e) {}
+            } catch (e) {
+                alert("Нет связи с базой!");
+            }
+
         }
 
         function addUserLog(uid, text) {
