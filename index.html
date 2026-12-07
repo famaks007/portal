@@ -53,6 +53,10 @@
             --accent-gold: #b197fc; --accent-green: #63e6be; --accent-red: #ff8787;
             --shadow: 0 8px 24px rgba(12, 9, 20, 0.4);
         }
+
+
+
+
         * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
         body {
             margin: 0; padding: 0; background: var(--bg-main); color: var(--text-main);
@@ -69,12 +73,6 @@
             background: var(--bg-sub); border: 1px solid var(--border-color);
             border-radius: 12px; padding: 11px; margin-bottom: 8px;
         }
-
-
-
-
-
-
         .role-btn {
             border: none; border-radius: 12px; padding: 11px 14px; font-size: 14px;
             font-weight: 700; cursor: pointer; transition: transform 0.12s; color: #fff;
@@ -91,14 +89,12 @@
         }
         .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
         .tile-btn {
-            background: var(--bg-sub); border: 1px solid var(--border-color); border-radius: 16px;
-            padding: 16px 10px; text-align: center; cursor: pointer; transition: transform 0.15s;
+            background: var(--bg-sub); border: 1px solid var(--border-color);
+            border-radius: 16px; padding: 16px 10px; text-align: center; cursor: pointer;
         }
-        .tile-btn:active { transform: scale(0.96); }
         .top-bar {
-            display: flex; justify-content: space-between; align-items: center; gap: 6px;
-            background: var(--bg-card); border: 1px solid var(--border-color);
-            border-radius: 16px; padding: 10px 12px; margin-bottom: 12px;
+            display: flex; justify-content: space-between; align-items: center; background: var(--bg-card);
+            border: 1px solid var(--border-color); border-radius: 16px; padding: 10px 12px; margin-bottom: 12px; gap: 6px;
         }
         .top-icon-btn {
             position: relative; background: var(--bg-sub); border: 1px solid var(--border-color);
@@ -112,18 +108,17 @@
         @keyframes pulseBadge { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.15); } }
         .wheel-wrap { position: relative; width: 170px; height: 170px; margin: 12px auto; }
         .wheel-pointer {
-            position: absolute; top: -10px; left: 50%; transform: translateX(-50%);
+            position: absolute; top: -10px; left: 50%; transform: translateX(-50%); width: 0; height: 0;
             border-left: 10px solid transparent; border-right: 10px solid transparent;
             border-top: 18px solid var(--accent-gold); z-index: 5;
         }
         .roulette-disc {
             width: 100%; height: 100%; border-radius: 50%; border: 5px solid var(--accent-gold);
-            background: repeating-conic-gradient(#8c2633 0deg 30deg, #2b292e 30deg 60deg);
             transition: transform 2.4s cubic-bezier(0.15, 0.85, 0.25, 1);
             display: flex; align-items: center; justify-content: center;
         }
         .roulette-hub {
-            width: 44px; height: 44px; border-radius: 50%; background: var(--bg-card);
+            width: 48px; height: 48px; border-radius: 50%; background: var(--bg-card);
             border: 3px solid var(--accent-gold); display: flex; align-items: center;
             justify-content: center; font-weight: 800; font-size: 12px;
         }
@@ -141,23 +136,24 @@
             100% { transform: rotate(0deg) scale(1); }
         }
         .stock-chart {
-            display: flex; align-items: flex-end; gap: 4px; height: 58px;
-            background: var(--bg-card); border-radius: 10px; padding: 6px;
-            margin: 6px 0; border: 1px solid var(--border-color);
+            display: flex; align-items: flex-end; gap: 4px; height: 54px; background: var(--bg-card);
+            border-radius: 10px; padding: 6px; margin: 6px 0; border: 1px solid var(--border-color);
         }
         .stock-bar { flex: 1; border-radius: 4px 4px 0 0; min-height: 6px; transition: height 0.3s; }
         .modal-backdrop {
-            position: fixed; inset: 0; background: rgba(0, 0, 0, 0.72);
-            display: none; align-items: center; justify-content: center; z-index: 100; padding: 14px;
+            position: fixed; inset: 0; background: rgba(0, 0, 0, 0.72); display: none;
+            align-items: center; justify-content: center; z-index: 100; padding: 14px;
         }
         .modal-card {
             background: var(--bg-card); border: 1px solid var(--border-color);
-            border-radius: 18px; width: 100%; max-width: 440px; max-height: 88vh;
-            overflow-y: auto; padding: 16px;
+            border-radius: 18px; width: 100%; max-width: 440px; max-height: 88vh; overflow-y: auto; padding: 16px;
         }
         #season-layer { position: fixed; inset: 0; pointer-events: none; z-index: 1; overflow: hidden; }
         .season-particle { position: absolute; top: -30px; opacity: 0.72; animation: fallDown linear infinite; }
-        @keyframes fallDown { 0% { transform: translateY(-20px) rotate(0deg); } 100% { transform: translateY(105vh) rotate(360deg); } }
+        @keyframes fallDown {
+            0% { transform: translateY(-20px) rotate(0deg); }
+            100% { transform: translateY(105vh) rotate(360deg); }
+        }
         .season-bird { position: absolute; font-size: 18px; opacity: 0.65; animation: flyAcross linear infinite; }
         @keyframes flyAcross {
             0% { transform: translateX(-40px) translateY(0px); }
@@ -170,59 +166,69 @@
 
 
 
-
 <body>
     <div id="season-layer"></div>
-    <div id="maintenance-overlay" style="display:none; position:fixed; inset:0; background:var(--bg-main); z-index:999; flex-direction:column; align-items:center; justify-content:center; text-align:center; padding:24px;">
-        <div style="font-size:48px;">🚧</div>
-        <h2>Технические работы</h2>
-        <p style="color:var(--text-muted); max-width:340px;">Портал временно закрыт на обслуживание. Как только всё завершится, страница обновится автоматически!</p>
+    <div id="maintenance-overlay" class="modal-backdrop" style="z-index: 999;">
+        <div class="modal-card" style="text-align: center;">
+            <div style="font-size: 42px;">🚧</div>
+            <h3 id="maint-title">Технические работы</h3>
+            <p id="maint-desc" style="color: var(--text-muted); font-size: 14px;">Портал временно закрыт Государством.</p>
+        </div>
     </div>
 
     <div class="container">
-        <div id="welcome-screen">
-            <div class="card-box" style="text-align:center; margin-top:26px;">
-                <div style="font-size:12px; color:var(--accent-gold); font-weight:800;">ВЕРСИЯ 1.8</div>
-                <div style="font-size:44px; margin:6px 0;">🎄🏛️</div>
-                <h1 style="margin:0 0 6px 0; font-size:24px;">Портал 2027</h1>
-                <div style="font-size:13px; color:var(--text-muted); margin-bottom:14px;">До Нового года: <b id="ny-countdown" style="color:var(--accent-gold);">...</b></div>
-                <button class="role-btn btn-gold" style="width:100%; font-size:16px; padding:14px;" onclick="showScreen('gate-screen')">🚀 Начать</button>
+        <div id="welcome-screen" class="card-box" style="text-align: center; margin-top: 24px;">
+            <div style="display:flex; justify-content:flex-end;">
+                <button id="lang-quick-btn" class="role-btn btn-gray btn-sm" onclick="toggleLang()">🇷🇺 RU</button>
             </div>
+            <div style="font-size: 46px; margin-bottom: 8px;">🎄✨</div>
+            <h2 id="w-title" style="margin: 0 0 6px 0;">Портал 2027</h2>
+            <div style="font-size: 13px; color: var(--text-muted); margin-bottom: 14px;">
+                <span id="w-ny-lbl">До Нового года:</span> <b id="ny-countdown" style="color: var(--accent-gold);">...</b>
+            </div>
+            <button id="w-cont-btn" class="role-btn btn-gold" style="width: 100%; font-size: 16px; padding: 14px; margin-bottom: 8px;" onclick="showScreen('gate-screen')">
+                🚀 Продолжить
+            </button>
+            <button id="w-maze-btn" class="role-btn btn-gray" style="width: 100%; font-size: 14px;" onclick="openGuestMaze()">
+                🧭 Лабиринт (50 уровней)
+            </button>
+            <div id="w-ver-lbl" style="font-size: 11px; color: var(--text-muted); margin-top: 12px;">Версия 1.8 • Семейный и Игровой Мир</div>
         </div>
 
-        <div id="gate-screen" style="display:none;">
-            <div class="card-box" style="margin-top:20px;">
-                <h2 style="margin:0 0 6px 0; text-align:center;">Выберите вход</h2>
-                <p style="font-size:12px; color:var(--text-muted); text-align:center; margin-bottom:14px;">Ступень доступа определяется вашим аккаунтом</p>
-                <div style="display:flex; flex-direction:column; gap:10px;">
-                    <button class="role-btn btn-gray" onclick="openTierLogin(1)">🥉 Войти в 1</button>
-                    <button class="role-btn btn-gray" onclick="openTierLogin(2)">🥈 Войти во 2</button>
-                    <button class="role-btn btn-gold" onclick="openTierLogin(3)">🥇 Войти в 3</button>
-                    <button class="role-btn btn-green" onclick="openRegisterModal()">➕ Создать аккаунт (Ступень 1)</button>
-                </div>
-                <button class="role-btn btn-gray btn-sm" style="width:100%; margin-top:12px;" onclick="showScreen('welcome-screen')">← Назад</button>
+        <div id="gate-screen" class="card-box" style="display: none; margin-top: 18px;">
+            <h3 id="g-title" style="text-align: center; margin-top: 0;">🔐 Выберите вход</h3>
+            <div style="display: flex; flex-direction: column; gap: 10px;">
+                <button id="g-btn-1" class="role-btn btn-gray" onclick="openTierLogin(1)">🥉 Войти в 1</button>
+                <button id="g-btn-2" class="role-btn btn-gray" onclick="openTierLogin(2)">🥈 Войти во 2</button>
+                <button id="g-btn-3" class="role-btn btn-gold" onclick="openTierLogin(3)">🥇 Войти в 3</button>
+                <button id="g-btn-reg" class="role-btn btn-green" onclick="openRegisterModal()">➕ Создать аккаунт</button>
             </div>
+            <button id="g-back-btn" class="role-btn btn-gray btn-sm" style="width: 100%; margin-top: 12px;" onclick="showScreen('welcome-screen')">← Назад</button>
         </div>
 
-        <div id="app-screen" style="display:none;">
+        <div id="guest-maze-screen" class="card-box" style="display: none; margin-top: 18px;"></div>
+
+        <div id="app-screen" style="display: none;">
             <div class="top-bar">
                 <div>
-                    <div id="nav-title" style="font-weight:800; font-size:15px;">Портал</div>
-                    <div id="nav-subtitle" style="font-size:11px; color:var(--text-muted);">Версия 1.8</div>
+                    <div id="nav-title" style="font-weight: 800; font-size: 15px;">Портал 2027</div>
+                    <div id="nav-subtitle" style="font-size: 11px; color: var(--text-muted);">Версия 1.8</div>
                 </div>
-                <div id="nav-actions" style="display:flex; gap:5px; flex-wrap:wrap; justify-content:flex-end;"></div>
+                <div id="nav-actions" style="display: flex; gap: 5px; flex-wrap: wrap;"></div>
             </div>
+
             <div id="tab-hub" class="tab-content"></div>
-            <div id="tab-casino" class="tab-content" style="display:none;"></div>
-            <div id="tab-bank" class="tab-content" style="display:none;"></div>
-            <div id="tab-work" class="tab-content" style="display:none;"></div>
-            <div id="tab-food" class="tab-content" style="display:none;"></div>
-            <div id="tab-chat" class="tab-content" style="display:none;"></div>
-            <div id="tab-leaders" class="tab-content" style="display:none;"></div>
-            <div id="tab-settings" class="tab-content" style="display:none;"></div>
-            <div id="tab-manager" class="tab-content" style="display:none;"></div>
-            <div id="tab-admin" class="tab-content" style="display:none;"></div>
-            <div id="tab-gov" class="tab-content" style="display:none;"></div>
+            <div id="tab-casino" class="tab-content" style="display: none;"></div>
+            <div id="tab-bank" class="tab-content" style="display: none;"></div>
+            <div id="tab-games" class="tab-content" style="display: none;"></div>
+            <div id="tab-work" class="tab-content" style="display: none;"></div>
+            <div id="tab-food" class="tab-content" style="display: none;"></div>
+            <div id="tab-chat" class="tab-content" style="display: none;"></div>
+            <div id="tab-leaders" class="tab-content" style="display: none;"></div>
+            <div id="tab-settings" class="tab-content" style="display: none;"></div>
+            <div id="tab-manager" class="tab-content" style="display: none;"></div>
+            <div id="tab-admin" class="tab-content" style="display: none;"></div>
+            <div id="tab-gov" class="tab-content" style="display: none;"></div>
         </div>
     </div>
 
@@ -230,170 +236,197 @@
         <div id="main-modal-body" class="modal-card"></div>
     </div>
 
-    <script>
-        const SUPABASE_URL = "https://yitfuirllpovnreofklw.supabase.co";
-        const SUPABASE_KEY = "sb_publishable_TJJXH4wSnd4Y_ZdR9zlkDw_1ER98jPS";
 
-      2Z6w2s6Y2g6Z6J6q6Z6Z6Z6Z6w";
+
+
+
+
+    <script>
+        const SUPABASE_URL = "https://supabase.co";
+        const SUPABASE_KEY = "sb_publishable_TJJXH4wSnd4Y_ZdR9zlkDw_1ER98jPS";
         const PORTAL_VERSION = "1.8";
 
-
-
-
-
-        function hashStr(str) {
-            let h = 2166136261;
-            const s = String(str || "");
-            for (let i = 0; i < s.length; i++) {
-                h ^= s.charCodeAt(i);
-                h = Math.imul(h, 16777619);
+        const I18N = {
+            ru: {
+                portalTitle: "Портал 2027", nyLeft: "До Нового года:", contBtn: "🚀 Продолжить",
+                mazeBtn: "🧭 Лабиринт (50 уровней)", verSub: "Версия 1.8 • Семейный и Игровой Мир",
+                gateTitle: "🔐 Выберите вход", enter1: "🥉 Войти в 1", enter2: "🥈 Войти во 2",
+                enter3: "🥇 Войти в 3", createAcc: "➕ Создать аккаунт", back: "← Назад",
+                maintTitle: "Технические работы", maintDesc: "Портал временно закрыт Государством.",
+                tier: "Ступень", casino: "Новогоднее Казино", bank: "Банк", games: "Лабиринт",
+                work: "Работа", food: "Магазин еды", rating: "Рейтинг", settings: "Настройки",
+                support: "Поддержка", exit: "Выход", streak: "Серия входов:", days: "дн.",
+                claimBonus: "🎁 Забрать бонус дня", bonusDone: "✅ Бонус получен",
+                secretBank: "Тайный счёт и Биржа", info: "ℹ️ Инфо", close: "Закрыть",
+                cancel: "Отмена", wheelTitle: "🎡 Колесо Удачи", spinBtn: "Крутить колесо",
+                diceTitle: "🎲 Кубики (Сумма ≥ 8 = x2)", rollBtn: "Бросить кубики", betPh: "Ставка ($)",
+                bankTitle: "🏦 Банк (Тайный счёт)", bankAcc: "💳 Счёт в Банке:",
+                stockTitle: "📊 Живая Биржа акций", rate: "Курс:", buy1: "Купить 1", sell1: "Продать 1",
+                transferTitle: "💸 Перевод игроку", transferBtn: "Перевести",
+                depTitle: "📈 Вклады (+20% за 24ч)", openDep: "Открыть вклад 100$",
+                loanTitle: "💳 Кредитный отдел (48ч)", takeLoan: "Взять кредит 100$ (вернуть 125$)",
+                repayLoan: "Погасить 25$", promoTitle: "🎟️ Промокод", activate: "Активировать",
+                reqMoney: "💵 Запросить (10–50$)", boardTab: "📢 Объявления", pubTab: "🌍 Общий",
+                privTab: "💬 Личные", msgPh: "Написать сообщение...", setTitle: "⚙️ Настройки и Внешний вид",
+                uiMode: "Вид интерфейса:", phone: "📱 Телефон", pc: "💻 Компьютер",
+                themeLbl: "Тема оформления:", langLbl: "Язык / Language:",
+                nickLbl: "Никнейм:", colorLbl: "Цвет никнейма:", avatarLbl: "Аватар:",
+                passLbl: "Новый пароль:", saveProf: "Сохранить профиль",
+                mazeTitle: "🧭 Детский Лабиринт (50 уровней)",
+                mazeHint: "Вид сверху по клеточкам в тёплых красках! Вокруг туман — пройденный путь открывается. Управление: стрелки, свайпы или кнопки.",
+                levels: "← Уровни", lvl: "Уровень", mgrTitle: "👔 Служба заботы и Менеджмент",
+                govTitle: "🏛️ Пульт Государства", totalAcc: "👥 Всего аккаунтов", online3m: "🟢 В сети (за 3 мин.)"
+            },
+            en: {
+                portalTitle: "Portal 2027", nyLeft: "Until New Year:", contBtn: "🚀 Continue",
+                mazeBtn: "🧭 Maze (50 Levels)", verSub: "Version 1.8 • Family & Game World",
+                gateTitle: "🔐 Select Login", enter1: "🥉 Enter Tier 1", enter2: "🥈 Enter Tier 2",
+                enter3: "🥇 Enter Tier 3", createAcc: "➕ Create Account", back: "← Back",
+                maintTitle: "Maintenance", maintDesc: "Portal is temporarily closed by the State.",
+                tier: "Tier", casino: "New Year Casino", bank: "Bank", games: "Maze",
+                work: "Work", food: "Food Shop", rating: "Leaderboard", settings: "Settings",
+                support: "Support", exit: "Logout", streak: "Login streak:", days: "d.",
+                claimBonus: "🎁 Claim Daily Bonus", bonusDone: "✅ Bonus Claimed",
+                secretBank: "Secret Account & Stocks", info: "ℹ️ Info", close: "Close",
+                cancel: "Cancel", wheelTitle: "🎡 Wheel of Fortune", spinBtn: "Spin Wheel",
+                diceTitle: "🎲 Dice (Sum ≥ 8 = x2)", rollBtn: "Roll Dice", betPh: "Bet ($)",
+                bankTitle: "🏦 Bank (Secret Account)", bankAcc: "💳 Bank Balance:",
+                stockTitle: "📊 Live Stock Market", rate: "Price:", buy1: "Buy 1", sell1: "Sell 1",
+                transferTitle: "💸 Transfer to Player", transferBtn: "Send",
+                depTitle: "📈 Deposits (+20% in 24h)", openDep: "Open 100$ Deposit",
+                loanTitle: "💳 Credit Desk (48h)", takeLoan: "Take 100$ Loan (repay 125$)",
+                repayLoan: "Repay 25$", promoTitle: "🎟️ Promo Code", activate: "Activate",
+                reqMoney: "💵 Request (10–50$)", boardTab: "📢 Announcements", pubTab: "🌍 Public",
+                privTab: "💬 Private", msgPh: "Type a message...", setTitle: "⚙️ Settings & Appearance",
+                uiMode: "Interface Mode:", phone: "📱 Mobile", pc: "💻 Desktop",
+                themeLbl: "Color Theme:", langLbl: "Language / Язык:",
+                nickLbl: "Nickname:", colorLbl: "Nickname Color:", avatarLbl: "Avatar:",
+                passLbl: "New Password:", saveProf: "Save Profile",
+                mazeTitle: "🧭 Cozy Maze (50 Levels)",
+                mazeHint: "Top-down grid maze in warm colors! Fog clears as you walk. Controls: arrow keys, swipes or buttons.",
+                levels: "← Levels", lvl: "Level", mgrTitle: "👔 Care & Management",
+                govTitle: "🏛️ State Control Panel", totalAcc: "👥 Total Accounts", online3m: "🟢 Online (3 min)"
             }
-            return (h >>> 0).toString(16);
+        };
+
+        function getLang() { return localStorage.getItem("portal_lang") || "ru"; }
+        function t(key) { return (I18N[getLang()] && I18N[getLang()][key]) || I18N.ru[key] || key; }
+        function toggleLang() {
+            localStorage.setItem("portal_lang", getLang() === "ru" ? "en" : "ru");
+            applyUserPreferences(); lastSyncHash = ""; refreshUI(true);
+            if (document.getElementById("guest-maze-screen").style.display === "block") renderGames();
         }
 
+        const AVATAR_LIST = [
+            ["💎", "Изумрудик / Emerald"], ["🚜", "Трактор / Tractor"], ["🦊", "Лис / Fox"], ["🐺", "Волк / Wolf"],
+            ["🦁", "Лев / Lion"], ["🐯", "Тигр / Tiger"], ["🐼", "Панда / Panda"], ["🐻", "Медведь / Bear"],
+            ["🐉", "Дракон / Dragon"], ["🦄", "Единорог / Unicorn"], ["🦉", "Сова / Owl"], ["🐧", "Пингвин / Penguin"],
+            ["🚀", "Ракета / Rocket"], ["👑", "Корона / Crown"], ["⚡", "Молния / Bolt"], ["🔥", "Огонь / Fire"],
+            ["🎮", "Геймер / Gamer"], ["🍀", "Клевер / Clover"]
+        ];
+        function buildAvatarOptions(sel) {
+            return AVATAR_LIST.map(a => `<option value="${a[0]}" ${sel === a[0] ? "selected" : ""}>${a[0]} ${a[1]}</option>`).join("");
+        }
+
+        function hashStr(str) {
+            let h = 2166136261, s = String(str || "");
+            for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); }
+            return h >>> 0;
+        }
         const AUTH_HASHES = {
-            manager: hashStr("крутой"),
-            tier3Word: hashStr("семья"),
-            tier3Pass: hashStr("333"),
-            govWord: hashStr("тирликурендуй"),
-            govPass: hashStr("20272027"),
-            admins: {
-                casino: hashStr("2014"),
-                bank: hashStr("2020"),
-                work: hashStr("1985"),
-                food: hashStr("1979")
-            }
+            manager: hashStr("крутой"), tier3Word: hashStr("семья"), tier3Pass: hashStr("333"),
+            admins: { casino: hashStr("2014"), bank: hashStr("2020"), work: hashStr("1985"), food: hashStr("1979") },
+            govWord: hashStr("тирликурендуй"), govPass: hashStr("20272027")
         };
 
         let cloudState = {
-            users: {},
-            treasury: { gov: 5000, casino: 2000, bank: 3000, work: 1500, food: 1500 },
-            taxHoliday: false,
-            maintenanceMode: false,
-            seasonEffect: "winter",
-            adminPinHash: hashStr("55"),
-            stockPrice: 5.00,
-            stockHistory: [4.80, 4.92, 5.00],
-            lotteries: {
-                1: { active: false, ticketPrice: 10, pot: 0, players: [], endTime: 0 },
-                2: { active: false, ticketPrice: 10, pot: 0, players: [], endTime: 0 },
-                3: { active: false, ticketPrice: 10, pot: 0, players: [], endTime: 0 }
-            },
-            channels: { 1: [], 2: [], 3: [] },
-            publicChats: { 1: [], 2: [], 3: [] },
-            privateChats: {},
-            tickets: [],
-            moneyRequests: [],
-            promoCodes: {},
-            aptInvites: [],
-            workTasks: [
-                { id: "w1", address: "Можайское шоссе, 89 — Квартира 58", room: "Кухня", title: "Помыть посуду после ужина", stars: 3, reward: 25, status: "open", takenBy: "" },
-                { id: "w2", address: "Можайское шоссе, 89 — Квартира 58", room: "Комната", title: "Пропылесосить ковёр", stars: 4, reward: 35, status: "open", takenBy: "" }
-            ],
+            users: {}, treasury: { casino: 5000, bank: 10000, work: 3000, food: 2000 },
+            channels: { 1: [], 2: [], 3: [] }, publicChats: { 1: [], 2: [], 3: [] }, privateChats: {},
+            lotteries: { 1: { active: false, ticketPrice: 10, pot: 0, players: [], endTime: 0 }, 2: { active: false, ticketPrice: 20, pot: 0, players: [], endTime: 0 }, 3: { active: false, ticketPrice: 30, pot: 0, players: [], endTime: 0 } },
+            tickets: [], moneyRequests: [], promoCodes: {}, aptInvites: [],
+            stockPrice: 10.0, stockHistory: [9.4, 9.6, 9.5, 9.8, 10.0],
+            maintenanceMode: false, taxHoliday: false, seasonEffect: "winter", adminPinHash: hashStr("55"),
+            workTasks: [{ id: "w1", address: "Можайское шоссе, 89 — Квартира 58", room: "Кухня", title: "Помыть посуду после ужина", stars: 2, reward: 20, status: "open", takenBy: "" }],
             foodMenu: [
-                { id: "f1", meal: "Завтрак", name: "Оладьи со сметаной", price: 4, qty: 10 },
-                { id: "f2", meal: "Обед", name: "Домашний борщ", price: 6, qty: 8 },
-                { id: "f3", meal: "Ужин", name: "Запечённая картошка с курицей", price: 7, qty: 8 }
+                { id: "f1", meal: "Завтрак", name: "Омлет с сыром", price: 5, qty: 6 },
+                { id: "f2", meal: "Обед", name: "Борщ со сметаной", price: 7, qty: 5 },
+                { id: "f3", meal: "Ужин", name: "Паста Карбонара", price: 9, qty: 5 }
             ],
             foodOrders: []
         };
+        let currentSession = null, activeTab = "hub", currentSector = "casino", wheelAngle = 0, isWheelSpinning = false, lastSyncHash = "";
 
-        let currentSession = null;
-        let activeTab = "hub";
-        let currentSector = "casino";
-        let wheelAngle = 0;
-        let isWheelSpinning = false;
-        let lastSyncHash = "";
+
+
+
+
+
 
         function round2(n) { return Math.round((Number(n) || 0) * 100) / 100; }
         function escHtml(s) {
             return String(s || "").replace(/[&<>"']/g, m => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[m]));
         }
 
+        function applyUserPreferences() {
+            const theme = localStorage.getItem("portal_theme") || "dark";
+            document.documentElement.setAttribute("data-theme", theme);
+            document.body.classList.toggle("pc-mode", localStorage.getItem("portal_pc_mode") === "1");
+            const l = getLang(), qBtn = document.getElementById("lang-quick-btn");
+            if (qBtn) qBtn.textContent = l === "ru" ? "🇷🇺 RU" : "🇬🇧 EN";
+            const ids = {
+                "w-title": "portalTitle", "w-ny-lbl": "nyLeft", "w-cont-btn": "contBtn",
+                "w-maze-btn": "mazeBtn", "w-ver-lbl": "verSub", "g-title": "gateTitle",
+                "g-btn-1": "enter1", "g-btn-2": "enter2", "g-btn-3": "enter3",
+                "g-btn-reg": "createAcc", "g-back-btn": "back",
+                "maint-title": "maintTitle", "maint-desc": "maintDesc"
+            };
+            Object.keys(ids).forEach(id => { const el = document.getElementById(id); if (el) el.textContent = t(ids[id]); });
+        }
+
+        function renderSeasonEffects(season) {
+            const layer = document.getElementById("season-layer");
+            if (!layer || layer.dataset.cur === season) return;
+            layer.dataset.cur = season; layer.innerHTML = "";
+            if (!season || season === "none") return;
+            const map = { winter: ["❄️", "❅"], spring: ["🌸", "🌷"], summer: ["🌿", "🍃"], autumn: ["🍂", "🍁"] };
+            const icons = map[season] || ["❄️"];
+            for (let i = 0; i < 16; i++) {
+                const p = document.createElement("div");
+                p.className = "season-particle"; p.textContent = icons[i % icons.length];
+                p.style.left = (Math.random() * 98) + "vw"; p.style.fontSize = (12 + Math.random() * 10) + "px";
+                p.style.animationDuration = (7 + Math.random() * 8) + "s"; p.style.animationDelay = (-Math.random() * 10) + "s";
+                layer.appendChild(p);
+            }
+            if (season === "summer") {
+                for (let b = 0; b < 3; b++) {
+                    const bird = document.createElement("div");
+                    bird.className = "season-bird"; bird.textContent = "🕊️";
+                    bird.style.top = (12 + b * 22) + "vh"; bird.style.animationDuration = (14 + b * 4) + "s"; bird.style.animationDelay = (-b * 4) + "s";
+                    layer.appendChild(bird);
+                }
+            }
+        }
+
+        function checkPin(msg) {
+            const p = prompt(msg || (getLang() === "en" ? "Enter secret PIN:" : "Введите секретный PIN-код:"));
+            if (p === null) return false;
+            if (hashStr(p.trim()) !== cloudState.adminPinHash) { alert("❌ PIN!"); return false; }
+            return true;
+        }
+
         function checkLockout() {
             const until = Number(localStorage.getItem("portal_lockout_until") || 0);
-            if (until && Date.now() >= until) {
-                localStorage.removeItem("portal_lockout_until");
-                localStorage.setItem("portal_fail_cnt", "0");
-                return false;
-            }
-            if (Date.now() < until) {
-                alert(`⏳ Подождите ${Math.ceil((until - Date.now()) / 1000)} сек. до следующей попытки.`);
-                return true;
-            }
+            if (until && Date.now() >= until) { localStorage.removeItem("portal_lockout_until"); localStorage.setItem("portal_fail_cnt", "0"); return false; }
+            if (Date.now() < until) { alert(`⏳ ${Math.ceil((until - Date.now()) / 1000)}s`); return true; }
             return false;
         }
 
         function registerFailAttempt() {
             let cnt = Number(localStorage.getItem("portal_fail_cnt") || 0) + 1;
-            if (cnt >= 5) {
-                localStorage.setItem("portal_lockout_until", String(Date.now() + 60000));
-                localStorage.setItem("portal_fail_cnt", "0");
-                alert("🔒 Вход заблокирован на 60 секунд (5 неверных попыток).");
-            } else {
-                localStorage.setItem("portal_fail_cnt", String(cnt));
-                alert(`❌ Неверные данные! Осталось попыток: ${5 - cnt}`);
-            }
+            if (cnt >= 5) { localStorage.setItem("portal_lockout_until", String(Date.now() + 60000)); localStorage.setItem("portal_fail_cnt", "0"); alert("🔒 60s!"); }
+            else { localStorage.setItem("portal_fail_cnt", String(cnt)); alert(`❌ (${5 - cnt})`); }
         }
-
-        function clearFailAttempts() {
-            localStorage.setItem("portal_fail_cnt", "0");
-            localStorage.removeItem("portal_lockout_until");
-        }
-
-        function checkPin(msg) {
-            const p = prompt(msg || "Введите секретный PIN-код для подтверждения операции:");
-            if (p === null) return false;
-            if (hashStr(p.trim()) !== (cloudState.adminPinHash || hashStr("55"))) {
-                alert("❌ Неверный PIN-код!");
-                return false;
-            }
-            return true;
-        }
-
-        function applyUserPreferences() {
-            const theme = localStorage.getItem("portal_theme") || "dark";
-            document.documentElement.setAttribute("data-theme", theme);
-            const isPc = localStorage.getItem("portal_pc_mode") === "1";
-            document.body.classList.toggle("pc-mode", isPc);
-        }
-
-        function renderSeasonEffects(season) {
-            const layer = document.getElementById("season-layer");
-            if (!layer || layer.dataset.season === season) return;
-            layer.dataset.season = season;
-            layer.innerHTML = "";
-            if (!season || season === "none") return;
-            if (season === "summer") {
-                for (let i = 0; i < 6; i++) {
-                    const b = document.createElement("div");
-                    b.className = "season-bird";
-                    b.textContent = i % 2 === 0 ? "🕊️" : "🌿";
-                    b.style.top = (8 + i * 13) + "vh";
-                    b.style.animationDuration = (14 + i * 3) + "s";
-                    b.style.animationDelay = (i * 2) + "s";
-                    layer.appendChild(b);
-                }
-                return;
-            }
-            const icons = { winter: ["❄️", "❅"], spring: ["🌸", "🌷"], autumn: ["🍂", "🍁"] }[season] || ["❄️"];
-            for (let i = 0; i < 18; i++) {
-                const p = document.createElement("div");
-                p.className = "season-particle";
-                p.textContent = icons[i % icons.length];
-                p.style.left = (Math.random() * 98) + "vw";
-                p.style.fontSize = (12 + Math.random() * 10) + "px";
-                p.style.animationDuration = (7 + Math.random() * 7) + "s";
-                p.style.animationDelay = (Math.random() * 6) + "s";
-                layer.appendChild(p);
-            }
-        }
-
-
-
-
-
-
+        function clearFailAttempts() { localStorage.setItem("portal_fail_cnt", "0"); localStorage.removeItem("portal_lockout_until"); }
 
         async function loadCloudData() {
             try {
@@ -401,17 +434,14 @@
                     headers: { apikey: SUPABASE_KEY, Authorization: `Bearer ${SUPABASE_KEY}` }
                 });
                 const rows = await res.json();
-                if (rows && rows[0] && rows[0].data) {
-                    const remote = rows[0].data;
-                    cloudState = Object.assign(cloudState, remote);
-                    if (!cloudState.channels) cloudState.channels = { 1: [], 2: [], 3: [] };
-                    if (!cloudState.publicChats) cloudState.publicChats = { 1: [], 2: [], 3: [] };
-                    if (!cloudState.lotteries) cloudState.lotteries = { 1: {}, 2: {}, 3: {} };
-                    if (!cloudState.tickets) cloudState.tickets = [];
-                    if (!cloudState.moneyRequests) cloudState.moneyRequests = [];
-                    if (!cloudState.promoCodes) cloudState.promoCodes = {};
-                    if (!cloudState.stockHistory) cloudState.stockHistory = [cloudState.stockPrice || 5];
-                }
+                if (rows && rows[0] && rows[0].data) cloudState = Object.assign(cloudState, rows[0].data);
+                if (!cloudState.users) cloudState.users = {};
+                if (!cloudState.channels) cloudState.channels = { 1: [], 2: [], 3: [] };
+                if (!cloudState.publicChats) cloudState.publicChats = { 1: [], 2: [], 3: [] };
+                if (!cloudState.lotteries) cloudState.lotteries = { 1: {}, 2: {}, 3: {} };
+                if (!cloudState.tickets) cloudState.tickets = [];
+                if (!cloudState.moneyRequests) cloudState.moneyRequests = [];
+                if (!cloudState.promoCodes) cloudState.promoCodes = {};
                 renderSeasonEffects(cloudState.seasonEffect || "winter");
                 checkLotteriesAutoClose();
                 refreshUI(false);
@@ -422,11 +452,7 @@
             try {
                 await fetch(`${SUPABASE_URL}/rest/v1/casino_state?id=eq.1`, {
                     method: "PATCH",
-                    headers: {
-                        apikey: SUPABASE_KEY,
-                        Authorization: `Bearer ${SUPABASE_KEY}`,
-                        "Content-Type": "application/json"
-                    },
+                    headers: { apikey: SUPABASE_KEY, Authorization: `Bearer ${SUPABASE_KEY}`, "Content-Type": "application/json" },
                     body: JSON.stringify({ data: cloudState })
                 });
                 lastSyncHash = "";
@@ -444,141 +470,24 @@
         }
 
         function showScreen(id) {
-            ["welcome-screen", "gate-screen", "app-screen"].forEach(s => {
+            ["welcome-screen", "gate-screen", "guest-maze-screen", "app-screen"].forEach(s => {
                 const el = document.getElementById(s);
                 if (el) el.style.display = (s === id) ? "block" : "none";
             });
         }
 
         function openModal(html) {
-            const m = document.getElementById("main-modal");
-            const b = document.getElementById("main-modal-body");
+            const m = document.getElementById("main-modal"), b = document.getElementById("main-modal-body");
             if (m && b) { b.innerHTML = html; m.style.display = "flex"; }
         }
-
-        function closeModal() {
-            const m = document.getElementById("main-modal");
-            if (m) m.style.display = "none";
-        }
+        function closeModal() { const m = document.getElementById("main-modal"); if (m) m.style.display = "none"; }
 
         function updateNyCountdown() {
             const el = document.getElementById("ny-countdown");
             if (!el) return;
-            const now = new Date();
-            const target = new Date(now.getFullYear() + 1, 0, 1, 0, 0, 0);
-            const diff = Math.max(0, target - now);
-            const d = Math.floor(diff / 86400000);
-            const h = Math.floor((diff % 86400000) / 3600000);
-            const m = Math.floor((diff % 3600000) / 60000);
-            const s = Math.floor((diff % 60000) / 1000);
-            el.textContent = `${d}д ${h}ч ${m}м ${s}с`;
-        }
-
-        function openRegisterModal() {
-            if (checkLockout()) return;
-            openModal(`
-                <h3 style="margin-top:0;">➕ Создать аккаунт (Ступень 1)</h3>
-                <input id="reg-nick" class="text-input" placeholder="Придумайте никнейм">
-                <input id="reg-pass" type="password" class="text-input" placeholder="Придумайте пароль">
-                <select id="reg-avatar" class="select-input">
-                    <option value="🦊">🦊 Лис</option><option value="🐺">🐺 Волк</option>
-                    <option value="🦁">🦁 Лев</option><option value="🐯">🐯 Тигр</option>
-                    <option value="🐼">🐼 Панда</option><option value="🚀">🚀 Ракета</option>
-                </select>
-                <button class="role-btn btn-green" onclick="submitRegister()">Создать и войти</button>
-                <button class="role-btn btn-gray btn-sm" style="width:100%;" onclick="closeModal()">Отмена</button>
-            `);
-        }
-
-        function submitRegister() {
-            const nick = (document.getElementById("reg-nick").value || "").trim();
-            const pass = (document.getElementById("reg-pass").value || "").trim();
-            const avatar = document.getElementById("reg-avatar").value || "🦊";
-            if (!nick || !pass) return alert("Введите никнейм и пароль!");
-            if (Object.values(cloudState.users).some(u => u.nick.toLowerCase() === nick.toLowerCase())) {
-                return alert("Такой никнейм уже занят!");
-            }
-            const devAccounts = Number(localStorage.getItem("portal_dev_regs") || 0);
-            if (devAccounts >= 2) return alert("🚫 С этого устройства уже создано максимум аккаунтов (2).");
-
-            const uid = "u_" + Date.now();
-            cloudState.users[uid] = {
-                id: uid, nick, passHash: hashStr(pass), avatar, color: "#e69d2e",
-                tier: 1, apt: "Квартира 58", lastSeen: Date.now(), banUntil: 0,
-                wallets: { casino: 50, bank: 0, work: 0, food: 10 },
-                ranks: { casino: 0, bank: 0, work: 0, food: 0 },
-                deposits: [], loans: [], stocks: 0, streak: 1, lastBonusDay: "",
-                lossStreak: 0, usedPromos: [], logs: []
-            };
-            addUserLog(uid, "Создание аккаунта (Ступень 1)");
-            localStorage.setItem("portal_dev_regs", String(devAccounts + 1));
-            currentSession = { role: "user", uid };
-            closeModal();
-            saveCloudData();
-            enterPortal();
-        }
-
-        function buildTierUserSelect(tier) {
-            const list = Object.values(cloudState.users || {}).filter(u => Number(u.tier || 1) === tier);
-            if (!list.length) {
-                return `<div style="font-size:12px; color:var(--text-muted); margin-bottom:8px;">В Ступени ${tier} пока нет игроков.</div>`;
-            }
-            return `<select id="login-nick" class="select-input">
-                ${list.map(u => `<option value="${escHtml(u.nick)}">${u.avatar} ${escHtml(u.nick)}</option>`).join("")}
-            </select>`;
-        }
-
-        function openTierLogin(tier) {
-            if (checkLockout()) return;
-            if (tier === 3) {
-                openModal(`
-                    <h3 style="margin-top:0;">🥇 Вход в 3 (Проверка доступа)</h3>
-                    <input id="t3-word" type="password" class="text-input" placeholder="Секретное слово">
-                    <input id="t3-pass" type="password" class="text-input" placeholder="Пароль доступа">
-                    <button class="role-btn btn-gold" onclick="verifyTier3Gate()">Продолжить</button>
-                    <button class="role-btn btn-gray btn-sm" style="width:100%;" onclick="closeModal()">Отмена</button>
-                `);
-                return;
-            }
-            if (tier === 1) {
-                openModal(`
-                    <h3 style="margin-top:0;">🥉 Вход в 1</h3>
-                    <input id="login-nick" class="text-input" placeholder="Ваш логин (никнейм)">
-                    <input id="login-pass" type="password" class="text-input" placeholder="Ваш пароль">
-                    <button class="role-btn btn-green" onclick="submitUserLogin(1)">Войти</button>
-                    <button class="role-btn btn-gray btn-sm" style="width:100%; margin-top:6px;" onclick="closeModal()">Отмена</button>
-                `);
-                return;
-            }
-            openModal(`
-                <h3 style="margin-top:0;">🥈 Вход во 2</h3>
-                ${buildTierUserSelect(2)}
-                <input id="login-pass" type="password" class="text-input" placeholder="Введите ваш пароль">
-                <button class="role-btn btn-green" onclick="submitUserLogin(2)">Войти</button>
-                <hr style="border:0; border-top:1px solid var(--border-color); margin:10px 0;">
-                <button class="role-btn btn-gold" onclick="openManagerLogin()">👔 Войти как Менеджер</button>
-                <button class="role-btn btn-gray btn-sm" style="width:100%; margin-top:6px;" onclick="closeModal()">Отмена</button>
-            `);
-        }
-
-        function verifyTier3Gate() {
-            if (checkLockout()) return;
-            const w = (document.getElementById("t3-word").value || "").trim().toLowerCase();
-            const p = (document.getElementById("t3-pass").value || "").trim();
-            if (hashStr(w) !== AUTH_HASHES.tier3Word || hashStr(p) !== AUTH_HASHES.tier3Pass) {
-                registerFailAttempt();
-                return;
-            }
-            clearFailAttempts();
-            openModal(`
-                <h3 style="margin-top:0;">🥇 Ступень 3 — Выбор профиля</h3>
-                ${buildTierUserSelect(3)}
-                <input id="login-pass" type="password" class="text-input" placeholder="Введите ваш пароль">
-                <button class="role-btn btn-green" onclick="submitUserLogin(3)">Войти как игрок (Ступень 3)</button>
-                <hr style="border:0; border-top:1px solid var(--border-color); margin:10px 0;">
-                <button class="role-btn btn-gold" onclick="openAdminLogin()">👑 Войти как Админ</button>
-                <button class="role-btn btn-gray btn-sm" style="width:100%; margin-top:6px;" onclick="closeModal()">Отмена</button>
-            `);
+            const now = new Date(), target = new Date(now.getFullYear() + 1, 0, 1, 0, 0, 0), diff = Math.max(0, target - now);
+            const d = Math.floor(diff / 86400000), h = Math.floor((diff % 86400000) / 3600000), m = Math.floor((diff % 3600000) / 60000), s = Math.floor((diff % 60000) / 1000);
+            el.textContent = getLang() === "en" ? `${d}d ${h}h ${m}m ${s}s` : `${d}д ${h}ч ${m}м ${s}с`;
         }
 
 
@@ -590,40 +499,33 @@
         function openRegisterModal() {
             if (checkLockout()) return;
             openModal(`
-                <h3 style="margin-top:0;">➕ Создать аккаунт (Ступень 1)</h3>
-                <input id="reg-nick" class="text-input" placeholder="Придумайте никнейм">
-                <input id="reg-pass" type="password" class="text-input" placeholder="Придумайте пароль">
-                <select id="reg-avatar" class="select-input">
-                    <option value="🦊">🦊 Лис</option><option value="🐺">🐺 Волк</option>
-                    <option value="🦁">🦁 Лев</option><option value="🐯">🐯 Тигр</option>
-                    <option value="🐼">🐼 Панда</option><option value="🚀">🚀 Ракета</option>
-                </select>
-                <button class="role-btn btn-green" onclick="submitRegister()">Создать и войти</button>
-                <button class="role-btn btn-gray btn-sm" style="width:100%;" onclick="closeModal()">Отмена</button>
+                <h3 style="margin-top:0;">${t("createAcc")}</h3>
+                <input id="reg-nick" class="text-input" placeholder="${t("nickLbl")}">
+                <input id="reg-pass" type="password" class="text-input" placeholder="${t("passLbl")}">
+                <select id="reg-avatar" class="select-input">${buildAvatarOptions("💎")}</select>
+                <button class="role-btn btn-green" onclick="submitRegister()">OK</button>
+                <button class="role-btn btn-gray btn-sm" style="width:100%;" onclick="closeModal()">${t("cancel")}</button>
             `);
         }
 
         function submitRegister() {
             const nick = (document.getElementById("reg-nick").value || "").trim();
             const pass = (document.getElementById("reg-pass").value || "").trim();
-            const avatar = document.getElementById("reg-avatar").value || "🦊";
-            if (!nick || !pass) return alert("Введите никнейм и пароль!");
-            if (Object.values(cloudState.users).some(u => u.nick.toLowerCase() === nick.toLowerCase())) {
-                return alert("Такой никнейм уже занят!");
-            }
+            const avatar = document.getElementById("reg-avatar").value || "💎";
+            if (!nick || !pass) return alert("!");
+            if (Object.values(cloudState.users).some(u => u.nick.toLowerCase() === nick.toLowerCase())) return alert("Exists!");
             const devAcc = Number(localStorage.getItem("portal_dev_regs") || 0);
-            if (devAcc >= 2) return alert("🚫 С этого устройства уже создано максимум аккаунтов (2).");
+            if (devAcc >= 2) return alert("🚫 Max 2!");
 
             const uid = "u_" + Date.now();
             cloudState.users[uid] = {
                 id: uid, nick, passHash: hashStr(pass), avatar, color: "#e69d2e",
-                tier: 1, apt: "Квартира 58", lastSeen: Date.now(), banUntil: 0,
+                tier: 1, apt: "Квартира 58", lastSeen: Date.now(), banUntil: 0, mazeLevel: 1,
                 wallets: { casino: 50, bank: 0, work: 0, food: 10 },
                 ranks: { casino: 0, bank: 0, work: 0, food: 0 },
-                deposits: [], loans: [], stocks: 0, streak: 1, lastBonusDay: "",
-                lossStreak: 0, usedPromos: [], logs: []
+                deposits: [], loans: [], stocks: 0, streak: 1, lastBonusDay: "", lossStreak: 0, usedPromos: [], logs: []
             };
-            addUserLog(uid, "Создание аккаунта (Ступень 1)");
+            addUserLog(uid, "Created (Tier 1)");
             localStorage.setItem("portal_dev_regs", String(devAcc + 1));
             currentSession = { role: "user", uid };
             closeModal();
@@ -631,48 +533,42 @@
             enterPortal();
         }
 
-
-
-
-
         function buildTierUserSelect(tier) {
             const list = Object.values(cloudState.users || {}).filter(u => Number(u.tier || 1) === tier);
-            if (!list.length) return `<div style="font-size:12px; color:var(--text-muted); margin-bottom:8px;">В Ступени ${tier} пока нет игроков.</div>`;
-            return `<select id="login-nick" class="select-input">
-                ${list.map(u => `<option value="${escHtml(u.nick)}">${u.avatar} ${escHtml(u.nick)}</option>`).join("")}
-            </select>`;
+            if (!list.length) return `<div style="font-size:12px; color:var(--text-muted); margin-bottom:8px;">No users in Tier ${tier}</div>`;
+            return `<select id="login-nick" class="select-input">${list.map(u => `<option value="${escHtml(u.nick)}">${u.avatar} ${escHtml(u.nick)}</option>`).join("")}</select>`;
         }
 
         function openTierLogin(tier) {
             if (checkLockout()) return;
             if (tier === 3) {
                 openModal(`
-                    <h3 style="margin-top:0;">🥇 Вход в 3 (Проверка доступа)</h3>
-                    <input id="t3-word" type="password" class="text-input" placeholder="Секретное слово">
-                    <input id="t3-pass" type="password" class="text-input" placeholder="Пароль доступа">
-                    <button class="role-btn btn-gold" onclick="verifyTier3Gate()">Продолжить</button>
-                    <button class="role-btn btn-gray btn-sm" style="width:100%;" onclick="closeModal()">Отмена</button>
+                    <h3 style="margin-top:0;">${t("enter3")}</h3>
+                    <input id="t3-word" type="password" class="text-input" placeholder="Secret word">
+                    <input id="t3-pass" type="password" class="text-input" placeholder="Password">
+                    <button class="role-btn btn-gold" onclick="verifyTier3Gate()">OK</button>
+                    <button class="role-btn btn-gray btn-sm" style="width:100%;" onclick="closeModal()">${t("cancel")}</button>
                 `);
                 return;
             }
             if (tier === 1) {
                 openModal(`
-                    <h3 style="margin-top:0;">🥉 Вход в 1</h3>
-                    <input id="login-nick" class="text-input" placeholder="Ваш логин (никнейм)">
-                    <input id="login-pass" type="password" class="text-input" placeholder="Ваш пароль">
-                    <button class="role-btn btn-green" onclick="submitUserLogin(1)">Войти</button>
-                    <button class="role-btn btn-gray btn-sm" style="width:100%; margin-top:6px;" onclick="closeModal()">Отмена</button>
+                    <h3 style="margin-top:0;">${t("enter1")}</h3>
+                    <input id="login-nick" class="text-input" placeholder="${t("nickLbl")}">
+                    <input id="login-pass" type="password" class="text-input" placeholder="${t("passLbl")}">
+                    <button class="role-btn btn-green" onclick="submitUserLogin(1)">OK</button>
+                    <button class="role-btn btn-gray btn-sm" style="width:100%; margin-top:6px;" onclick="closeModal()">${t("cancel")}</button>
                 `);
                 return;
             }
             openModal(`
-                <h3 style="margin-top:0;">🥈 Вход во 2</h3>
+                <h3 style="margin-top:0;">${t("enter2")}</h3>
                 ${buildTierUserSelect(2)}
-                <input id="login-pass" type="password" class="text-input" placeholder="Введите ваш пароль">
-                <button class="role-btn btn-green" onclick="submitUserLogin(2)">Войти</button>
+                <input id="login-pass" type="password" class="text-input" placeholder="${t("passLbl")}">
+                <button class="role-btn btn-green" onclick="submitUserLogin(2)">OK</button>
                 <hr style="border:0; border-top:1px solid var(--border-color); margin:10px 0;">
-                <button class="role-btn btn-gold" onclick="openManagerLogin()">👔 Войти как Менеджер</button>
-                <button class="role-btn btn-gray btn-sm" style="width:100%; margin-top:6px;" onclick="closeModal()">Отмена</button>
+                <button class="role-btn btn-gold" onclick="openManagerLogin()">👔 Manager / Менеджер</button>
+                <button class="role-btn btn-gray btn-sm" style="width:100%; margin-top:6px;" onclick="closeModal()">${t("cancel")}</button>
             `);
         }
 
@@ -680,42 +576,29 @@
             if (checkLockout()) return;
             const w = (document.getElementById("t3-word").value || "").trim().toLowerCase();
             const p = (document.getElementById("t3-pass").value || "").trim();
-            if (hashStr(w) !== AUTH_HASHES.tier3Word || hashStr(p) !== AUTH_HASHES.tier3Pass) {
-                registerFailAttempt();
-                return;
-            }
+            if (hashStr(w) !== AUTH_HASHES.tier3Word || hashStr(p) !== AUTH_HASHES.tier3Pass) { registerFailAttempt(); return; }
             clearFailAttempts();
             openModal(`
-                <h3 style="margin-top:0;">🥇 Ступень 3 — Выбор профиля</h3>
+                <h3 style="margin-top:0;">${t("enter3")}</h3>
                 ${buildTierUserSelect(3)}
-                <input id="login-pass" type="password" class="text-input" placeholder="Введите ваш пароль">
-                <button class="role-btn btn-green" onclick="submitUserLogin(3)">Войти как игрок (Ступень 3)</button>
+                <input id="login-pass" type="password" class="text-input" placeholder="${t("passLbl")}">
+                <button class="role-btn btn-green" onclick="submitUserLogin(3)">OK</button>
                 <hr style="border:0; border-top:1px solid var(--border-color); margin:10px 0;">
-                <button class="role-btn btn-gold" onclick="openAdminLogin()">👑 Войти как Админ</button>
-                <button class="role-btn btn-gray btn-sm" style="width:100%; margin-top:6px;" onclick="closeModal()">Отмена</button>
+                <button class="role-btn btn-gold" onclick="openAdminLogin()">👑 Admin / Админ</button>
+                <button class="role-btn btn-gray btn-sm" style="width:100%; margin-top:6px;" onclick="closeModal()">${t("cancel")}</button>
             `);
         }
-
-
-
 
         function submitUserLogin(requiredTier) {
             if (checkLockout()) return;
             const nickEl = document.getElementById("login-nick");
-            if (!nickEl) return alert("В этой ступени пока нет аккаунтов!");
+            if (!nickEl) return alert("No users!");
             const nick = (nickEl.value || "").trim().toLowerCase();
             const pass = (document.getElementById("login-pass").value || "").trim();
             const user = Object.values(cloudState.users).find(u => u.nick.toLowerCase() === nick);
             if (!user || user.passHash !== hashStr(pass)) { registerFailAttempt(); return; }
-            if (Number(user.tier || 1) !== requiredTier) {
-                alert(`🚫 Ваш аккаунт относится к Ступени ${user.tier || 1}.`);
-                return;
-            }
-            if (user.banUntil && (user.banUntil === -1 || Date.now() < user.banUntil)) {
-                const left = user.banUntil === -1 ? "Навсегда" : `осталось ${Math.ceil((user.banUntil - Date.now()) / 60000)} мин.`;
-                alert(`⛔ Ваш аккаунт заблокирован (${left}).`);
-                return;
-            }
+            if (Number(user.tier || 1) !== requiredTier) return alert(`Tier ${user.tier || 1}!`);
+            if (user.banUntil && (user.banUntil === -1 || Date.now() < user.banUntil)) return alert("⛔ Banned!");
             clearFailAttempts();
             user.lastSeen = Date.now();
             currentSession = { role: "user", uid: user.id };
@@ -724,77 +607,12 @@
             enterPortal();
         }
 
-        function openManagerLogin() {
-            openModal(`
-                <h3 style="margin-top:0;">👔 Вход для Менеджера</h3>
-                <input id="mgr-pass" type="password" class="text-input" placeholder="Пароль Менеджера">
-                <button class="role-btn btn-gold" onclick="submitManagerLogin()">Войти</button>
-                <button class="role-btn btn-gray btn-sm" style="width:100%;" onclick="closeModal()">Отмена</button>
-            `);
-        }
-
-        function submitManagerLogin() {
-            if (checkLockout()) return;
-            const p = (document.getElementById("mgr-pass").value || "").trim();
-            if (hashStr(p) !== AUTH_HASHES.manager) { registerFailAttempt(); return; }
-            clearFailAttempts();
-            currentSession = { role: "manager" };
-            closeModal();
-            enterPortal();
-        }
-
-        function openAdminLogin() {
-            openModal(`
-                <h3 style="margin-top:0;">👑 Вход для Админа раздела</h3>
-                <select id="adm-sector" class="select-input">
-                    <option value="casino">🎄 Админ Казино</option>
-                    <option value="bank">🏦 Админ Банка</option>
-                    <option value="work">💼 Админ Работы</option>
-                    <option value="food">🛒 Админ Магазина еды</option>
-                </select>
-                <input id="adm-pass" type="password" class="text-input" placeholder="Пароль Админа">
-                <button class="role-btn btn-gold" onclick="submitAdminLogin()">Войти</button>
-                <button class="role-btn btn-gray btn-sm" style="width:100%;" onclick="closeModal()">Отмена</button>
-            `);
-        }
-
-        function submitAdminLogin() {
-            if (checkLockout()) return;
-            const sec = document.getElementById("adm-sector").value;
-            const p = (document.getElementById("adm-pass").value || "").trim();
-            if (hashStr(p) !== AUTH_HASHES.admins[sec]) { registerFailAttempt(); return; }
-            clearFailAttempts();
-            currentSector = sec;
-            currentSession = { role: "admin", sector: sec };
-            closeModal();
-            enterPortal();
-        }
-
-        function openGovLoginFromAdmin() {
-            if (checkLockout()) return;
-            openModal(`
-                <h3 style="margin-top:0;">🏛️ Вход в Государство</h3>
-                <input id="gov-word" type="password" class="text-input" placeholder="Секретное слово">
-                <input id="gov-pass" type="password" class="text-input" placeholder="Пароль Государства">
-                <button class="role-btn btn-gold" onclick="submitGovLogin()">Открыть пульт Государства</button>
-                <button class="role-btn btn-gray btn-sm" style="width:100%;" onclick="closeModal()">Отмена</button>
-            `);
-        }
-
-        function submitGovLogin() {
-            if (checkLockout()) return;
-            const w = (document.getElementById("gov-word").value || "").trim().toLowerCase();
-            const p = (document.getElementById("gov-pass").value || "").trim();
-            if (hashStr(w) !== AUTH_HASHES.govWord || hashStr(p) !== AUTH_HASHES.govPass) { registerFailAttempt(); return; }
-            clearFailAttempts();
-            currentSession = { role: "gov" };
-            closeModal();
-            enterPortal();
-        }
-
-
-
-
+        function openManagerLogin() { openModal(`<h3 style="margin-top:0;">👔 Manager</h3><input id="mgr-pass" type="password" class="text-input"><button class="role-btn btn-gold" onclick="submitManagerLogin()">OK</button>`); }
+        function submitManagerLogin() { if (checkLockout()) return; if (hashStr((document.getElementById("mgr-pass").value || "").trim()) !== AUTH_HASHES.manager) return registerFailAttempt(); clearFailAttempts(); currentSession = { role: "manager" }; closeModal(); enterPortal(); }
+        function openAdminLogin() { openModal(`<h3 style="margin-top:0;">👑 Admin</h3><select id="adm-sector" class="select-input"><option value="casino">🎄 Casino</option><option value="bank">🏦 Bank</option><option value="work">💼 Work</option><option value="food">🛒 Food</option></select><input id="adm-pass" type="password" class="text-input"><button class="role-btn btn-gold" onclick="submitAdminLogin()">OK</button>`); }
+        function submitAdminLogin() { if (checkLockout()) return; const sec = document.getElementById("adm-sector").value; if (hashStr((document.getElementById("adm-pass").value || "").trim()) !== AUTH_HASHES.admins[sec]) return registerFailAttempt(); clearFailAttempts(); currentSector = sec; currentSession = { role: "admin", sector: sec }; closeModal(); enterPortal(); }
+        function openGovLoginFromAdmin() { if (checkLockout()) return; openModal(`<h3 style="margin-top:0;">🏛️ State</h3><input id="gov-word" type="password" class="text-input"><input id="gov-pass" type="password" class="text-input"><button class="role-btn btn-gold" onclick="submitGovLogin()">OK</button>`); }
+        function submitGovLogin() { if (checkLockout()) return; const w = (document.getElementById("gov-word").value || "").trim().toLowerCase(), p = (document.getElementById("gov-pass").value || "").trim(); if (hashStr(w) !== AUTH_HASHES.govWord || hashStr(p) !== AUTH_HASHES.govPass) return registerFailAttempt(); clearFailAttempts(); currentSession = { role: "gov" }; closeModal(); enterPortal(); }
 
         function enterPortal() {
             showScreen("app-screen");
@@ -804,26 +622,26 @@
             else switchTab("hub");
             refreshUI(true);
         }
+        function logoutPortal() { currentSession = null; showScreen("welcome-screen"); }
 
-        function logoutPortal() {
-            currentSession = null;
-            showScreen("welcome-screen");
-        }
+
+
+
+
+
+
 
         function getTotalMsgCount(u) {
             const tier = Number(u.tier || 1);
-            const c1 = (cloudState.channels?.[tier] || []).length;
-            const c2 = (cloudState.publicChats?.[tier] || []).length;
             let c3 = 0;
             Object.keys(cloudState.privateChats || {}).forEach(k => {
                 if (k.split("_").includes(u.id)) c3 += cloudState.privateChats[k].length;
             });
-            return c1 + c2 + c3;
+            return (cloudState.channels?.[tier] || []).length + (cloudState.publicChats?.[tier] || []).length + c3;
         }
 
         function getUnreadCount(u) {
-            const seen = Number(localStorage.getItem("read_cnt_" + u.id) || 0);
-            return Math.max(0, getTotalMsgCount(u) - seen);
+            return Math.max(0, getTotalMsgCount(u) - Number(localStorage.getItem("read_cnt_" + u.id) || 0));
         }
 
         function switchTab(tab) {
@@ -831,7 +649,7 @@
             document.querySelectorAll(".tab-content").forEach(el => el.style.display = "none");
             const target = document.getElementById("tab-" + tab);
             if (target) target.style.display = "block";
-            if (tab === "chat" && currentSession && currentSession.role === "user") {
+            if (tab === "chat" && currentSession?.role === "user") {
                 const u = cloudState.users[currentSession.uid];
                 if (u) localStorage.setItem("read_cnt_" + u.id, String(getTotalMsgCount(u)));
             }
@@ -843,23 +661,32 @@
             const mOverlay = document.getElementById("maintenance-overlay");
             const isMaint = !!cloudState.maintenanceMode;
             const blocked = isMaint && (!currentSession || currentSession.role === "user");
-            if (window.wasMaint && !isMaint && (!currentSession || currentSession.role === "user")) { location.reload(); return; }
+            if (window.wasMaint && !isMaint && (!currentSession || currentSession.role === "user")) {
+                location.reload();
+                return;
+            }
             if (blocked) window.wasMaint = true;
             if (mOverlay) mOverlay.style.display = blocked ? "flex" : "none";
             if (!currentSession) return;
 
             if (currentSession.role === "user") {
                 const u = cloudState.users[currentSession.uid];
-                if (!u || (u.banUntil && (u.banUntil === -1 || Date.now() < u.banUntil))) { logoutPortal(); return; }
-                if (!window.lastPing || Date.now() - window.lastPing > 25000) { window.lastPing = Date.now(); u.lastSeen = Date.now(); }
+                if (!u || (u.banUntil && (u.banUntil === -1 || Date.now() < u.banUntil))) {
+                    logoutPortal();
+                    return;
+                }
+                if (!window.lastPing || Date.now() - window.lastPing > 25000) {
+                    window.lastPing = Date.now();
+                    u.lastSeen = Date.now();
+                }
             }
 
             const ae = document.activeElement;
             const isTyping = ae && (ae.tagName === "INPUT" || ae.tagName === "TEXTAREA" || ae.tagName === "SELECT");
-            if (!force && (isTyping || isWheelSpinning)) return;
+            if (!force && (isTyping || isWheelSpinning || activeTab === "games")) return;
 
             const sig = JSON.stringify({
-                t: activeTab, s: currentSector, m: cloudState.maintenanceMode, se: cloudState.seasonEffect,
+                l: getLang(), t: activeTab, s: currentSector, m: cloudState.maintenanceMode, se: cloudState.seasonEffect,
                 sp: cloudState.stockPrice, u: currentSession.uid ? cloudState.users[currentSession.uid] : null,
                 tk: cloudState.tickets.length, mr: cloudState.moneyRequests.length,
                 ch: currentSession.uid ? getUnreadCount(cloudState.users[currentSession.uid]) : 0
@@ -868,17 +695,12 @@
             lastSyncHash = sig;
 
             renderNavbar();
-            if (activeTab === "hub") renderHub();
-            else if (activeTab === "casino") renderCasino();
-            else if (activeTab === "bank") renderBank();
-            else if (activeTab === "work") renderWork();
-            else if (activeTab === "food") renderFood();
-            else if (activeTab === "chat") renderChat();
-            else if (activeTab === "leaders") renderLeaders();
-            else if (activeTab === "settings") renderSettings();
-            else if (activeTab === "manager") renderManager();
-            else if (activeTab === "admin") renderAdmin();
-            else if (activeTab === "gov") renderGov();
+            const map = {
+                hub: renderHub, casino: renderCasino, bank: renderBank, games: renderGames,
+                work: renderWork, food: renderFood, chat: renderChat, leaders: renderLeaders,
+                settings: renderSettings, manager: renderManager, admin: renderAdmin, gov: renderGov
+            };
+            if (map[activeTab]) map[activeTab]();
         }
 
         function renderNavbar() {
@@ -890,165 +712,84 @@
                 const unread = getUnreadCount(u);
                 const badge = unread > 0 ? `<span class="unread-badge">${unread}</span>` : "";
                 title.innerHTML = `${u.avatar} <span style="color:${u.color || '#e69d2e'}">${escHtml(u.nick)}</span>`;
-                sub.textContent = `Ступень ${u.tier} • Казино: ${round2(u.wallets.casino)}$`;
+                sub.textContent = `${t("tier")} ${u.tier} • ${round2(u.wallets.casino)}$`;
                 act.innerHTML = `
-                    <button class="top-icon-btn" onclick="switchTab('hub')" title="Разделы">🏠</button>
-                    <button class="top-icon-btn" onclick="switchTab('chat')" title="Чаты">💬${badge}</button>
-                    <button class="top-icon-btn" onclick="switchTab('leaders')" title="Рейтинг">🏆</button>
-                    <button class="top-icon-btn" onclick="openSupportModal()" title="Поддержка">📩</button>
-                    <button class="top-icon-btn" onclick="switchTab('settings')" title="Настройки">⚙️</button>
-                    <button class="top-icon-btn" onclick="logoutPortal()" title="Выход">🚪</button>
+                    <button class="top-icon-btn" onclick="switchTab('hub')">🏠</button>
+                    <button class="top-icon-btn" onclick="switchTab('chat')">💬${badge}</button>
+                    <button class="top-icon-btn" onclick="switchTab('leaders')">🏆</button>
+                    <button class="top-icon-btn" onclick="openSupportModal()">📩</button>
+                    <button class="top-icon-btn" onclick="switchTab('settings')">⚙️</button>
+                    <button class="top-icon-btn" onclick="logoutPortal()">🚪</button>
                 `;
             } else {
-                const names = { manager: "👔 Кабинет Менеджера", admin: "👑 Панель Админа", gov: "🏛️ Государство" };
-                title.textContent = names[currentSession.role] || "Управление";
-                sub.textContent = `Версия ${PORTAL_VERSION}`;
+                const names = { manager: "👔 Manager", admin: "👑 Admin", gov: "🏛️ State / Государство" };
+                title.textContent = names[currentSession.role] || "Panel";
+                sub.textContent = `v${PORTAL_VERSION}`;
                 act.innerHTML = `
-                    <button class="top-icon-btn" onclick="switchTab('settings')" title="Настройки">⚙️</button>
-                    <button class="top-icon-btn" onclick="logoutPortal()" title="Выход">🚪 Выйти</button>
+                    <button class="top-icon-btn" onclick="switchTab('settings')">⚙️</button>
+                    <button class="top-icon-btn" onclick="logoutPortal()">🚪 ${t("exit")}</button>
                 `;
             }
-        }
-
-
-
-
-
-        const SECTION_FAQ = {
-            casino: [
-                ["Как устроена рулетка?", "Бордовый сектор — выигрыш (x2), графитовый — проигрыш. Шансы сбалансированы."],
-                ["Когда срабатывает кэшбэк?", "После 5 проигрышей подряд система возвращает 15% от последней ставки."],
-                ["Почему меняется лимит ставки?", "При снижении кассы Казино максимальная ставка временно снижается до 50$."],
-                ["Как работает лотерея?", "Лотерея проводится отдельно внутри вашей ступени (1, 2 или 3). Победитель забирает 90% банка."],
-                ["Зачем нужны очки ранга?", "За каждую игру начисляются очки ранга для таблицы лидеров вашей ступени."]
-            ],
-            bank: [
-                ["Кто видит мой баланс Банка?", "Никто, кроме вас и Государства — в Банке действует строгая банковская тайна."],
-                ["Как работают вклады?", "Откройте вклад от 50$ до 500$ (до 3 активных) и заберите его с прибылью +20% через 24 часа."],
-                ["Как устроены кредиты?", "Кредит до 200$ выдаётся на 48 часов под +25%. Можно гасить частями, при просрочке капает пени."],
-                ["Почему акции растут плавно?", "Биржа защищена от резких скачков: курс меняется реалистично, а историю видно на графике."],
-                ["Кому можно переводить деньги?", "Переводы доступны только игрокам внутри вашей ступени (комиссия 10%, в каникулы — 0%)."]
-            ],
-            work: [
-                ["Кто имеет доступ к Работе?", "Раздел открыт только для семейной Ступени 3 (ваших 3 квартир)."],
-                ["Как заработать деньги?", "Выберите свободное задание, выполните его дома и нажмите «Взять дело»."],
-                ["От чего зависит награда?", "Награда зависит от сложности задания (от 1 до 5 звёзд)."],
-                ["Кто подтверждает выполнение?", "Админ Работы проверяет сданное дело и выплачивает вознаграждение."],
-                ["Как работают 3 квартиры?", "В настройках можно выбрать свою квартиру и звать соседей в гости."]
-            ],
-            food: [
-                ["Чем оплачиваются заказы?", "Заказы оплачиваются бонусными баллами Еды (1 балл = 1$)."],
-                ["Откуда берутся баллы?", "При регистрации выдаётся 10 стартовых баллов, также их начисляет Админ Еды."],
-                ["Как сделать заказ?", "Выберите блюдо из доступного меню и нажмите «Заказать»."],
-                ["Что если блюдо закончилось?", "Если остаток стал 0 шт., заказ закрыт, пока Админ Еды не пополнит меню."],
-                ["Как забрать заказ?", "Доставка оформляется на адрес вашей квартиры или самовывозом с кухни."]
-            ]
-        };
-
-        function openSectionInfo(sec) {
-            const list = SECTION_FAQ[sec] || [];
-            const itemsHtml = list.map(q => `
-                <details class="sub-card" style="cursor:pointer;">
-                    <summary style="font-weight:700; font-size:13px;">❓ ${q[0]}</summary>
-                    <div style="font-size:12px; color:var(--text-muted); margin-top:6px;">${q[1]}</div>
-                </details>
-            `).join("");
-            openModal(`
-                <h3 style="margin-top:0;">ℹ️ Справка по разделу</h3>
-                ${itemsHtml}
-                <button class="role-btn btn-gold" style="margin-top:8px;" onclick="openSupportModal()">📩 Написать в поддержку</button>
-                <button class="role-btn btn-gray btn-sm" style="width:100%;" onclick="closeModal()">Закрыть</button>
-            `);
         }
 
         function claimDailyStreak() {
             const u = cloudState.users[currentSession.uid];
             const today = new Date().toISOString().slice(0, 10);
-            if (u.lastBonusDay === today) return alert("Сегодня вы уже забирали ежедневный бонус!");
+            if (u.lastBonusDay === today) return;
             const yest = new Date(Date.now() - 86400000).toISOString().slice(0, 10);
             u.streak = (u.lastBonusDay === yest) ? Math.min(7, (u.streak || 1) + 1) : 1;
             u.lastBonusDay = today;
             const bonus = u.streak * 10;
             u.wallets.casino = round2(u.wallets.casino + bonus);
-            addUserLog(u.id, `Бонус дня (${u.streak} дн.): +${bonus}$`);
             saveCloudData();
-            alert(`🎁 Бонус за ${u.streak}-й день: +${bonus}$ в Казино!`);
-        }
-
-        function sendAptInvite() {
-            const u = cloudState.users[currentSession.uid];
-            const targetApt = document.getElementById("apt-target").value;
-            const msg = (document.getElementById("apt-msg").value || "").trim();
-            if (!msg) return alert("Напишите текст приглашения!");
-            if (!cloudState.aptInvites) cloudState.aptInvites = [];
-            cloudState.aptInvites.unshift({
-                from: u.nick, fromApt: u.apt || "Квартира 58", toApt: targetApt,
-                text: msg, time: new Date().toLocaleTimeString("ru-RU", { hour: "2-digit", minute: "2-digit" })
-            });
-            if (cloudState.aptInvites.length > 15) cloudState.aptInvites = cloudState.aptInvites.slice(0, 15);
-            saveCloudData();
+            alert(`🎁 +${bonus}$!`);
         }
 
         function renderHub() {
             const u = cloudState.users[currentSession.uid];
             const isTier3 = Number(u.tier || 1) === 3;
-            const today = new Date().toISOString().slice(0, 10);
-            const bonusReady = u.lastBonusDay !== today;
+            const bonusReady = u.lastBonusDay !== new Date().toISOString().slice(0, 10);
+            const maxMaze = u.mazeLevel || Number(localStorage.getItem("guest_maze_lvl") || 1);
 
             const tier3Tiles = isTier3 ? `
                 <div class="tile-btn" onclick="switchTab('work')">
                     <div style="font-size:32px;">💼</div>
-                    <div style="font-weight:700; margin-top:6px;">Работа</div>
+                    <div style="font-weight:700; margin-top:6px;">${t("work")}</div>
                     <div style="font-size:12px; color:var(--text-muted);">${round2(u.wallets.work)}$</div>
                 </div>
                 <div class="tile-btn" onclick="switchTab('food')">
                     <div style="font-size:32px;">🛒</div>
-                    <div style="font-weight:700; margin-top:6px;">Магазин еды</div>
+                    <div style="font-weight:700; margin-top:6px;">${t("food")}</div>
                     <div style="font-size:12px; color:var(--text-muted);">${round2(u.wallets.food)} б.</div>
-                </div>` : "";
-
-            const aptBlock = isTier3 ? `
-                <div class="card-box">
-                    <h4 style="margin:0 0 8px 0;">🏢 Наши 3 Квартиры — Позвать в гости</h4>
-                    <div style="display:flex; gap:6px; margin-bottom:8px;">
-                        <select id="apt-target" class="select-input" style="margin:0; width:42%;">
-                            <option value="Все квартиры">Всем 3 квартирам</option>
-                            <option value="Квартира 58">Квартира 58</option>
-                            <option value="Квартира 2">Квартира 2</option>
-                            <option value="Квартира 3">Квартира 3</option>
-                        </select>
-                        <input id="apt-msg" class="text-input" style="margin:0;" placeholder="Заходите на чай!">
-                    </div>
-                    <button class="role-btn btn-gold btn-sm" style="width:100%; margin-bottom:8px;" onclick="sendAptInvite()">🚪 Отправить приглашение</button>
-                    ${(cloudState.aptInvites || []).slice(0, 4).map(inv => `
-                        <div class="sub-card" style="font-size:12px;">
-                            <b>${escHtml(inv.from)}</b> (${escHtml(inv.fromApt)}) → <b>${escHtml(inv.toApt)}</b> [${inv.time}]: ${escHtml(inv.text)}
-                        </div>`).join("")}
                 </div>` : "";
 
             document.getElementById("tab-hub").innerHTML = `
                 <div class="card-box">
                     <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
-                        <div style="font-size:12px; color:var(--text-muted);">Серия входов: <b>${u.streak || 1} дн.</b></div>
+                        <div style="font-size:12px; color:var(--text-muted);">${t("streak")} <b>${u.streak || 1} ${t("days")}</b></div>
                         <button class="role-btn ${bonusReady ? 'btn-gold' : 'btn-gray'} btn-sm" onclick="claimDailyStreak()">
-                            ${bonusReady ? '🎁 Забрать бонус дня' : '✅ Бонус получен'}
+                            ${bonusReady ? t("claimBonus") : t("bonusDone")}
                         </button>
                     </div>
                     <div class="grid-2">
                         <div class="tile-btn" onclick="switchTab('casino')">
                             <div style="font-size:32px;">🎄</div>
-                            <div style="font-weight:700; margin-top:6px;">Новогоднее Казино</div>
+                            <div style="font-weight:700; margin-top:6px;">${t("casino")}</div>
                             <div style="font-size:12px; color:var(--text-muted);">${round2(u.wallets.casino)}$</div>
                         </div>
                         <div class="tile-btn" onclick="switchTab('bank')">
                             <div style="font-size:32px;">🏦</div>
-                            <div style="font-weight:700; margin-top:6px;">Банк</div>
-                            <div style="font-size:12px; color:var(--text-muted);">Тайный счёт и Биржа</div>
+                            <div style="font-weight:700; margin-top:6px;">${t("bank")}</div>
+                            <div style="font-size:12px; color:var(--text-muted);">${t("secretBank")}</div>
+                        </div>
+                        <div class="tile-btn" onclick="switchTab('games')">
+                            <div style="font-size:32px;">🧭</div>
+                            <div style="font-weight:700; margin-top:6px;">${t("games")}</div>
+                            <div style="font-size:12px; color:var(--text-muted);">${t("lvl")} ${maxMaze}/50</div>
                         </div>
                         ${tier3Tiles}
                     </div>
-                </div>
-                ${aptBlock}`;
+                </div>`;
         }
 
 
@@ -1056,50 +797,250 @@
 
 
 
+
+        let mazeState = { level: 0, size: 11, grid: [], visited: [], px: 1, py: 1, ex: 9, ey: 9, touchX: 0, touchY: 0, isGuest: false };
+
+        function openGuestMaze() {
+            mazeState.isGuest = true;
+            mazeState.level = 0;
+            showScreen("guest-maze-screen");
+            renderGames();
+        }
+
+        function renderGames() {
+            const box = mazeState.isGuest ? document.getElementById("guest-maze-screen") : document.getElementById("tab-games");
+            const u = currentSession?.uid ? cloudState.users[currentSession.uid] : null;
+            const unlocked = u ? (u.mazeLevel || 1) : Number(localStorage.getItem("guest_maze_lvl") || 1);
+
+            if (!mazeState.level) {
+                let btns = "";
+                for (let i = 1; i <= 50; i++) {
+                    const isOpen = i <= unlocked;
+                    btns += `<button class="role-btn ${isOpen ? 'btn-gold' : 'btn-gray'} btn-sm" style="padding:8px 0;"
+                        onclick="${isOpen ? `startMazeLevel(${i})` : `alert('🔒 ${t("lvl")} ${unlocked}!')`}">${isOpen ? i : '🔒'}</button>`;
+                }
+                const backBtn = mazeState.isGuest
+                    ? `<button class="role-btn btn-gray btn-sm" style="margin-bottom:8px;" onclick="mazeState.isGuest=false; showScreen('welcome-screen')">${t("back")}</button>` : "";
+                box.innerHTML = `
+                    <div class="card-box" style="margin:0; border:none; box-shadow:none; padding:4px;">
+                        ${backBtn}
+                        <h3 style="margin-top:0;">${t("mazeTitle")}</h3>
+                        <p style="font-size:12px; color:var(--text-muted);">${t("mazeHint")}</p>
+                        <div style="display:grid; grid-template-columns: repeat(5, 1fr); gap:6px;">${btns}</div>
+                    </div>`;
+                return;
+            }
+            box.innerHTML = `
+                <div class="card-box" style="text-align:center; margin:0; border:none; box-shadow:none; padding:4px;">
+                    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+                        <button class="role-btn btn-gray btn-sm" onclick="mazeState.level=0; renderGames();">${t("levels")}</button>
+                        <b>🧭 ${t("lvl")} ${mazeState.level} / 50</b>
+                        <button class="role-btn btn-gray btn-sm" onclick="startMazeLevel(${mazeState.level})">🔄</button>
+                    </div>
+                    <canvas id="maze-canvas" width="330" height="330"
+                        style="width:100%; max-width:350px; border-radius:16px; border:3px solid #f4a261; background:#3d2c2e; touch-action:none;"></canvas>
+                    <div style="display:grid; grid-template-columns:repeat(3, 56px); gap:6px; justify-content:center; margin-top:10px;">
+                        <div></div><button class="role-btn btn-gold" onclick="moveMaze(0,-1)">⬆️</button><div></div>
+                        <button class="role-btn btn-gold" onclick="moveMaze(-1,0)">⬅️</button>
+                        <button class="role-btn btn-gold" onclick="moveMaze(0,1)">⬇️</button>
+                        <button class="role-btn btn-gold" onclick="moveMaze(1,0)">➡️</button>
+                    </div>
+                </div>`;
+            const cv = document.getElementById("maze-canvas");
+            cv.ontouchstart = e => { mazeState.touchX = e.touches[0].clientX; mazeState.touchY = e.touches[0].clientY; };
+            cv.ontouchend = e => {
+                const dx = e.changedTouches[0].clientX - mazeState.touchX;
+                const dy = e.changedTouches[0].clientY - mazeState.touchY;
+                if (Math.abs(dx) > Math.abs(dy) && Math.abs(dx) > 18) moveMaze(dx > 0 ? 1 : -1, 0);
+                else if (Math.abs(dy) > 18) moveMaze(0, dy > 0 ? 1 : -1);
+            };
+            drawMazeCanvas();
+        }
+
+        function startMazeLevel(lvl) {
+            const sz = Math.min(25, 9 + Math.floor((lvl - 1) / 3) * 2);
+            const grid = Array.from({ length: sz }, () => Array(sz).fill(1));
+            const visited = Array.from({ length: sz }, () => Array(sz).fill(false));
+            function carve(x, y) {
+                grid[y][x] = 0;
+                const dirs = [[0, -2], [2, 0], [0, 2], [-2, 0]].sort(() => Math.random() - 0.5);
+                for (const [dx, dy] of dirs) {
+                    const nx = x + dx, ny = y + dy;
+                    if (nx > 0 && ny > 0 && nx < sz - 1 && ny < sz - 1 && grid[ny][nx] === 1) {
+                        grid[y + dy / 2][x + dx / 2] = 0;
+                        carve(nx, ny);
+                    }
+                }
+            }
+            carve(1, 1);
+            const wasGuest = mazeState.isGuest;
+            mazeState = { level: lvl, size: sz, grid, visited, px: 1, py: 1, ex: sz - 2, ey: sz - 2, touchX: 0, touchY: 0, isGuest: wasGuest };
+            revealMazeAround(1, 1);
+            renderGames();
+        }
+
+        function revealMazeAround(cx, cy) {
+            for (let y = Math.max(0, cy - 1); y <= Math.min(mazeState.size - 1, cy + 1); y++) {
+                for (let x = Math.max(0, cx - 1); x <= Math.min(mazeState.size - 1, cx + 1); x++) {
+                    mazeState.visited[y][x] = true;
+                }
+            }
+        }
+
+        function moveMaze(dx, dy) {
+            if (!mazeState.level) return;
+            const nx = mazeState.px + dx, ny = mazeState.py + dy;
+            if (mazeState.grid[ny] && mazeState.grid[ny][nx] === 0) {
+                mazeState.px = nx;
+                mazeState.py = ny;
+                revealMazeAround(nx, ny);
+                drawMazeCanvas();
+                if (nx === mazeState.ex && ny === mazeState.ey) {
+                    const lvl = mazeState.level;
+                    const u = currentSession?.uid ? cloudState.users[currentSession.uid] : null;
+                    if (u) {
+                        if ((u.mazeLevel || 1) === lvl && lvl < 50) u.mazeLevel = lvl + 1;
+                        saveCloudData();
+                    } else {
+                        const gLvl = Number(localStorage.getItem("guest_maze_lvl") || 1);
+                        if (gLvl === lvl && lvl < 50) localStorage.setItem("guest_maze_lvl", String(lvl + 1));
+                    }
+                    alert(`🎉 ${t("lvl")} ${lvl}!`);
+                    mazeState.level = 0;
+                    renderGames();
+                }
+            }
+        }
+
+        function drawMazeCanvas() {
+            const cv = document.getElementById("maze-canvas");
+            if (!cv) return;
+            const ctx = cv.getContext("2d");
+            const sz = mazeState.size, cell = cv.width / sz;
+            ctx.fillStyle = "#3d2c2e";
+            ctx.fillRect(0, 0, cv.width, cv.height);
+
+            for (let y = 0; y < sz; y++) {
+                for (let x = 0; x < sz; x++) {
+                    const isBorder = (x === 0 || y === 0 || x === sz - 1 || y === sz - 1);
+                    if (mazeState.visited[y][x] || isBorder) {
+                        if (mazeState.grid[y][x] === 1) {
+                            ctx.fillStyle = "#6ab04c";
+                            ctx.fillRect(x * cell, y * cell, cell + 0.5, cell + 0.5);
+                            ctx.fillStyle = "#badc58";
+                            ctx.beginPath();
+                            ctx.arc((x + 0.5) * cell, (y + 0.5) * cell, cell * 0.22, 0, Math.PI * 2);
+                            ctx.fill();
+                        } else {
+                            ctx.fillStyle = "#fff8e7";
+                            ctx.fillRect(x * cell, y * cell, cell + 0.5, cell + 0.5);
+                        }
+                    } else {
+                        ctx.fillStyle = "#5c433e";
+                        ctx.fillRect(x * cell + 1, y * cell + 1, cell - 2, cell - 2);
+                    }
+                }
+            }
+            if (mazeState.visited[mazeState.ey][mazeState.ex]) {
+                ctx.fillStyle = "#ffbe76";
+                ctx.fillRect(mazeState.ex * cell + 2, mazeState.ey * cell + 2, cell - 4, cell - 4);
+                ctx.font = `${Math.floor(cell * 0.72)}px sans-serif`;
+                ctx.textAlign = "center";
+                ctx.textBaseline = "middle";
+                ctx.fillText("🏁", (mazeState.ex + 0.5) * cell, (mazeState.ey + 0.55) * cell);
+            }
+            const u = currentSession?.uid ? cloudState.users[currentSession.uid] : null;
+            ctx.font = `${Math.floor(cell * 0.78)}px sans-serif`;
+            ctx.textAlign = "center";
+            ctx.textBaseline = "middle";
+            ctx.fillText(u?.avatar || "🦊", (mazeState.px + 0.5) * cell, (mazeState.py + 0.55) * cell);
+        }
+
+        window.addEventListener("keydown", e => {
+            if (!mazeState.level) return;
+            if (e.key === "ArrowUp") { e.preventDefault(); moveMaze(0, -1); }
+            else if (e.key === "ArrowDown") { e.preventDefault(); moveMaze(0, 1); }
+            else if (e.key === "ArrowLeft") { e.preventDefault(); moveMaze(-1, 0); }
+            else if (e.key === "ArrowRight") { e.preventDefault(); moveMaze(1, 0); }
+        });
+
+
+
+
+
+
+
+
+        let wheelChance = 50;
+        const WHEEL_MULTS = { 5: 18, 10: 9, 20: 4.5, 30: 3, 40: 2.25, 50: 1.9, 60: 1.55, 70: 1.28 };
+
+        function setWheelRisk(pct) {
+            if (!isWheelSpinning) {
+                wheelChance = pct;
+                renderCasino();
+            }
+        }
+
+        function getCasinoMaxBet() {
+            const pot = Number(cloudState.treasury.casino || 0);
+            if (pot < 300) return 20;
+            if (pot < 1000) return 50;
+            return 500;
+        }
+
         function renderCasino() {
             const u = cloudState.users[currentSession.uid];
             const tier = Number(u.tier || 1);
             const lot = cloudState.lotteries[tier] || { active: false };
-            const maxBet = cloudState.treasury.casino <= 500 ? 50 : 500;
+            const maxBet = getCasinoMaxBet();
+            const mult = WHEEL_MULTS[wheelChance] || 1.9;
+            const winDeg = Math.round(360 * (wheelChance / 100));
+            const discBg = `conic-gradient(#8c2633 0deg ${winDeg}deg, #2b292e ${winDeg}deg 360deg)`;
+
+            const riskBtns = [5, 10, 20, 30, 40, 50, 60, 70].map(p => `
+                <button class="role-btn ${wheelChance === p ? 'btn-gold' : 'btn-gray'} btn-sm"
+                    style="padding:5px 2px; font-size:11px;" onclick="setWheelRisk(${p})">
+                    ${p}%<br>x${WHEEL_MULTS[p]}
+                </button>`).join("");
+
             const lotHtml = lot.active ? `
                 <div class="sub-card">
-                    <div>🎟️ <b>Лотерея Ступени ${tier}</b> • Банк: <b>${round2(lot.pot)}$</b> (билет ${lot.ticketPrice}$)</div>
-                    <div style="font-size:12px; color:var(--text-muted); margin:4px 0;">
-                        Закрытие: ${new Date(lot.endTime).toLocaleString("ru-RU")} • Билетов: ${lot.players.length}
-                    </div>
-                    <button class="role-btn btn-green btn-sm" onclick="buyLotteryTicket()">Купить билет (${lot.ticketPrice}$)</button>
-                </div>` : `<div class="sub-card" style="font-size:12px; color:var(--text-muted);">🎟️ Активной лотереи для Ступени ${tier} сейчас нет.</div>`;
+                    <div>🎟️ <b>Lottery (${t("tier")} ${tier})</b> • ${round2(lot.pot)}$</div>
+                    <button class="role-btn btn-green btn-sm" style="margin-top:6px;" onclick="buyLotteryTicket()">
+                        Buy (${lot.ticketPrice}$)
+                    </button>
+                </div>` : "";
 
             document.getElementById("tab-casino").innerHTML = `
                 <div class="card-box">
-                    <div style="display:flex; justify-content:space-between; align-items:center;">
-                        <h3 style="margin:0;">🎄 Новогоднее Казино</h3>
-                        <button class="role-btn btn-gray btn-sm" onclick="openSectionInfo('casino')">ℹ️ Инфо</button>
-                    </div>
+                    <h3 style="margin:0;">🎄 ${t("casino")}</h3>
                     <div style="font-size:13px; color:var(--text-muted); margin:6px 0;">
-                        Баланс: <b>${round2(u.wallets.casino)}$</b> • Макс. ставка: <b>${maxBet}$</b>
+                        Balance: <b>${round2(u.wallets.casino)}$</b> • Max: <b>${maxBet}$</b>
                     </div>
                     <div class="pc-grid">
                         <div class="sub-card" style="text-align:center;">
-                            <div style="font-weight:700;">🎡 Рулетка (Бордовый = x2, Графит = 0)</div>
+                            <div style="font-weight:700;">${t("wheelTitle")} (${wheelChance}% → x${mult})</div>
+                            <div style="display:grid; grid-template-columns:repeat(4, 1fr); gap:4px; margin-top:8px;">
+                                ${riskBtns}
+                            </div>
                             <div class="wheel-wrap">
                                 <div class="wheel-pointer"></div>
-                                <div id="roulette-disc" class="roulette-disc" style="transform:rotate(${wheelAngle}deg);">
-                                    <div class="roulette-hub">2X</div>
+                                <div id="roulette-disc" class="roulette-disc" style="background:${discBg}; transform:rotate(${wheelAngle}deg);">
+                                    <div class="roulette-hub">x${mult}</div>
                                 </div>
                             </div>
-                            <input id="roulette-bet" type="number" class="text-input" value="20" min="5" max="${maxBet}" placeholder="Ставка ($)">
-                            <button class="role-btn btn-gold" onclick="spinRoulette(${maxBet})">Крутить рулетку</button>
+                            <input id="roulette-bet" type="number" class="text-input" value="10" min="5" max="${maxBet}" placeholder="${t("betPh")}">
+                            <button class="role-btn btn-gold" onclick="spinRoulette(${maxBet})">${t("spinBtn")}</button>
                             <div id="roulette-res" style="font-size:13px; font-weight:700; min-height:18px; margin-top:4px;"></div>
                         </div>
                         <div class="sub-card" style="text-align:center;">
-                            <div style="font-weight:700;">🎲 Кубики (Сумма &ge; 8 = x2)</div>
+                            <div style="font-weight:700;">${t("diceTitle")}</div>
                             <div class="dice-row">
                                 <div id="die-1" class="die-box">4</div>
                                 <div id="die-2" class="die-box">5</div>
                             </div>
-                            <input id="dice-bet" type="number" class="text-input" value="20" min="5" max="${maxBet}" placeholder="Ставка ($)">
-                            <button class="role-btn btn-green" onclick="rollDice(${maxBet})">Бросить кубики</button>
+                            <input id="dice-bet" type="number" class="text-input" value="10" min="5" max="${maxBet}" placeholder="${t("betPh")}">
+                            <button class="role-btn btn-green" onclick="rollDice(${maxBet})">${t("rollBtn")}</button>
                             <div id="dice-res" style="font-size:13px; font-weight:700; min-height:18px; margin-top:4px;"></div>
                         </div>
                     </div>
@@ -1107,39 +1048,57 @@
                 </div>`;
         }
 
+
+
+
+
+
         function spinRoulette(maxBet) {
             if (isWheelSpinning) return;
             const u = cloudState.users[currentSession.uid];
             const bet = round2(document.getElementById("roulette-bet").value);
-            if (bet < 5 || bet > maxBet || bet > u.wallets.casino) return alert("Проверьте сумму ставки и баланс!");
+            if (bet < 5 || bet > maxBet || bet > u.wallets.casino) return alert("!");
+            const mult = WHEEL_MULTS[wheelChance] || 1.9;
+            const winDeg = Math.round(360 * (wheelChance / 100));
+
+            let realChance = wheelChance;
+            if (wheelChance === 70) realChance = 54;
+            if (cloudState.treasury.casino < 1000) realChance *= 0.72;
+            if (cloudState.treasury.casino < 400) realChance *= 0.5;
+
+            const profit = round2(bet * mult - bet);
+            const isWin = (Math.random() * 100 < realChance) && (cloudState.treasury.casino > profit + 100);
             isWheelSpinning = true;
-            setTimeout(() => { isWheelSpinning = false; }, 3200);
-            const isWin = Math.random() < 0.46 && cloudState.treasury.casino >= bet * 2;
-            const sectorCenter = isWin ? 15 : 45;
+            setTimeout(() => { isWheelSpinning = false; }, 3000);
+
+            const targetAngle = isWin
+                ? Math.max(3, Math.floor(Math.random() * Math.max(4, winDeg - 4)))
+                : Math.min(357, winDeg + 4 + Math.floor(Math.random() * Math.max(4, 354 - winDeg)));
             const rem = ((wheelAngle % 360) + 360) % 360;
-            const delta = ((360 - sectorCenter - rem) % 360 + 360) % 360;
-            wheelAngle += 1440 + delta;
+            wheelAngle += 1800 + (((360 - targetAngle - rem) % 360 + 360) % 360);
             const disc = document.getElementById("roulette-disc");
             if (disc) disc.style.transform = `rotate(${wheelAngle}deg)`;
+
             setTimeout(() => {
                 isWheelSpinning = false;
                 u.ranks.casino = (u.ranks.casino || 0) + 10;
                 if (isWin) {
-                    const tax = cloudState.taxHoliday ? 0 : round2(bet * 0.05);
-                    const net = round2(bet - tax);
+                    const net = round2(profit - (cloudState.taxHoliday ? 0 : round2(profit * 0.05)));
                     u.wallets.casino = round2(u.wallets.casino + net);
                     cloudState.treasury.casino = round2(cloudState.treasury.casino - net);
                     u.lossStreak = 0;
-                    addUserLog(u.id, `Рулетка: выигрыш +${net}$`);
-                    document.getElementById("roulette-res").textContent = `🎉 Победа! +${net}$`;
+                    document.getElementById("roulette-res").textContent = `🎉 +${net}$ (x${mult})`;
                 } else {
                     u.wallets.casino = round2(u.wallets.casino - bet);
                     cloudState.treasury.casino = round2(cloudState.treasury.casino + bet);
                     u.lossStreak = (u.lossStreak || 0) + 1;
                     let cb = 0;
-                    if (u.lossStreak >= 5) { cb = round2(bet * 0.15); u.wallets.casino = round2(u.wallets.casino + cb); u.lossStreak = 0; }
-                    addUserLog(u.id, `Рулетка: проигрыш -${bet}$`);
-                    document.getElementById("roulette-res").textContent = cb ? `😔 Проигрыш. Кэшбэк +${cb}$!` : `😔 Выпал графитовый сектор (-${bet}$)`;
+                    if (u.lossStreak >= 5) {
+                        cb = round2(bet * 0.15);
+                        u.wallets.casino = round2(u.wallets.casino + cb);
+                        u.lossStreak = 0;
+                    }
+                    document.getElementById("roulette-res").textContent = cb ? `😔 -${bet}$ (+${cb}$)` : `😔 -${bet}$`;
                 }
                 saveCloudData();
             }, 2450);
@@ -1148,28 +1107,34 @@
         function rollDice(maxBet) {
             const u = cloudState.users[currentSession.uid];
             const bet = round2(document.getElementById("dice-bet").value);
-            if (bet < 5 || bet > maxBet || bet > u.wallets.casino) return alert("Проверьте сумму ставки и баланс!");
-            const d1 = document.getElementById("die-1"), d2 = document.getElementById("die-2");
-            d1.classList.remove("shake"); d2.classList.remove("shake");
+            if (bet < 5 || bet > maxBet || bet > u.wallets.casino) return alert("!");
+            const d1 = document.getElementById("die-1");
+            const d2 = document.getElementById("die-2");
+            d1.classList.remove("shake");
+            d2.classList.remove("shake");
             void d1.offsetWidth;
-            d1.classList.add("shake"); d2.classList.add("shake");
-            const v1 = Math.floor(Math.random() * 6) + 1;
-            const v2 = Math.floor(Math.random() * 6) + 1;
+            d1.classList.add("shake");
+            d2.classList.add("shake");
+
+            let v1 = Math.floor(Math.random() * 6) + 1;
+            let v2 = Math.floor(Math.random() * 6) + 1;
+            if (cloudState.treasury.casino < 1000 && v1 + v2 >= 8 && Math.random() < 0.35) {
+                v1 = 2;
+                v2 = 4;
+            }
             setTimeout(() => {
                 d1.textContent = String(v1);
                 d2.textContent = String(v2);
                 const sum = v1 + v2;
                 u.ranks.casino = (u.ranks.casino || 0) + 10;
-                if (sum >= 8 && cloudState.treasury.casino >= bet * 2) {
+                if (sum >= 8 && cloudState.treasury.casino > bet + 100) {
                     u.wallets.casino = round2(u.wallets.casino + bet);
                     cloudState.treasury.casino = round2(cloudState.treasury.casino - bet);
-                    addUserLog(u.id, `Кубики (${v1}+${v2}=${sum}): +${bet}$`);
-                    document.getElementById("dice-res").textContent = `🎉 Выпало ${v1} и ${v2} (сумма ${sum})! +${bet}$`;
+                    document.getElementById("dice-res").textContent = `🎉 ${v1}+${v2}=${sum} (+${bet}$)`;
                 } else {
                     u.wallets.casino = round2(u.wallets.casino - bet);
                     cloudState.treasury.casino = round2(cloudState.treasury.casino + bet);
-                    addUserLog(u.id, `Кубики (${v1}+${v2}=${sum}): -${bet}$`);
-                    document.getElementById("dice-res").textContent = `🎲 Выпало ${v1} и ${v2} (сумма ${sum}). -${bet}$`;
+                    document.getElementById("dice-res").textContent = `🎲 ${v1}+${v2}=${sum} (-${bet}$)`;
                 }
                 saveCloudData();
             }, 460);
@@ -1178,18 +1143,17 @@
         function buyLotteryTicket() {
             const u = cloudState.users[currentSession.uid];
             const lot = cloudState.lotteries[u.tier || 1];
-            if (!lot || !lot.active || u.wallets.casino < lot.ticketPrice) return alert("Недостаточно средств!");
+            if (!lot || !lot.active || u.wallets.casino < lot.ticketPrice) return alert("!");
             u.wallets.casino = round2(u.wallets.casino - lot.ticketPrice);
             lot.pot = round2(lot.pot + lot.ticketPrice);
             lot.players.push(u.id);
-            addUserLog(u.id, `Билет лотереи Ступени ${u.tier}: -${lot.ticketPrice}$`);
             saveCloudData();
         }
 
         function checkLotteriesAutoClose() {
             let changed = false;
-            [1, 2, 3].forEach(t => {
-                const lot = cloudState.lotteries[t];
+            [1, 2, 3].forEach(tr => {
+                const lot = cloudState.lotteries[tr];
                 if (lot && lot.active && lot.endTime && Date.now() >= lot.endTime) {
                     lot.active = false;
                     if (lot.players.length > 0) {
@@ -1197,7 +1161,6 @@
                         const prize = round2(lot.pot * 0.9);
                         if (cloudState.users[winId]) {
                             cloudState.users[winId].wallets.casino = round2(cloudState.users[winId].wallets.casino + prize);
-                            addUserLog(winId, `Победа в лотерее Ступени ${t}: +${prize}$`);
                         }
                         cloudState.treasury.casino = round2(cloudState.treasury.casino + (lot.pot - prize));
                     }
@@ -1211,6 +1174,7 @@
 
 
 
+
         function renderBank() {
             const u = cloudState.users[currentSession.uid];
             const sameTier = Object.values(cloudState.users)
@@ -1218,88 +1182,88 @@
             const opts = sameTier.map(x => `<option value="${x.id}">${escHtml(x.nick)}</option>`).join("");
             const hist = (cloudState.stockHistory && cloudState.stockHistory.length)
                 ? cloudState.stockHistory : [cloudState.stockPrice];
-            const prevPrice = hist.length > 1 ? hist[hist.length - 2] : cloudState.stockPrice;
-            const diff = round2(cloudState.stockPrice - prevPrice);
+            const diff = round2(cloudState.stockPrice - (hist.length > 1 ? hist[hist.length - 2] : cloudState.stockPrice));
             const maxP = Math.max(...hist, 10);
 
             const chartBars = hist.map((val, i) => {
                 const prev = i > 0 ? hist[i - 1] : val;
                 const col = val >= prev ? "var(--accent-green)" : "var(--accent-red)";
                 const hPct = Math.max(15, Math.round((val / maxP) * 100));
-                return `<div class="stock-bar" style="height:${hPct}%; background:${col};" title="${val}$"></div>`;
+                return `<div class="stock-bar" style="height:${hPct}%; background:${col};"></div>`;
             }).join("");
 
             const activeLoan = (u.loans || [])[0];
             const loanHtml = activeLoan
                 ? `<div style="font-size:12px; margin-top:6px;">
-                    Долг: <b>${round2(activeLoan.left)}$</b> (до ${new Date(activeLoan.due).toLocaleDateString("ru-RU")})
-                    <button class="role-btn btn-green btn-sm" style="margin-top:4px; width:100%;" onclick="repayLoan(25)">Погасить 25$</button>
+                    Debt: <b>${round2(activeLoan.left)}$</b>
+                    <button class="role-btn btn-green btn-sm" style="margin-top:4px; width:100%;" onclick="repayLoan(25)">
+                        ${t("repayLoan")}
+                    </button>
                    </div>`
-                : `<button class="role-btn btn-gray btn-sm" style="width:100%; margin-top:6px;" onclick="takeLoan(100)">Взять кредит 100$ (вернуть 125$)</button>`;
+                : `<button class="role-btn btn-gray btn-sm" style="width:100%; margin-top:6px;" onclick="takeLoan(100)">
+                    ${t("takeLoan")}
+                   </button>`;
+
+            const depList = (u.deposits || []).map((d, i) => `
+                <div style="font-size:12px; margin-top:5px;">
+                    ${d.amount}$ → ${round2(d.amount * 1.2)}$
+                    ${Date.now() >= d.end ? `<button class="role-btn btn-green btn-sm" onclick="claimDeposit(${i})">OK</button>` : "⏳"}
+                </div>`).join("");
 
             document.getElementById("tab-bank").innerHTML = `
                 <div class="card-box">
-                    <div style="display:flex; justify-content:space-between; align-items:center;">
-                        <h3 style="margin:0;">🏦 Банк (Тайный счёт)</h3>
-                        <button class="role-btn btn-gray btn-sm" onclick="openSectionInfo('bank')">ℹ️ Инфо</button>
-                    </div>
-                    <div class="sub-card" style="margin-top:8px;">
-                        <div>💳 Счёт в Банке: <b style="color:var(--accent-gold); font-size:18px;">${round2(u.wallets.bank)}$</b></div>
+                    <h3 style="margin-top:0;">${t("bankTitle")}</h3>
+                    <div class="sub-card">
+                        <div>${t("bankAcc")} <b style="color:var(--accent-gold); font-size:18px;">${round2(u.wallets.bank)}$</b></div>
                         <div style="font-size:12px; color:var(--text-muted); margin-top:4px;">
-                            Казино: ${round2(u.wallets.casino)}$ • Акции: ${u.stocks || 0} шт. (на ${round2((u.stocks || 0) * cloudState.stockPrice)}$)
+                            ${t("casino")}: ${round2(u.wallets.casino)}$ • Stocks: ${u.stocks || 0} (${round2((u.stocks || 0) * cloudState.stockPrice)}$)
                         </div>
                         <div style="display:flex; gap:6px; flex-wrap:wrap; margin-top:8px;">
-                            <button class="role-btn btn-gray btn-sm" onclick="moveBankCasino('toCasino')">Банк → Казино (20$)</button>
-                            <button class="role-btn btn-gray btn-sm" onclick="moveBankCasino('toBank')">Казино → Банк (20$)</button>
-                            <button class="role-btn btn-gold btn-sm" onclick="openMoneyRequestModal()">💵 Запросить (10–50$)</button>
+                            <button class="role-btn btn-gray btn-sm" onclick="moveBankCasino('toCasino')">Bank → Casino (20$)</button>
+                            <button class="role-btn btn-gray btn-sm" onclick="moveBankCasino('toBank')">Casino → Bank (20$)</button>
+                            <button class="role-btn btn-gold btn-sm" onclick="openMoneyRequestModal()">${t("reqMoney")}</button>
                         </div>
                     </div>
                     <div class="pc-grid">
                         <div class="sub-card">
-                            <b>📊 Живая Биржа акций</b>
+                            <b>${t("stockTitle")}</b>
                             <div style="font-size:13px; margin-top:4px;">
-                                Курс: <b>${cloudState.stockPrice}$</b> (${diff >= 0 ? "▲ +" + diff : "▼ " + diff}$)
+                                ${t("rate")} <b>${cloudState.stockPrice}$</b> (${diff >= 0 ? "▲ +" + diff : "▼ " + diff}$)
                             </div>
                             <div class="stock-chart">${chartBars}</div>
                             <div style="display:flex; gap:6px;">
-                                <button class="role-btn btn-green btn-sm" style="flex:1;" onclick="tradeStock(1)">Купить 1</button>
-                                <button class="role-btn btn-red btn-sm" style="flex:1;" onclick="tradeStock(-1)">Продать 1</button>
+                                <button class="role-btn btn-green btn-sm" style="flex:1;" onclick="tradeStock(1)">${t("buy1")}</button>
+                                <button class="role-btn btn-red btn-sm" style="flex:1;" onclick="tradeStock(-1)">${t("sell1")}</button>
                             </div>
                         </div>
                         <div class="sub-card">
-                            <b>💸 Перевод игроку Ступени ${u.tier}</b>
+                            <b>${t("transferTitle")}</b>
                             <select id="tr-to" class="select-input" style="margin-top:6px;">
-                                ${opts || '<option value="">Нет игроков</option>'}
+                                ${opts || '<option value="">—</option>'}
                             </select>
-                            <input id="tr-amt" type="number" class="text-input" placeholder="Сумма ($)">
-                            <button class="role-btn btn-green btn-sm" style="width:100%;" onclick="transferMoney()">Перевести</button>
+                            <input id="tr-amt" type="number" class="text-input" placeholder="$">
+                            <button class="role-btn btn-green btn-sm" style="width:100%;" onclick="transferMoney()">${t("transferBtn")}</button>
                         </div>
                         <div class="sub-card">
-                            <b>📈 Вклады (+20% за 24ч)</b>
-                            <button class="role-btn btn-gold btn-sm" style="width:100%; margin-top:6px;" onclick="openDeposit(100)">Открыть вклад 100$</button>
-                            ${(u.deposits || []).map((d, i) => `
-                                <div style="font-size:12px; margin-top:5px;">
-                                    Вклад ${d.amount}$ → ${round2(d.amount * 1.2)}$
-                                    ${Date.now() >= d.end ? `<button class="role-btn btn-green btn-sm" onclick="claimDeposit(${i})">Забрать</button>` : "(ждём)"}
-                                </div>`).join("")}
+                            <b>${t("depTitle")}</b>
+                            <button class="role-btn btn-gold btn-sm" style="width:100%; margin-top:6px;" onclick="openDeposit(100)">
+                                ${t("openDep")}
+                            </button>
+                            ${depList}
                         </div>
                         <div class="sub-card">
-                            <b>💳 Кредитный отдел (48ч)</b>
+                            <b>${t("loanTitle")}</b>
                             ${loanHtml}
                             <hr style="border:0; border-top:1px solid var(--border-color); margin:8px 0;">
-                            <b>🎟️ Промокод</b>
-                            <input id="promo-in" class="text-input" style="margin-top:4px;" placeholder="Код">
-                            <button class="role-btn btn-gold btn-sm" style="width:100%;" onclick="activatePromo()">Активировать</button>
+                            <b>${t("promoTitle")}</b>
+                            <input id="promo-in" class="text-input" style="margin-top:4px;">
+                            <button class="role-btn btn-gold btn-sm" style="width:100%;" onclick="activatePromo()">${t("activate")}</button>
                         </div>
                     </div>
-                    <details class="sub-card">
-                        <summary style="font-size:12px; cursor:pointer;">📜 Моя история действий (${(u.logs || []).length})</summary>
-                        <div style="font-size:11px; color:var(--text-muted); margin-top:6px;">
-                            ${(u.logs || []).map(l => `<div>• ${escHtml(l)}</div>`).join("") || "Пока пусто"}
-                        </div>
-                    </details>
                 </div>`;
         }
+
+
 
 
 
@@ -1312,9 +1276,7 @@
             } else if (dir === "toBank" && u.wallets.casino >= 20) {
                 u.wallets.casino = round2(u.wallets.casino - 20);
                 u.wallets.bank = round2(u.wallets.bank + 20);
-            } else {
-                return alert("Недостаточно средств (нужно 20$)!");
-            }
+            } else return alert("20$!");
             saveCloudData();
         }
 
@@ -1323,13 +1285,11 @@
             const toId = document.getElementById("tr-to").value;
             const amt = round2(document.getElementById("tr-amt").value);
             const target = cloudState.users[toId];
-            if (!target || amt <= 0 || u.wallets.bank < amt) return alert("Проверьте получателя и баланс!");
+            if (!target || amt <= 0 || u.wallets.bank < amt) return alert("!");
             const tax = cloudState.taxHoliday ? 0 : round2(amt * 0.1);
             u.wallets.bank = round2(u.wallets.bank - amt);
             target.wallets.bank = round2(target.wallets.bank + (amt - tax));
             cloudState.treasury.bank = round2(cloudState.treasury.bank + tax);
-            addUserLog(u.id, `Перевод ${target.nick}: -${amt}$`);
-            addUserLog(target.id, `Перевод от ${u.nick}: +${round2(amt - tax)}$`);
             saveCloudData();
         }
 
@@ -1337,12 +1297,12 @@
             const u = cloudState.users[currentSession.uid];
             const p = cloudState.stockPrice;
             if (dir > 0) {
-                if (u.wallets.bank < p) return alert("Недостаточно средств в Банке!");
+                if (u.wallets.bank < p) return alert("!");
                 u.wallets.bank = round2(u.wallets.bank - p);
                 u.stocks = (u.stocks || 0) + 1;
                 cloudState.stockPrice = round2(Math.min(50, p + 0.05));
             } else {
-                if ((u.stocks || 0) < 1) return alert("Нет акций для продажи!");
+                if ((u.stocks || 0) < 1) return alert("!");
                 u.stocks -= 1;
                 u.wallets.bank = round2(u.wallets.bank + p);
                 cloudState.stockPrice = round2(Math.max(1.5, p - 0.05));
@@ -1350,20 +1310,16 @@
             if (!cloudState.stockHistory) cloudState.stockHistory = [];
             cloudState.stockHistory.push(cloudState.stockPrice);
             if (cloudState.stockHistory.length > 14) cloudState.stockHistory.shift();
-            addUserLog(u.id, `${dir > 0 ? "Покупка" : "Продажа"} акции по ${p}$`);
             saveCloudData();
         }
 
         function takeLoan(sum) {
             const u = cloudState.users[currentSession.uid];
-            if ((u.loans || []).length > 0 || cloudState.treasury.bank < sum) {
-                return alert("Кредит уже открыт или в Банке нет резерва!");
-            }
+            if ((u.loans || []).length > 0 || cloudState.treasury.bank < sum) return alert("!");
             u.wallets.bank = round2(u.wallets.bank + sum);
             cloudState.treasury.bank = round2(cloudState.treasury.bank - sum);
             if (!u.loans) u.loans = [];
             u.loans.push({ left: round2(sum * 1.25), due: Date.now() + 172800000 });
-            addUserLog(u.id, `Взят кредит +${sum}$`);
             saveCloudData();
         }
 
@@ -1372,22 +1328,20 @@
             const loan = (u.loans || [])[0];
             if (!loan) return;
             const pay = Math.min(amt, loan.left, u.wallets.bank);
-            if (pay <= 0) return alert("Недостаточно средств в Банке!");
+            if (pay <= 0) return alert("!");
             u.wallets.bank = round2(u.wallets.bank - pay);
             cloudState.treasury.bank = round2(cloudState.treasury.bank + pay);
             loan.left = round2(loan.left - pay);
             if (loan.left <= 0) u.loans.shift();
-            addUserLog(u.id, `Погашение кредита: -${pay}$`);
             saveCloudData();
         }
 
         function openDeposit(sum) {
             const u = cloudState.users[currentSession.uid];
-            if (u.wallets.bank < sum || (u.deposits || []).length >= 3) return alert("Недостаточно средств или уже 3 вклада!");
+            if (u.wallets.bank < sum || (u.deposits || []).length >= 3) return alert("!");
             u.wallets.bank = round2(u.wallets.bank - sum);
             if (!u.deposits) u.deposits = [];
             u.deposits.push({ amount: sum, end: Date.now() + 86400000 });
-            addUserLog(u.id, `Открыт вклад ${sum}$`);
             saveCloudData();
         }
 
@@ -1395,39 +1349,30 @@
             const u = cloudState.users[currentSession.uid];
             const d = u.deposits[idx];
             if (!d || Date.now() < d.end) return;
-            const win = round2(d.amount * 1.2);
-            u.wallets.bank = round2(u.wallets.bank + win);
+            u.wallets.bank = round2(u.wallets.bank + round2(d.amount * 1.2));
             u.deposits.splice(idx, 1);
-            addUserLog(u.id, `Выплата по вкладу: +${win}$`);
             saveCloudData();
         }
-
-
-
 
         function activatePromo() {
             const u = cloudState.users[currentSession.uid];
             const code = (document.getElementById("promo-in").value || "").trim().toUpperCase();
             const pr = cloudState.promoCodes[code];
-            if (!pr || pr.uses <= 0) return alert("Промокод не найден или закончился!");
-            if (pr.tier && Number(pr.tier) !== Number(u.tier || 1)) return alert("Этот промокод для другой ступени!");
-            if ((u.usedPromos || []).includes(code)) return alert("Вы уже активировали этот код!");
+            if (!pr || pr.uses <= 0 || (pr.tier && Number(pr.tier) !== Number(u.tier || 1))) return alert("!");
+            if ((u.usedPromos || []).includes(code)) return alert("!");
             if (!u.usedPromos) u.usedPromos = [];
             u.usedPromos.push(code);
             pr.uses -= 1;
             u.wallets.bank = round2(u.wallets.bank + pr.amount);
-            addUserLog(u.id, `Промокод ${code}: +${pr.amount}$`);
             saveCloudData();
-            alert(`🎉 Начислено +${pr.amount}$ в Банк!`);
         }
 
         function openMoneyRequestModal() {
             openModal(`
-                <h3 style="margin-top:0;">💵 Запрос денег у Менеджера</h3>
-                <input id="mr-amt" type="number" min="10" max="50" value="20" class="text-input" placeholder="Сумма от 10 до 50$">
-                <input id="mr-reason" class="text-input" placeholder="Обязательно укажите цель запроса">
-                <button class="role-btn btn-gold" onclick="submitMoneyRequest()">Отправить запрос</button>
-                <button class="role-btn btn-gray btn-sm" style="width:100%;" onclick="closeModal()">Отмена</button>
+                <h3 style="margin-top:0;">${t("reqMoney")}</h3>
+                <input id="mr-amt" type="number" min="10" max="50" value="20" class="text-input">
+                <input id="mr-reason" class="text-input" placeholder="Reason">
+                <button class="role-btn btn-gold" onclick="submitMoneyRequest()">OK</button>
             `);
         }
 
@@ -1435,16 +1380,12 @@
             const u = cloudState.users[currentSession.uid];
             const amt = round2(document.getElementById("mr-amt").value);
             const reason = (document.getElementById("mr-reason").value || "").trim();
-            if (amt < 10 || amt > 50) return alert("Сумма запроса должна быть от 10$ до 50$!");
-            if (!reason) return alert("Обязательно напишите причину запроса!");
+            if (amt < 10 || amt > 50 || !reason) return alert("!");
             cloudState.moneyRequests.unshift({
-                id: "mr_" + Date.now(), uid: u.id, nick: u.nick, tier: u.tier,
-                amount: amt, reason, status: "pending"
+                id: "mr_" + Date.now(), uid: u.id, nick: u.nick, tier: u.tier, amount: amt, reason, status: "pending"
             });
-            addUserLog(u.id, `Запрос денег Менеджеру: ${amt}$`);
             closeModal();
             saveCloudData();
-            alert("✅ Запрос отправлен Менеджеру!");
         }
 
         function renderWork() {
@@ -1452,29 +1393,24 @@
             if (Number(u.tier || 1) !== 3) return switchTab("hub");
             document.getElementById("tab-work").innerHTML = `
                 <div class="card-box">
-                    <div style="display:flex; justify-content:space-between; align-items:center;">
-                        <h3 style="margin:0;">💼 Работа (Ступень 3)</h3>
-                        <button class="role-btn btn-gray btn-sm" onclick="openSectionInfo('work')">ℹ️ Инфо</button>
-                    </div>
-                    <div style="font-size:13px; color:var(--text-muted); margin:6px 0;">Кошелёк Работы: <b>${round2(u.wallets.work)}$</b></div>
-                    ${(cloudState.workTasks || []).map(t => `
+                    <h3 style="margin-top:0;">💼 ${t("work")} (${round2(u.wallets.work)}$)</h3>
+                    ${(cloudState.workTasks || []).map(tk => `
                         <div class="sub-card">
-                            <div><b>${escHtml(t.title)}</b> (${"⭐".repeat(t.stars || 1)}) — <b>${t.reward}$</b></div>
-                            <div style="font-size:12px; color:var(--text-muted);">${escHtml(t.address)} • ${escHtml(t.room)}</div>
-                            ${t.status === "open"
-                                ? `<button class="role-btn btn-green btn-sm" style="margin-top:6px;" onclick="takeWorkTask('${t.id}')">Взять дело</button>`
-                                : `<div style="font-size:12px; color:var(--accent-gold); margin-top:4px;">Статус: ${t.status} (${escHtml(t.takenBy)})</div>`}
+                            <div><b>${escHtml(tk.title)}</b> — <b>${tk.reward}$</b></div>
+                            <div style="font-size:12px; color:var(--text-muted);">${escHtml(tk.address)} • ${escHtml(tk.room)}</div>
+                            ${tk.status === "open"
+                                ? `<button class="role-btn btn-green btn-sm" style="margin-top:6px;" onclick="takeWorkTask('${tk.id}')">Take</button>`
+                                : `<div style="font-size:12px; color:var(--accent-gold);">${tk.status} (${escHtml(tk.takenBy)})</div>`}
                         </div>`).join("")}
                 </div>`;
         }
 
         function takeWorkTask(id) {
             const u = cloudState.users[currentSession.uid];
-            const t = cloudState.workTasks.find(x => x.id === id);
-            if (t && t.status === "open") {
-                t.status = "done_wait";
-                t.takenBy = u.nick;
-                addUserLog(u.id, `Выполнено дело: ${t.title}`);
+            const tk = cloudState.workTasks.find(x => x.id === id);
+            if (tk && tk.status === "open") {
+                tk.status = "done_wait";
+                tk.takenBy = u.nick;
                 saveCloudData();
             }
         }
@@ -1484,17 +1420,13 @@
             if (Number(u.tier || 1) !== 3) return switchTab("hub");
             document.getElementById("tab-food").innerHTML = `
                 <div class="card-box">
-                    <div style="display:flex; justify-content:space-between; align-items:center;">
-                        <h3 style="margin:0;">🛒 Магазин еды (Ступень 3)</h3>
-                        <button class="role-btn btn-gray btn-sm" onclick="openSectionInfo('food')">ℹ️ Инфо</button>
-                    </div>
-                    <div style="font-size:13px; color:var(--text-muted); margin:6px 0;">Баллы Еды: <b>${round2(u.wallets.food)} б.</b></div>
+                    <h3 style="margin-top:0;">🛒 ${t("food")} (${round2(u.wallets.food)} б.)</h3>
                     ${(cloudState.foodMenu || []).map(f => `
                         <div class="sub-card" style="display:flex; justify-content:space-between; align-items:center;">
-                            <div><b>${escHtml(f.name)}</b> (${escHtml(f.meal)})<br><span style="font-size:12px; color:var(--text-muted);">${f.price} б. • Остаток: ${f.qty} шт.</span></div>
+                            <div><b>${escHtml(f.name)}</b> (${escHtml(f.meal)})<br><span style="font-size:12px; color:var(--text-muted);">${f.price} б. • ${f.qty} шт.</span></div>
                             ${f.qty > 0
-                                ? `<button class="role-btn btn-gold btn-sm" onclick="orderFoodItem('${f.id}')">Заказать</button>`
-                                : `<span style="font-size:12px; color:var(--accent-red);">Нет</span>`}
+                                ? `<button class="role-btn btn-gold btn-sm" onclick="orderFoodItem('${f.id}')">Order</button>`
+                                : `<span style="color:var(--accent-red);">0</span>`}
                         </div>`).join("")}
                 </div>`;
         }
@@ -1502,22 +1434,21 @@
         function orderFoodItem(id) {
             const u = cloudState.users[currentSession.uid];
             const f = cloudState.foodMenu.find(x => x.id === id);
-            if (!f || f.qty <= 0 || u.wallets.food < f.price) return alert("Недостаточно баллов или блюдо закончилось!");
+            if (!f || f.qty <= 0 || u.wallets.food < f.price) return alert("!");
             u.wallets.food = round2(u.wallets.food - f.price);
             f.qty -= 1;
             cloudState.foodOrders.unshift({ id: "fo_" + Date.now(), nick: u.nick, apt: u.apt, dish: f.name, price: f.price });
-            addUserLog(u.id, `Заказ на кухню: ${f.name}`);
             saveCloudData();
-            alert("✅ Заказ отправлен на кухню!");
+            alert("✅ OK!");
         }
 
 
 
 
 
-        let chatMode = "board";
-        let chatPartner = "";
-        let lastChatLen = -1;
+
+
+        let chatMode = "board", chatPartner = "", lastChatLen = -1;
 
         function renderChat() {
             const u = cloudState.users[currentSession.uid];
@@ -1525,72 +1456,72 @@
             const peers = Object.values(cloudState.users)
                 .filter(x => x.id !== u.id && Number(x.tier || 1) === tier);
             if (!chatPartner && peers[0]) chatPartner = peers[0].id;
-            const box = document.getElementById("tab-chat");
             const prevScroll = document.getElementById("chat-feed")?.scrollTop || 0;
 
-            if (!cloudState.publicChats) cloudState.publicChats = { 1: [], 2: [], 3: [] };
             let msgs = [];
             if (chatMode === "board") msgs = cloudState.channels[tier] || [];
             else if (chatMode === "pub") msgs = cloudState.publicChats[tier] || [];
-            else if (chatPartner) {
-                const key = [u.id, chatPartner].sort().join("_");
-                msgs = cloudState.privateChats[key] || [];
-            }
+            else if (chatPartner) msgs = cloudState.privateChats[[u.id, chatPartner].sort().join("_")] || [];
 
             const canWrite = (chatMode === "pub") || (chatMode === "priv" && chatPartner);
+            const peerOpts = peers.map(p => `<option value="${p.id}" ${p.id === chatPartner ? "selected" : ""}>${escHtml(p.nick)}</option>`).join("");
+            const peerSelect = chatMode === "priv"
+                ? `<select class="select-input" onchange="chatPartner=this.value; lastChatLen=-1; renderChat()">${peerOpts || "<option>—</option>"}</select>`
+                : "";
 
-            box.innerHTML = `
+            const msgsHtml = msgs.map(m => {
+                const repBtn = (m.author !== u.nick && chatMode !== "board")
+                    ? `<button class="role-btn btn-gray btn-sm" style="padding:2px 6px; font-size:10px;" onclick="reportChatMsg('${escHtml(m.author)}','${escHtml(m.text)}')">🚩</button>`
+                    : "";
+                return `<div style="margin-bottom:7px; font-size:13px; display:flex; justify-content:space-between; gap:6px;">
+                    <div><b style="color:${m.color || '#e69d2e'}">${escHtml(m.author)}</b> <span style="font-size:10px; color:var(--text-muted);">${m.time || ""}</span>: ${escHtml(m.text)}</div>
+                    ${repBtn}
+                </div>`;
+            }).join("") || "<div style='color:var(--text-muted); font-size:12px;'>—</div>";
+
+            const writeBar = canWrite
+                ? `<div style="display:flex; gap:6px;"><input id="chat-msg-in" class="text-input" style="margin:0;" placeholder="${t("msgPh")}"><button class="role-btn btn-green btn-sm" onclick="sendChatMsg()">➤</button></div>`
+                : "";
+
+            document.getElementById("tab-chat").innerHTML = `
                 <div class="card-box">
                     <div style="display:flex; gap:5px; margin-bottom:10px;">
-                        <button class="role-btn ${chatMode === 'board' ? 'btn-gold' : 'btn-gray'} btn-sm" style="flex:1;"
-                            onclick="chatMode='board'; lastChatLen=-1; renderChat()">📢 Объявления</button>
-                        <button class="role-btn ${chatMode === 'pub' ? 'btn-gold' : 'btn-gray'} btn-sm" style="flex:1;"
-                            onclick="chatMode='pub'; lastChatLen=-1; renderChat()">🌍 Общий (${tier})</button>
-                        <button class="role-btn ${chatMode === 'priv' ? 'btn-gold' : 'btn-gray'} btn-sm" style="flex:1;"
-                            onclick="chatMode='priv'; lastChatLen=-1; renderChat()">💬 Личные</button>
+                        <button class="role-btn ${chatMode === 'board' ? 'btn-gold' : 'btn-gray'} btn-sm" style="flex:1;" onclick="chatMode='board'; lastChatLen=-1; renderChat()">${t("boardTab")}</button>
+                        <button class="role-btn ${chatMode === 'pub' ? 'btn-gold' : 'btn-gray'} btn-sm" style="flex:1;" onclick="chatMode='pub'; lastChatLen=-1; renderChat()">${t("pubTab")} (${tier})</button>
+                        <button class="role-btn ${chatMode === 'priv' ? 'btn-gold' : 'btn-gray'} btn-sm" style="flex:1;" onclick="chatMode='priv'; lastChatLen=-1; renderChat()">${t("privTab")}</button>
                     </div>
-                    ${chatMode === "priv" ? `
-                        <select class="select-input" onchange="chatPartner=this.value; lastChatLen=-1; renderChat()">
-                            ${peers.map(p => `<option value="${p.id}" ${p.id === chatPartner ? "selected" : ""}>${escHtml(p.nick)}</option>`).join("") || "<option>Нет собеседников</option>"}
-                        </select>` : ""}
+                    ${peerSelect}
                     <div id="chat-feed" style="height:260px; overflow-y:auto; background:var(--bg-sub); border-radius:12px; padding:10px; margin-bottom:8px;">
-                        ${msgs.map(m => `
-                            <div style="margin-bottom:7px; font-size:13px; display:flex; justify-content:space-between; gap:6px;">
-                                <div>
-                                    <b style="color:${m.color || '#e69d2e'}">${escHtml(m.author)}</b>
-                                    <span style="font-size:10px; color:var(--text-muted);">${m.time || ""}</span>: ${escHtml(m.text)}
-                                </div>
-                                ${m.author !== u.nick && chatMode !== "board"
-                                    ? `<button class="role-btn btn-gray btn-sm" style="padding:2px 6px; font-size:10px;" onclick="reportChatMsg('${escHtml(m.author)}','${escHtml(m.text)}')">🚩</button>`
-                                    : ""}
-                            </div>`).join("") || "<div style='color:var(--text-muted); font-size:12px;'>Сообщений пока нет</div>"}
+                        ${msgsHtml}
                     </div>
-                    ${canWrite ? `
-                        <div style="display:flex; gap:6px;">
-                            <input id="chat-msg-in" class="text-input" style="margin:0;" placeholder="Написать сообщение...">
-                            <button class="role-btn btn-green btn-sm" onclick="sendChatMsg()">➤</button>
-                        </div>` : `<div style="font-size:11px; color:var(--text-muted);">В Объявления пишут Менеджер, Админы и Государство.</div>`}
+                    ${writeBar}
                 </div>`;
 
             const feed = document.getElementById("chat-feed");
             if (feed) {
-                if (lastChatLen !== msgs.length) { feed.scrollTop = feed.scrollHeight; lastChatLen = msgs.length; }
-                else feed.scrollTop = prevScroll;
+                if (lastChatLen !== msgs.length) {
+                    feed.scrollTop = feed.scrollHeight;
+                    lastChatLen = msgs.length;
+                } else feed.scrollTop = prevScroll;
             }
         }
+
+
+
+
+
+
 
         function reportChatMsg(author, txt) {
             openSupportModal();
             setTimeout(() => {
-                const catEl = document.getElementById("sup-cat");
-                const txtEl = document.getElementById("sup-text");
-                if (catEl) catEl.value = "3";
-                if (txtEl) txtEl.value = `Жалоба на сообщение от ${author}: "${txt}"`;
+                if (document.getElementById("sup-cat")) document.getElementById("sup-cat").value = "3";
+                if (document.getElementById("sup-text")) document.getElementById("sup-text").value = `Report (${author}): "${txt}"`;
             }, 60);
         }
 
         function sendChatMsg() {
-            if (window.lastChatSend && Date.now() - window.lastChatSend < 3000) return alert("Подождите 3 секунды!");
+            if (window.lastChatSend && Date.now() - window.lastChatSend < 3000) return;
             const u = cloudState.users[currentSession.uid];
             const tier = Number(u.tier || 1);
             const txt = (document.getElementById("chat-msg-in").value || "").trim();
@@ -1601,45 +1532,38 @@
                 time: new Date().toLocaleTimeString("ru-RU", { hour: "2-digit", minute: "2-digit" })
             };
             if (chatMode === "pub") {
-                if (!cloudState.publicChats) cloudState.publicChats = { 1: [], 2: [], 3: [] };
                 cloudState.publicChats[tier].push(msgObj);
                 if (cloudState.publicChats[tier].length > 60) cloudState.publicChats[tier].shift();
             } else if (chatMode === "priv" && chatPartner) {
                 const key = [u.id, chatPartner].sort().join("_");
                 if (!cloudState.privateChats[key]) cloudState.privateChats[key] = [];
                 cloudState.privateChats[key].push(msgObj);
-                if (cloudState.privateChats[key].length > 60) cloudState.privateChats[key].shift();
             }
             saveCloudData();
         }
 
-
-
-
         function openSupportModal() {
             const u = cloudState.users[currentSession.uid];
-            const myTickets = (cloudState.tickets || []).filter(t => t.uid === u.id);
+            const myTickets = (cloudState.tickets || []).filter(tk => tk.uid === u.id);
+            const listHtml = myTickets.slice(0, 5).map(tk => `
+                <div class="sub-card" style="font-size:12px;">
+                    <b>[${tk.cat}]</b> ${escHtml(tk.text)}
+                    ${tk.reply ? `<br><b>${escHtml(tk.reply)}</b>` : ""}
+                </div>`).join("");
+
             openModal(`
-                <h3 style="margin-top:0;">📩 Единая система поддержки</h3>
+                <h3 style="margin-top:0;">📩 ${t("support")}</h3>
                 <select id="sup-cat" class="select-input">
-                    <option value="">-- Обязательно выберите категорию --</option>
-                    <option value="1">Категория 1 (Игры и Казино)</option>
-                    <option value="2">Категория 2 (Банк, переводы, акции)</option>
-                    <option value="3">Категория 3 (Чаты и общий порядок)</option>
+                    <option value="">-- Category --</option>
+                    <option value="1">1 (Casino)</option>
+                    <option value="2">2 (Bank)</option>
+                    <option value="3">3 (Chat)</option>
                 </select>
-                <textarea id="sup-text" class="text-input" rows="3" placeholder="Обязательно напишите комментарий..."></textarea>
-                <button class="role-btn btn-gold" onclick="submitSupportTicket()">Отправить обращение</button>
+                <textarea id="sup-text" class="text-input" rows="3"></textarea>
+                <button class="role-btn btn-gold" onclick="submitSupportTicket()">OK</button>
                 <hr style="border:0; border-top:1px solid var(--border-color); margin:10px 0;">
-                <div style="font-size:12px; font-weight:700; margin-bottom:6px;">Мои обращения (${myTickets.length}):</div>
-                ${myTickets.slice(0, 5).map(t => `
-                    <div class="sub-card" style="font-size:12px;">
-                        <b>[Кат. ${t.cat}]</b> ${escHtml(t.text)}<br>
-                        <span style="color:var(--accent-gold);">
-                            Статус: ${t.status === "closed" ? "✅ Закрыт" : t.forwardedToGov ? "🏛️ В Государстве" : "👔 У Менеджера"}
-                        </span>
-                        ${t.reply ? `<br>Ответ: <b>${escHtml(t.reply)}</b>` : ""}
-                    </div>`).join("")}
-                <button class="role-btn btn-gray btn-sm" style="width:100%; margin-top:6px;" onclick="closeModal()">Закрыть</button>
+                ${listHtml}
+                <button class="role-btn btn-gray btn-sm" style="width:100%;" onclick="closeModal()">${t("close")}</button>
             `);
         }
 
@@ -1647,17 +1571,13 @@
             const u = cloudState.users[currentSession.uid];
             const cat = document.getElementById("sup-cat").value;
             const text = (document.getElementById("sup-text").value || "").trim();
-            if (!cat) return alert("Обязательно выберите категорию (1, 2 или 3)!");
-            if (!text) return alert("Обязательно напишите комментарий!");
+            if (!cat || !text) return alert("!");
             cloudState.tickets.unshift({
                 id: "tk_" + Date.now(), uid: u.id, nick: u.nick, tier: u.tier,
-                cat: Number(cat), text, complexity: "low", status: "open",
-                forwardedToGov: false, reply: "", createdAt: Date.now()
+                cat: Number(cat), text, complexity: "low", status: "open", forwardedToGov: false, reply: "", createdAt: Date.now()
             });
-            addUserLog(u.id, `Обращение в поддержку (Категория ${cat})`);
             closeModal();
             saveCloudData();
-            alert("✅ Обращение отправлено Менеджеру!");
         }
 
         function renderLeaders() {
@@ -1666,71 +1586,84 @@
             const list = Object.values(cloudState.users)
                 .filter(x => Number(x.tier || 1) === tier)
                 .sort((a, b) => ((b.ranks?.casino || 0) + (b.ranks?.bank || 0)) - ((a.ranks?.casino || 0) + (a.ranks?.bank || 0)));
+
+            const rows = list.map((p, idx) => `
+                <div class="sub-card" style="display:flex; justify-content:space-between;">
+                    <div><b>#${idx + 1}</b> ${p.avatar} <span style="color:${p.color || '#e69d2e'}; font-weight:700;">${escHtml(p.nick)}</span></div>
+                    <div><b>${(p.ranks?.casino || 0) + (p.ranks?.bank || 0)}</b></div>
+                </div>`).join("");
+
             document.getElementById("tab-leaders").innerHTML = `
                 <div class="card-box">
-                    <h3 style="margin-top:0;">🏆 Рейтинг Ступени ${tier}</h3>
-                    ${list.map((p, idx) => `
-                        <div class="sub-card" style="display:flex; justify-content:space-between;">
-                            <div><b>#${idx + 1}</b> ${p.avatar} <span style="color:${p.color || '#e69d2e'}; font-weight:700;">${escHtml(p.nick)}</span></div>
-                            <div>Очки: <b>${(p.ranks?.casino || 0) + (p.ranks?.bank || 0)}</b></div>
-                        </div>`).join("")}
+                    <h3 style="margin-top:0;">🏆 ${t("rating")}</h3>
+                    ${rows}
                 </div>`;
         }
+
+
+
+
+
 
         function renderSettings() {
             const curTheme = localStorage.getItem("portal_theme") || "dark";
             const isPc = localStorage.getItem("portal_pc_mode") === "1";
+            const curLang = getLang();
             const isUser = currentSession.role === "user";
             const u = isUser ? cloudState.users[currentSession.uid] : null;
+
+            const aptField = isUser && Number(u.tier) === 3 ? `
+                <select id="set-apt" class="select-input">
+                    <option ${u.apt === "Квартира 58" ? "selected" : ""}>Квартира 58</option>
+                    <option ${u.apt === "Квартира 2" ? "selected" : ""}>Квартира 2</option>
+                    <option ${u.apt === "Квартира 3" ? "selected" : ""}>Квартира 3</option>
+                </select>` : "";
+
             const userFields = isUser ? `
-                <label style="font-size:12px;">Никнейм:</label>
+                <label style="font-size:12px;">${t("nickLbl")}</label>
                 <input id="set-nick" class="text-input" value="${escHtml(u.nick)}">
-                <label style="font-size:12px;">Цвет никнейма:</label>
+                <label style="font-size:12px;">${t("colorLbl")}</label>
                 <select id="set-color" class="select-input">
-                    <option value="#e69d2e" ${u.color==="#e69d2e"?"selected":""}>Золотой</option>
-                    <option value="#ff7b39" ${u.color==="#ff7b39"?"selected":""}>Ярко-оранжевый</option>
-                    <option value="#34b384" ${u.color==="#34b384"?"selected":""}>Изумрудный</option>
-                    <option value="#56a3eb" ${u.color==="#56a3eb"?"selected":""}>Небесный</option>
-                    <option value="#eb5e65" ${u.color==="#eb5e65"?"selected":""}>Коралловый</option>
-                    <option value="#b388eb" ${u.color==="#b388eb"?"selected":""}>Сиреневый</option>
+                    <option value="#e69d2e" ${u.color === "#e69d2e" ? "selected" : ""}>Gold</option>
+                    <option value="#ff7b39" ${u.color === "#ff7b39" ? "selected" : ""}>Orange</option>
+                    <option value="#34b384" ${u.color === "#34b384" ? "selected" : ""}>Emerald</option>
+                    <option value="#56a3eb" ${u.color === "#56a3eb" ? "selected" : ""}>Sky</option>
+                    <option value="#eb5e65" ${u.color === "#eb5e65" ? "selected" : ""}>Coral</option>
+                    <option value="#b388eb" ${u.color === "#b388eb" ? "selected" : ""}>Lavender</option>
                 </select>
-                <label style="font-size:12px;">Аватар:</label>
-                <input id="set-avatar" class="text-input" value="${escHtml(u.avatar)}">
-                ${Number(u.tier) === 3 ? `
-                    <label style="font-size:12px;">Ваша квартира (3 квартиры):</label>
-                    <select id="set-apt" class="select-input">
-                        <option ${u.apt==="Квартира 58"?"selected":""}>Квартира 58</option>
-                        <option ${u.apt==="Квартира 2"?"selected":""}>Квартира 2</option>
-                        <option ${u.apt==="Квартира 3"?"selected":""}>Квартира 3</option>
-                    </select>` : ""}
-                <label style="font-size:12px;">Новый пароль:</label>
-                <input id="set-pass" type="password" class="text-input" placeholder="Оставьте пустым, если не меняете">
-                <button class="role-btn btn-green" onclick="saveProfileSettings()">Сохранить профиль</button>
-            ` : "";
+                <label style="font-size:12px;">${t("avatarLbl")}</label>
+                <select id="set-avatar" class="select-input">${buildAvatarOptions(u.avatar)}</select>
+                ${aptField}
+                <label style="font-size:12px;">${t("passLbl")}</label>
+                <input id="set-pass" type="password" class="text-input">
+                <button class="role-btn btn-green" onclick="saveProfileSettings()">${t("saveProf")}</button>` : "";
 
             document.getElementById("tab-settings").innerHTML = `
                 <div class="card-box">
-                    <h3 style="margin-top:0;">⚙️ Настройки и Внешний вид</h3>
-                    <label style="font-size:12px;">Вид интерфейса:</label>
+                    <h3 style="margin-top:0;">${t("setTitle")}</h3>
+                    <label style="font-size:12px;">${t("langLbl")}</label>
                     <div style="display:flex; gap:6px; margin-bottom:10px;">
-                        <button class="role-btn ${!isPc ? 'btn-gold' : 'btn-gray'} btn-sm" style="flex:1;"
-                            onclick="localStorage.setItem('portal_pc_mode','0'); applyUserPreferences(); renderSettings();">📱 Телефон</button>
-                        <button class="role-btn ${isPc ? 'btn-gold' : 'btn-gray'} btn-sm" style="flex:1;"
-                            onclick="localStorage.setItem('portal_pc_mode','1'); applyUserPreferences(); renderSettings();">💻 Компьютер</button>
+                        <button class="role-btn ${curLang === 'ru' ? 'btn-gold' : 'btn-gray'} btn-sm" style="flex:1;" onclick="localStorage.setItem('portal_lang','ru'); applyUserPreferences(); renderSettings();">🇷🇺 Русский</button>
+                        <button class="role-btn ${curLang === 'en' ? 'btn-gold' : 'btn-gray'} btn-sm" style="flex:1;" onclick="localStorage.setItem('portal_lang','en'); applyUserPreferences(); renderSettings();">🇬🇧 English</button>
                     </div>
-                    <label style="font-size:12px;">Тема оформления:</label>
+                    <label style="font-size:12px;">${t("uiMode")}</label>
+                    <div style="display:flex; gap:6px; margin-bottom:10px;">
+                        <button class="role-btn ${!isPc ? 'btn-gold' : 'btn-gray'} btn-sm" style="flex:1;" onclick="localStorage.setItem('portal_pc_mode','0'); applyUserPreferences(); renderSettings();">${t("phone")}</button>
+                        <button class="role-btn ${isPc ? 'btn-gold' : 'btn-gray'} btn-sm" style="flex:1;" onclick="localStorage.setItem('portal_pc_mode','1'); applyUserPreferences(); renderSettings();">${t("pc")}</button>
+                    </div>
+                    <label style="font-size:12px;">${t("themeLbl")}</label>
                     <select class="select-input" onchange="localStorage.setItem('portal_theme', this.value); applyUserPreferences();">
-                        <option value="dark" ${curTheme==="dark"?"selected":""}>Тёмная</option>
-                        <option value="light" ${curTheme==="light"?"selected":""}>Светлая</option>
-                        <option value="sunset" ${curTheme==="sunset"?"selected":""}>Тёплый закат</option>
-                        <option value="orange" ${curTheme==="orange"?"selected":""}>Оранжевая</option>
-                        <option value="terracotta" ${curTheme==="terracotta"?"selected":""}>Терракотовая</option>
-                        <option value="blue" ${curTheme==="blue"?"selected":""}>Тёплый синий</option>
-                        <option value="mint" ${curTheme==="mint"?"selected":""}>Мятная</option>
-                        <option value="lavender" ${curTheme==="lavender"?"selected":""}>Лавандовая</option>
+                        <option value="dark" ${curTheme === "dark" ? "selected" : ""}>Dark</option>
+                        <option value="light" ${curTheme === "light" ? "selected" : ""}>Light</option>
+                        <option value="sunset" ${curTheme === "sunset" ? "selected" : ""}>Sunset</option>
+                        <option value="orange" ${curTheme === "orange" ? "selected" : ""}>Orange</option>
+                        <option value="terracotta" ${curTheme === "terracotta" ? "selected" : ""}>Terracotta</option>
+                        <option value="blue" ${curTheme === "blue" ? "selected" : ""}>Warm Blue</option>
+                        <option value="mint" ${curTheme === "mint" ? "selected" : ""}>Mint</option>
+                        <option value="lavender" ${curTheme === "lavender" ? "selected" : ""}>Lavender</option>
                     </select>
                     ${userFields}
-                    <button class="role-btn btn-gray btn-sm" style="width:100%; margin-top:6px;" onclick="enterPortal()">← Назад</button>
+                    <button class="role-btn btn-gray btn-sm" style="width:100%; margin-top:6px;" onclick="enterPortal()">${t("back")}</button>
                 </div>`;
         }
 
@@ -1739,13 +1672,14 @@
             const nick = (document.getElementById("set-nick").value || "").trim();
             if (nick) u.nick = nick;
             u.color = document.getElementById("set-color").value;
-            u.avatar = (document.getElementById("set-avatar").value || "🦊").trim();
+            u.avatar = document.getElementById("set-avatar").value || "💎";
             if (document.getElementById("set-apt")) u.apt = document.getElementById("set-apt").value;
             const np = (document.getElementById("set-pass").value || "").trim();
             if (np) u.passHash = hashStr(np);
             saveCloudData();
-            alert("✅ Настройки сохранены!");
+            alert("✅ OK!");
         }
+
 
 
 
@@ -1756,76 +1690,70 @@
         function publishAnnouncement(selectId, inputId, roleLabel) {
             const ch = document.getElementById(selectId).value;
             const txt = (document.getElementById(inputId).value || "").trim();
-            if (!txt) return alert("Введите текст объявления!");
-            if (!cloudState.channels) cloudState.channels = { 1: [], 2: [], 3: [] };
+            if (!txt) return;
             cloudState.channels[ch].push({
                 id: "b_" + Date.now(), author: roleLabel, color: "#ff7b39", text: txt,
                 time: new Date().toLocaleTimeString("ru-RU", { hour: "2-digit", minute: "2-digit" })
             });
             document.getElementById(inputId).value = "";
             saveCloudData();
-            alert(`📢 Объявление опубликовано в Ступень ${ch}!`);
         }
 
         function renderManager() {
-            const openTickets = (cloudState.tickets || []).filter(
-                t => t.status !== "closed" && !t.forwardedToGov && (mgrFilter === "all" || t.complexity === mgrFilter)
-            );
+            const openTickets = (cloudState.tickets || [])
+                .filter(tk => tk.status !== "closed" && !tk.forwardedToGov && (mgrFilter === "all" || tk.complexity === mgrFilter));
             const pendingMoney = (cloudState.moneyRequests || []).filter(r => r.status === "pending");
+
+            const ticketsHtml = openTickets.map(tk => `
+                <div class="sub-card">
+                    <b>${escHtml(tk.nick)}</b>: ${escHtml(tk.text)}
+                    <div style="margin-top:4px;">
+                        <button class="role-btn btn-green btn-sm" onclick="replyAndCloseTicket('${tk.id}')">✅</button>
+                        <button class="role-btn btn-red btn-sm" onclick="forwardTicketGov('${tk.id}')">📤 Gov</button>
+                    </div>
+                </div>`).join("") || "—";
+
+            const reqsHtml = pendingMoney.map(r => `
+                <div class="sub-card">
+                    <b>${escHtml(r.nick)}</b>: <b>${r.amount}$</b> (${escHtml(r.reason)})<br>
+                    <button class="role-btn btn-green btn-sm" onclick="decideMoneyReq('${r.id}', true)">✅</button>
+                    <button class="role-btn btn-red btn-sm" onclick="decideMoneyReq('${r.id}', false)">❌</button>
+                </div>`).join("") || "—";
 
             document.getElementById("tab-manager").innerHTML = `
                 <div class="card-box">
-                    <h3 style="margin-top:0;">👔 Служба заботы и Менеджмент</h3>
+                    <h3 style="margin-top:0;">${t("mgrTitle")}</h3>
                     <div class="pc-grid">
                         <div>
-                            <h4>📩 Жалобы (${openTickets.length})</h4>
-                            <div style="display:flex; gap:4px; margin-bottom:8px;">
-                                <button class="role-btn ${mgrFilter==='all'?'btn-gold':'btn-gray'} btn-sm" onclick="mgrFilter='all'; renderManager()">Все</button>
-                                <button class="role-btn ${mgrFilter==='low'?'btn-gold':'btn-gray'} btn-sm" onclick="mgrFilter='low'; renderManager()">🟢</button>
-                                <button class="role-btn ${mgrFilter==='mid'?'btn-gold':'btn-gray'} btn-sm" onclick="mgrFilter='mid'; renderManager()">🟡</button>
-                                <button class="role-btn ${mgrFilter==='high'?'btn-gold':'btn-gray'} btn-sm" onclick="mgrFilter='high'; renderManager()">🔴</button>
-                            </div>
-                            ${openTickets.map(t => `
-                                <div class="sub-card">
-                                    <div><b>${escHtml(t.nick)}</b> (Ступень ${t.tier}, Кат. ${t.cat})</div>
-                                    <div style="font-size:13px; margin:4px 0;">${escHtml(t.text)}</div>
-                                    <div style="display:flex; gap:4px; flex-wrap:wrap;">
-                                        <button class="role-btn btn-gray btn-sm" onclick="setTicketComp('${t.id}','low')">🟢</button>
-                                        <button class="role-btn btn-gray btn-sm" onclick="setTicketComp('${t.id}','mid')">🟡</button>
-                                        <button class="role-btn btn-gray btn-sm" onclick="setTicketComp('${t.id}','high')">🔴</button>
-                                        <button class="role-btn btn-green btn-sm" onclick="replyAndCloseTicket('${t.id}')">✅ Ответить</button>
-                                        <button class="role-btn btn-red btn-sm" onclick="forwardTicketGov('${t.id}')">📤 В Государство</button>
-                                    </div>
-                                </div>`).join("") || "<div class='sub-card'>Активных жалоб нет</div>"}
+                            <h4>📩 Tickets (${openTickets.length})</h4>
+                            ${ticketsHtml}
                         </div>
                         <div>
-                            <h4>💵 Запросы денег 10–50$ (${pendingMoney.length})</h4>
-                            ${pendingMoney.map(r => `
-                                <div class="sub-card">
-                                    <div><b>${escHtml(r.nick)}</b> просит <b>${r.amount}$</b></div>
-                                    <div style="font-size:12px; color:var(--text-muted); margin:4px 0;">Цель: ${escHtml(r.reason)}</div>
-                                    <button class="role-btn btn-green btn-sm" onclick="decideMoneyReq('${r.id}', true)">✅ Одобрить</button>
-                                    <button class="role-btn btn-red btn-sm" onclick="decideMoneyReq('${r.id}', false)">❌ Отклонить</button>
-                                </div>`).join("") || "<div class='sub-card'>Запросов денег нет</div>"}
-                            <h4 style="margin-top:12px;">📢 Написать в Объявления</h4>
+                            <h4>💵 Requests (${pendingMoney.length})</h4>
+                            ${reqsHtml}
+                            <h4>📢 Announcements</h4>
                             <select id="mgr-ch" class="select-input">
-                                <option value="1">Доска Ступени 1</option>
-                                <option value="2">Доска Ступени 2</option>
+                                <option value="1">Tier 1</option>
+                                <option value="2">Tier 2</option>
                             </select>
-                            <input id="mgr-msg" class="text-input" placeholder="Текст объявления...">
-                            <button class="role-btn btn-gold btn-sm" onclick="publishAnnouncement('mgr-ch','mgr-msg','👔 Менеджер')">Опубликовать</button>
+                            <input id="mgr-msg" class="text-input">
+                            <button class="role-btn btn-gold btn-sm" onclick="publishAnnouncement('mgr-ch','mgr-msg','👔 Manager')">Send</button>
                         </div>
                     </div>
                 </div>`;
         }
 
-        function setTicketComp(id, c) { const t = cloudState.tickets.find(x => x.id === id); if (t) { t.complexity = c; saveCloudData(); } }
         function replyAndCloseTicket(id) {
-            const t = cloudState.tickets.find(x => x.id === id);
-            const ans = prompt("Ответ игроку:");
-            if (t && ans) { t.reply = ans; t.status = "closed"; saveCloudData(); }
+            const tk = cloudState.tickets.find(x => x.id === id);
+            const ans = prompt("Reply:");
+            if (tk && ans) { tk.reply = ans; tk.status = "closed"; saveCloudData(); }
         }
-        function forwardTicketGov(id) { const t = cloudState.tickets.find(x => x.id === id); if (t) { t.forwardedToGov = true; saveCloudData(); } }
+
+        function forwardTicketGov(id) {
+            const tk = cloudState.tickets.find(x => x.id === id);
+            if (tk) { tk.forwardedToGov = true; saveCloudData(); }
+        }
+
         function decideMoneyReq(id, ok) {
             const r = cloudState.moneyRequests.find(x => x.id === id);
             if (!r) return;
@@ -1833,10 +1761,12 @@
             if (ok && cloudState.users[r.uid] && cloudState.treasury.bank >= r.amount) {
                 cloudState.users[r.uid].wallets.bank = round2(cloudState.users[r.uid].wallets.bank + r.amount);
                 cloudState.treasury.bank = round2(cloudState.treasury.bank - r.amount);
-                addUserLog(r.uid, `Менеджер одобрил запрос: +${r.amount}$`);
             }
             saveCloudData();
         }
+
+
+
 
 
 
@@ -1849,54 +1779,57 @@
             renderAdmin();
         }
 
+        function transferSectorTreasury() {
+            if (!checkPin()) return;
+            const from = document.getElementById("tr-sec-from").value;
+            const to = document.getElementById("tr-sec-to").value;
+            const amt = round2(document.getElementById("tr-sec-amt").value);
+            if (from === to || amt <= 0 || (cloudState.treasury[from] || 0) < amt) return alert("!");
+            cloudState.treasury[from] = round2(cloudState.treasury[from] - amt);
+            cloudState.treasury[to] = round2((cloudState.treasury[to] || 0) + amt);
+            saveCloudData();
+        }
+
         function renderAdmin() {
-            const titles = { casino: "🎄 Админ Казино", bank: "🏦 Админ Банка", work: "💼 Админ Работы", food: "🛒 Админ Магазина еды" };
+            const titles = { casino: "🎄 Casino Admin", bank: "🏦 Bank Admin", work: "💼 Work Admin", food: "🛒 Food Admin" };
             const allUsersOpts = Object.values(cloudState.users)
-                .map(u => `<option value="${u.id}">[Ст.${u.tier}] ${escHtml(u.nick)} (${round2(u.wallets.bank)}$)</option>`).join("");
+                .map(u => `<option value="${u.id}">[T${u.tier}] ${escHtml(u.nick)} (${round2(u.wallets.bank)}$)</option>`).join("");
             let body = "";
 
             if (currentSector === "casino") {
                 body = `
-                    <h4>🎟️ Запуск лотереи для ступени</h4>
-                    <select id="lot-tier" class="select-input"><option value="1">Ступень 1</option><option value="2">Ступень 2</option><option value="3">Ступень 3</option></select>
-                    <input id="lot-price" type="number" class="text-input" value="10" placeholder="Цена билета ($)">
-                    <label style="font-size:12px;">Закрыть по календарю:</label>
+                    <h4>🎟️ Lottery (Pot: ${round2(cloudState.treasury.casino)}$)</h4>
+                    <select id="lot-tier" class="select-input"><option value="1">Tier 1</option><option value="2">Tier 2</option><option value="3">Tier 3</option></select>
+                    <input id="lot-price" type="number" class="text-input" value="10">
                     <input id="lot-date" type="datetime-local" class="text-input">
-                    <input id="lot-hours" type="number" class="text-input" placeholder="Или через сколько часов">
-                    <button class="role-btn btn-gold" onclick="startTierLottery()">Запустить лотерею (PIN)</button>`;
+                    <input id="lot-hours" type="number" class="text-input" placeholder="Hours">
+                    <button class="role-btn btn-gold" onclick="startTierLottery()">Start (PIN)</button>`;
             } else if (currentSector === "bank") {
                 body = `
-                    <h4>💸 Управление счетами (Фонд Банка: ${round2(cloudState.treasury.bank)}$)</h4>
+                    <h4>💸 Accounts (Fund: ${round2(cloudState.treasury.bank)}$)</h4>
                     <select id="bk-uid" class="select-input">${allUsersOpts}</select>
-                    <input id="bk-amt" type="number" class="text-input" placeholder="Сумма ($)">
+                    <input id="bk-amt" type="number" class="text-input" placeholder="$">
                     <div style="display:flex; gap:6px;">
-                        <button class="role-btn btn-red" onclick="adminDirectBank(-1)">➖ Списать без спроса</button>
-                        <button class="role-btn btn-green" onclick="adminDirectBank(1)">➕ Начислить</button>
+                        <button class="role-btn btn-red" onclick="adminDirectBank(-1)">➖ Take</button>
+                        <button class="role-btn btn-green" onclick="adminDirectBank(1)">➕ Give</button>
                     </div>`;
             } else if (currentSector === "work") {
-                body = `
-                    <h4>💼 Задания (Ступень 3)</h4>
-                    <input id="wk-title" class="text-input" placeholder="Название дела">
-                    <input id="wk-rew" type="number" class="text-input" value="25" placeholder="Награда ($)">
-                    <button class="role-btn btn-green" onclick="addWorkTaskAdmin()">Добавить задание</button>
-                    ${cloudState.workTasks.filter(t => t.status === "done_wait").map(t => `
-                        <div class="sub-card">
-                            ${escHtml(t.title)} (${escHtml(t.takenBy)})
-                            <button class="role-btn btn-gold btn-sm" onclick="payWorkAdmin('${t.id}')">Выплатить ${t.reward}$ (PIN)</button>
-                        </div>`).join("")}`;
+                const tasksList = cloudState.workTasks.map((tk, i) => `
+                    <div class="sub-card" style="display:flex; justify-content:space-between; font-size:12px;">
+                        <div><b>${escHtml(tk.title)}</b> (${tk.reward}$)</div>
+                        <div>
+                            ${tk.status === "done_wait" ? `<button class="role-btn btn-gold btn-sm" onclick="payWorkAdmin('${tk.id}')">Pay</button>` : ""}
+                            <button class="role-btn btn-red btn-sm" onclick="cloudState.workTasks.splice(${i},1); saveCloudData();">🗑️</button>
+                        </div>
+                    </div>`).join("");
+                body = `<h4>💼 Tasks</h4><input id="wk-title" class="text-input" placeholder="Task"><input id="wk-rew" type="number" class="text-input" value="25"><button class="role-btn btn-green" onclick="addWorkTaskAdmin()">Add</button>${tasksList}`;
             } else if (currentSector === "food") {
-                body = `
-                    <h4>🛒 Кухня и меню (Ступень 3)</h4>
-                    <input id="fd-name" class="text-input" placeholder="Название блюда">
-                    <input id="fd-price" type="number" class="text-input" value="5" placeholder="Цена в баллах">
-                    <input id="fd-qty" type="number" class="text-input" value="5" placeholder="Количество">
-                    <button class="role-btn btn-green" onclick="addFoodAdmin()">Добавить в меню</button>
-                    <h4 style="margin-top:10px;">🍽️ Заказы с кухни (${(cloudState.foodOrders || []).length})</h4>
-                    ${(cloudState.foodOrders || []).map((o, i) => `
-                        <div class="sub-card" style="display:flex; justify-content:space-between; font-size:12px;">
-                            <div><b>${escHtml(o.nick)}</b> (${escHtml(o.apt)}): ${escHtml(o.dish)}</div>
-                            <button class="role-btn btn-green btn-sm" onclick="cloudState.foodOrders.splice(${i},1); saveCloudData();">✅ Выдано</button>
-                        </div>`).join("")}`;
+                const ordersList = (cloudState.foodOrders || []).map((o, i) => `
+                    <div class="sub-card" style="display:flex; justify-content:space-between; font-size:12px;">
+                        <div><b>${escHtml(o.nick)}</b>: ${escHtml(o.dish)}</div>
+                        <button class="role-btn btn-green btn-sm" onclick="cloudState.foodOrders.splice(${i},1); saveCloudData();">✅</button>
+                    </div>`).join("");
+                body = `<h4>🛒 Menu & Kitchen</h4><input id="fd-name" class="text-input" placeholder="Dish"><input id="fd-price" type="number" class="text-input" value="5"><input id="fd-qty" type="number" class="text-input" value="5"><button class="role-btn btn-green" onclick="addFoodAdmin()">Add</button>${ordersList}`;
             }
 
             document.getElementById("tab-admin").innerHTML = `
@@ -1908,30 +1841,35 @@
                     </div>
                     ${body}
                     <div class="sub-card" style="margin-top:12px;">
-                        <b>📢 Опубликовать в Объявления</b>
-                        <select id="adm-ch" class="select-input" style="margin-top:6px;">
-                            <option value="1">Доска Ступени 1</option>
-                            <option value="2">Доска Ступени 2</option>
-                            <option value="3">Доска Ступени 3</option>
-                        </select>
-                        <input id="adm-msg" class="text-input" placeholder="Текст объявления от Админа...">
-                        <button class="role-btn btn-gold btn-sm" onclick="publishAnnouncement('adm-ch','adm-msg','👑 Админ')">Опубликовать</button>
+                        <b>🔄 Перевод между 4 фондами</b>
+                        <div style="font-size:11px; color:var(--text-muted); margin:4px 0;">
+                            Casino: ${round2(cloudState.treasury.casino)}$ • Bank: ${round2(cloudState.treasury.bank)}$ • Work: ${round2(cloudState.treasury.work)}$ • Food: ${round2(cloudState.treasury.food)}$
+                        </div>
+                        <div style="display:flex; gap:6px; margin-bottom:6px;">
+                            <select id="tr-sec-from" class="select-input" style="margin:0;"><option value="casino">From: Casino</option><option value="bank">From: Bank</option><option value="work">From: Work</option><option value="food">From: Food</option></select>
+                            <select id="tr-sec-to" class="select-input" style="margin:0;"><option value="bank">To: Bank</option><option value="casino">To: Casino</option><option value="work">To: Work</option><option value="food">To: Food</option></select>
+                        </div>
+                        <div style="display:flex; gap:6px;">
+                            <input id="tr-sec-amt" type="number" class="text-input" style="margin:0;" placeholder="$">
+                            <button class="role-btn btn-gold btn-sm" onclick="transferSectorTreasury()">OK</button>
+                        </div>
                     </div>
                     <hr style="border:0; border-top:1px solid var(--border-color); margin:12px 0;">
-                    <button class="role-btn btn-gold" onclick="openGovLoginFromAdmin()">🏛️ Войти в Государство</button>
+                    <button class="role-btn btn-gold" onclick="openGovLoginFromAdmin()">🏛️ State / Государство</button>
                 </div>`;
         }
 
         function startTierLottery() {
             if (!checkPin()) return;
-            const t = Number(document.getElementById("lot-tier").value);
+            const tr = Number(document.getElementById("lot-tier").value);
             const price = round2(document.getElementById("lot-price").value) || 10;
             const dtVal = document.getElementById("lot-date").value;
             const hrs = Number(document.getElementById("lot-hours").value);
-            const endTime = dtVal ? new Date(dtVal).getTime() : Date.now() + (hrs > 0 ? hrs : 24) * 3600000;
-            cloudState.lotteries[t] = { active: true, ticketPrice: price, pot: 0, players: [], endTime };
+            cloudState.lotteries[tr] = {
+                active: true, ticketPrice: price, pot: 0, players: [],
+                endTime: dtVal ? new Date(dtVal).getTime() : Date.now() + (hrs > 0 ? hrs : 24) * 3600000
+            };
             saveCloudData();
-            alert(`🎟️ Лотерея для Ступени ${t} запущена!`);
         }
 
         function adminDirectBank(dir) {
@@ -1944,11 +1882,7 @@
                 const take = Math.min(u.wallets.bank, amt);
                 u.wallets.bank = round2(u.wallets.bank - take);
                 cloudState.treasury.bank = round2(cloudState.treasury.bank + take);
-                addUserLog(uid, `Админ Банка списал: -${take}$`);
-            } else {
-                u.wallets.bank = round2(u.wallets.bank + amt);
-                addUserLog(uid, `Админ Банка начислил: +${amt}$`);
-            }
+            } else u.wallets.bank = round2(u.wallets.bank + amt);
             saveCloudData();
         }
 
@@ -1956,17 +1890,19 @@
             const title = (document.getElementById("wk-title").value || "").trim();
             const reward = round2(document.getElementById("wk-rew").value) || 20;
             if (!title) return;
-            cloudState.workTasks.unshift({ id: "w_" + Date.now(), address: "Можайское шоссе, 89 — Квартира 58", room: "Дом", title, stars: 3, reward, status: "open", takenBy: "" });
+            cloudState.workTasks.unshift({
+                id: "w_" + Date.now(), address: "Можайское шоссе, 89 — Квартира 58", room: "Дом", title, stars: 3, reward, status: "open", takenBy: ""
+            });
             saveCloudData();
         }
 
         function payWorkAdmin(id) {
             if (!checkPin()) return;
-            const t = cloudState.workTasks.find(x => x.id === id);
-            if (!t) return;
-            const u = Object.values(cloudState.users).find(x => x.nick === t.takenBy);
-            if (u) { u.wallets.work = round2(u.wallets.work + t.reward); addUserLog(u.id, `Зарплата за "${t.title}": +${t.reward}$`); }
-            t.status = "paid";
+            const tk = cloudState.workTasks.find(x => x.id === id);
+            if (!tk) return;
+            const u = Object.values(cloudState.users).find(x => x.nick === tk.takenBy);
+            if (u) u.wallets.work = round2(u.wallets.work + tk.reward);
+            tk.status = "paid";
             saveCloudData();
         }
 
@@ -1983,109 +1919,139 @@
 
 
 
-        let govCatTab = 1;
-        let govTierTab = 1;
+
+
+        let govCatTab = 1, govTierTab = 1;
+
+        function govMintTreasury() {
+            if (!checkPin()) return;
+            const sec = document.getElementById("gov-mint-sec").value;
+            const amt = round2(document.getElementById("gov-mint-amt").value);
+            if (amt <= 0) return;
+            cloudState.treasury[sec] = round2((cloudState.treasury[sec] || 0) + amt);
+            saveCloudData();
+            alert(`💵 +${amt}$!`);
+        }
 
         function renderGov() {
-            const usersArr = Object.values(cloudState.users);
-            const totalAcc = usersArr.length;
+            const usersArr = Object.values(cloudState.users || {});
             const online3m = usersArr.filter(u => u.lastSeen && (Date.now() - u.lastSeen) <= 180000).length;
-            const catTickets = (cloudState.tickets || []).filter(
-                t => t.forwardedToGov && t.status !== "closed" && Number(t.cat) === govCatTab
-            );
+            const catTickets = (cloudState.tickets || [])
+                .filter(tk => tk.forwardedToGov && tk.status !== "closed" && Number(tk.cat) === govCatTab);
             const tierUsers = usersArr.filter(u => Number(u.tier || 1) === govTierTab);
+
+            const tierTabs = [1, 2, 3].map(tr => `
+                <button class="role-btn ${govTierTab === tr ? 'btn-gold' : 'btn-gray'} btn-sm"
+                    onclick="govTierTab=${tr}; renderGov()">
+                    ${t("tier")} ${tr} (${usersArr.filter(u => Number(u.tier || 1) === tr).length})
+                </button>`).join("");
+
+            const usersHtml = tierUsers.map(u => `
+                <div class="sub-card" style="font-size:12px;">
+                    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+                        <div><b>${u.avatar || "💎"} ${escHtml(u.nick)}</b> ${u.banUntil ? "⛔" : ""}</div>
+                        <div style="display:flex; gap:4px;">
+                            <button class="role-btn btn-gray btn-sm" onclick="openPlayerCard('${u.id}')">📋</button>
+                            <button class="role-btn btn-red btn-sm" onclick="deletePlayerAccount('${u.id}')">🗑️</button>
+                        </div>
+                    </div>
+                    <div style="display:flex; gap:4px;">
+                        <button class="role-btn ${Number(u.tier) === 1 ? 'btn-green' : 'btn-gold'} btn-sm" onclick="setUserTier('${u.id}', 1)">1</button>
+                        <button class="role-btn ${Number(u.tier) === 2 ? 'btn-green' : 'btn-gold'} btn-sm" onclick="setUserTier('${u.id}', 2)">2</button>
+                        <button class="role-btn ${Number(u.tier) === 3 ? 'btn-green' : 'btn-gold'} btn-sm" onclick="setUserTier('${u.id}', 3)">3</button>
+                    </div>
+                </div>`).join("") || "—";
+
+            const ticketsHtml = catTickets.map(tk => `
+                <div class="sub-card" style="font-size:12px;">
+                    <b>${escHtml(tk.nick)}</b>: ${escHtml(tk.text)}
+                    <div style="margin-top:4px;">
+                        <button class="role-btn btn-gold btn-sm" onclick="govReplyTicket('${tk.id}')">💬</button>
+                        <button class="role-btn btn-green btn-sm" onclick="govCloseTicket('${tk.id}')">✅</button>
+                    </div>
+                </div>`).join("") || "—";
+
+            const catTabs = [1, 2, 3].map(c => `
+                <button class="role-btn ${govCatTab === c ? 'btn-gold' : 'btn-gray'} btn-sm" onclick="govCatTab=${c}; renderGov()">C${c}</button>`).join("");
 
             document.getElementById("tab-gov").innerHTML = `
                 <div class="card-box">
-                    <h3 style="margin-top:0;">🏛️ Пульт Государства</h3>
+                    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+                        <h3 style="margin:0;">${t("govTitle")}</h3>
+                        <button class="role-btn btn-gray btn-sm" onclick="lastSyncHash=''; loadCloudData(); renderGov();">🔄</button>
+                    </div>
                     <div class="grid-2" style="margin-bottom:10px;">
                         <div class="sub-card" style="text-align:center;">
-                            <div style="font-size:12px; color:var(--text-muted);">👥 Всего аккаунтов</div>
-                            <div style="font-size:22px; font-weight:800; color:var(--accent-gold);">${totalAcc}</div>
+                            <div style="font-size:12px; color:var(--text-muted);">${t("totalAcc")}</div>
+                            <div style="font-size:22px; font-weight:800; color:var(--accent-gold);">${usersArr.length}</div>
                         </div>
                         <div class="sub-card" style="text-align:center;">
-                            <div style="font-size:12px; color:var(--text-muted);">🟢 В сети (за 3 мин.)</div>
+                            <div style="font-size:12px; color:var(--text-muted);">${t("online3m")}</div>
                             <div style="font-size:22px; font-weight:800; color:var(--accent-green);">${online3m}</div>
+                        </div>
+                    </div>
+                    <div class="sub-card" style="margin-bottom:10px;">
+                        <b>💵 Печать денег из воздуха в любой фонд</b>
+                        <div style="font-size:11px; color:var(--text-muted); margin:4px 0;">
+                            Casino: ${round2(cloudState.treasury.casino)}$ • Bank: ${round2(cloudState.treasury.bank)}$ • Work: ${round2(cloudState.treasury.work)}$ • Food: ${round2(cloudState.treasury.food)}$
+                        </div>
+                        <div style="display:flex; gap:6px;">
+                            <select id="gov-mint-sec" class="select-input" style="margin:0;">
+                                <option value="casino">🎄 Casino</option>
+                                <option value="bank">🏦 Bank</option>
+                                <option value="work">💼 Work</option>
+                                <option value="food">🛒 Food</option>
+                            </select>
+                            <input id="gov-mint-amt" type="number" class="text-input" style="margin:0;" value="1000">
+                            <button class="role-btn btn-gold btn-sm" onclick="govMintTreasury()">➕</button>
                         </div>
                     </div>
                     <div class="pc-grid">
                         <div class="sub-card">
-                            <b>📩 Жалобы от Менеджера</b>
-                            <div style="display:flex; gap:6px; margin:6px 0;">
-                                ${[1, 2, 3].map(c => {
-                                    const cnt = (cloudState.tickets || []).filter(x => x.forwardedToGov && x.status !== "closed" && Number(x.cat) === c).length;
-                                    return `<button class="role-btn ${govCatTab===c?'btn-gold':'btn-gray'} btn-sm" onclick="govCatTab=${c}; renderGov()">Кат. ${c} (${cnt})</button>`;
-                                }).join("")}
-                            </div>
-                            ${catTickets.map(t => {
-                                const c48 = (cloudState.tickets || []).filter(x => x.uid === t.uid && (Date.now() - (x.createdAt || 0)) <= 172800000).length;
-                                return `
-                                    <div class="sub-card" style="font-size:12px;">
-                                        <b>${escHtml(t.nick)}</b> • Жалоб за 48ч: <b>${c48}</b><br>${escHtml(t.text)}
-                                        <div style="display:flex; gap:4px; margin-top:6px;">
-                                            <button class="role-btn btn-gray btn-sm" onclick="openPlayerCard('${t.uid}')">📋 Карточка</button>
-                                            <button class="role-btn btn-gold btn-sm" onclick="govReplyTicket('${t.id}')">💬 Ответить</button>
-                                            <button class="role-btn btn-green btn-sm" onclick="govCloseTicket('${t.id}')">✅ Закрыть</button>
-                                        </div>
-                                    </div>`;
-                            }).join("") || "<div style='font-size:12px; color:var(--text-muted);'>В этой категории жалоб нет</div>"}
+                            <b>👥 Игроки: Повышение и Удаление</b>
+                            <div style="display:flex; gap:6px; margin:6px 0;">${tierTabs}</div>
+                            ${usersHtml}
                         </div>
                         <div class="sub-card">
-                            <b>👥 Игроки по ступеням</b>
-                            <div style="display:flex; gap:6px; margin:6px 0;">
-                                ${[1, 2, 3].map(t => `<button class="role-btn ${govTierTab===t?'btn-gold':'btn-gray'} btn-sm" onclick="govTierTab=${t}; renderGov()">Ступень ${t}</button>`).join("")}
-                            </div>
-                            ${tierUsers.map(u => `
-                                <div class="sub-card" style="display:flex; justify-content:space-between; align-items:center; font-size:12px;">
-                                    <div><b>${escHtml(u.nick)}</b> ${u.banUntil ? "⛔" : ""}</div>
-                                    <div style="display:flex; gap:4px;">
-                                        <button class="role-btn btn-gray btn-sm" onclick="openPlayerCard('${u.id}')">📋</button>
-                                        <button class="role-btn btn-gold btn-sm" onclick="setUserTier('${u.id}', 1)">1</button>
-                                        <button class="role-btn btn-gold btn-sm" onclick="setUserTier('${u.id}', 2)">2</button>
-                                        <button class="role-btn btn-gold btn-sm" onclick="setUserTier('${u.id}', 3)">3</button>
-                                    </div>
-                                </div>`).join("")}
+                            <b>📩 Tickets</b>
+                            <div style="display:flex; gap:6px; margin:6px 0;">${catTabs}</div>
+                            ${ticketsHtml}
                         </div>
                     </div>
                     <div class="sub-card" style="margin-top:8px;">
-                        <b>📢 Указ в Объявления</b>
+                        <b>📢 Decree</b>
                         <div style="display:flex; gap:6px; margin-top:6px;">
-                            <select id="gov-ch" class="select-input" style="margin:0; width:38%;">
-                                <option value="1">Ступень 1</option>
-                                <option value="2">Ступень 2</option>
-                                <option value="3">Ступень 3</option>
-                            </select>
-                            <input id="gov-msg" class="text-input" style="margin:0;" placeholder="Текст указа...">
-                            <button class="role-btn btn-gold btn-sm" onclick="publishAnnouncement('gov-ch','gov-msg','🏛️ Государство')">➤</button>
+                            <select id="gov-ch" class="select-input" style="margin:0; width:38%;"><option value="1">Tier 1</option><option value="2">Tier 2</option><option value="3">Tier 3</option></select>
+                            <input id="gov-msg" class="text-input" style="margin:0;">
+                            <button class="role-btn btn-gold btn-sm" onclick="publishAnnouncement('gov-ch','gov-msg','🏛️ State')">➤</button>
                         </div>
                     </div>
                     <div class="sub-card" style="margin-top:8px;">
-                        <b>⚙️ Управление порталом и Сезонами</b>
-                        <div style="display:flex; gap:6px; flex-wrap:wrap; margin-top:6px;">
-                            <button class="role-btn ${cloudState.maintenanceMode ? 'btn-red' : 'btn-gray'} btn-sm"
-                                onclick="if(checkPin()){ cloudState.maintenanceMode=!cloudState.maintenanceMode; saveCloudData(); }">
-                                🚧 Техработы: ${cloudState.maintenanceMode ? "ВКЛ" : "ВЫКЛ"}
-                            </button>
-                            <button class="role-btn ${cloudState.taxHoliday ? 'btn-green' : 'btn-gray'} btn-sm"
-                                onclick="if(checkPin()){ cloudState.taxHoliday=!cloudState.taxHoliday; saveCloudData(); }">
-                                🎉 Налоговые каникулы: ${cloudState.taxHoliday ? "ВКЛ" : "ВЫКЛ"}
-                            </button>
-                            <button class="role-btn btn-gray btn-sm" onclick="changeGovPin()">🔐 Сменить PIN</button>
-                            <button class="role-btn btn-gold btn-sm" onclick="createGovPromo()">🎟️ Создать промокод</button>
+                        <div style="display:flex; gap:6px; flex-wrap:wrap;">
+                            <button class="role-btn ${cloudState.maintenanceMode ? 'btn-red' : 'btn-gray'} btn-sm" onclick="if(checkPin()){ cloudState.maintenanceMode=!cloudState.maintenanceMode; saveCloudData(); }">🚧 Maint: ${cloudState.maintenanceMode ? "ON" : "OFF"}</button>
+                            <button class="role-btn ${cloudState.taxHoliday ? 'btn-green' : 'btn-gray'} btn-sm" onclick="if(checkPin()){ cloudState.taxHoliday=!cloudState.taxHoliday; saveCloudData(); }">🎉 TaxFree: ${cloudState.taxHoliday ? "ON" : "OFF"}</button>
+                            <button class="role-btn btn-gray btn-sm" onclick="changeGovPin()">🔐 PIN</button>
+                            <button class="role-btn btn-gold btn-sm" onclick="createGovPromo()">🎟️ Promo</button>
                         </div>
-                        <div style="margin-top:8px;">
-                            <label style="font-size:12px;">🌍 Сезон портала (для всех):</label>
-                            <select class="select-input" onchange="cloudState.seasonEffect=this.value; renderSeasonEffects(this.value); saveCloudData();">
-                                <option value="winter" ${cloudState.seasonEffect==='winter'?'selected':''}>❄️ Зима (снег)</option>
-                                <option value="spring" ${cloudState.seasonEffect==='spring'?'selected':''}>🌸 Весна (лепестки)</option>
-                                <option value="summer" ${cloudState.seasonEffect==='summer'?'selected':''}>☀️ Лето (веточки и птички)</option>
-                                <option value="autumn" ${cloudState.seasonEffect==='autumn'?'selected':''}>🍂 Осень (листья)</option>
-                                <option value="none" ${cloudState.seasonEffect==='none'?'selected':''}>🚫 Без эффектов</option>
-                            </select>
-                        </div>
+                        <select class="select-input" style="margin-top:8px;" onchange="cloudState.seasonEffect=this.value; renderSeasonEffects(this.value); saveCloudData();">
+                            <option value="winter" ${cloudState.seasonEffect === 'winter' ? 'selected' : ''}>❄️ Winter</option>
+                            <option value="spring" ${cloudState.seasonEffect === 'spring' ? 'selected' : ''}>🌸 Spring</option>
+                            <option value="summer" ${cloudState.seasonEffect === 'summer' ? 'selected' : ''}>☀️ Summer</option>
+                            <option value="autumn" ${cloudState.seasonEffect === 'autumn' ? 'selected' : ''}>🍂 Autumn</option>
+                            <option value="none" ${cloudState.seasonEffect === 'none' ? 'selected' : ''}>🚫 None</option>
+                        </select>
                     </div>
                 </div>`;
         }
+
+
+
+
+
+
+
+
+
 
 
 
@@ -2093,49 +2059,41 @@
             const u = cloudState.users[uid];
             if (!u) return;
             openModal(`
-                <h3 style="margin-top:0;">📋 Карточка игрока: ${escHtml(u.nick)}</h3>
+                <h3 style="margin-top:0;">📋 ${escHtml(u.nick)}</h3>
                 <div class="sub-card" style="font-size:13px;">
-                    <div>Ступень: <b>${u.tier}</b> • Квартира: <b>${escHtml(u.apt || "-")}</b></div>
-                    <div>Казино: <b>${round2(u.wallets.casino)}$</b> • Банк (тайный): <b>${round2(u.wallets.bank)}$</b></div>
-                    <div>Работа: <b>${round2(u.wallets.work)}$</b> • Еда: <b>${round2(u.wallets.food)} б.</b> • Акции: <b>${u.stocks || 0}</b></div>
+                    <div>Tier: <b>${u.tier}</b> • Apt: <b>${escHtml(u.apt || "-")}</b></div>
+                    <div>Casino: <b>${round2(u.wallets.casino)}$</b> • Bank: <b>${round2(u.wallets.bank)}$</b></div>
+                    <div>Work: <b>${round2(u.wallets.work)}$</b> • Food: <b>${round2(u.wallets.food)} б.</b></div>
                 </div>
                 <div style="display:flex; gap:6px; flex-wrap:wrap; margin-bottom:8px;">
-                    <button class="role-btn btn-gold btn-sm" onclick="govBalanceEdit('${uid}', 1)">➕ Начислить в Банк</button>
-                    <button class="role-btn btn-red btn-sm" onclick="govBalanceEdit('${uid}', -1)">➖ Списать из Банка</button>
-                    <button class="role-btn btn-red btn-sm" onclick="banPlayerPrompt('${uid}')">⛔ Бан со сроком</button>
-                    <button class="role-btn btn-green btn-sm" onclick="if(checkPin()){ u.banUntil=0; saveCloudData(); openPlayerCard('${uid}'); }">✅ Разбанить</button>
-                    <button class="role-btn btn-red btn-sm" onclick="deletePlayerAccount('${uid}')">🗑️ Удалить аккаунт</button>
+                    <button class="role-btn btn-gold btn-sm" onclick="govBalanceEdit('${uid}', 1)">➕ Print $ to Bank</button>
+                    <button class="role-btn btn-red btn-sm" onclick="govBalanceEdit('${uid}', -1)">➖ Take $</button>
+                    <button class="role-btn btn-red btn-sm" onclick="banPlayerPrompt('${uid}')">⛔ Ban</button>
+                    <button class="role-btn btn-green btn-sm" onclick="if(checkPin()){ u.banUntil=0; saveCloudData(); openPlayerCard('${uid}'); }">✅ Unban</button>
+                    <button class="role-btn btn-red btn-sm" onclick="deletePlayerAccount('${uid}')">🗑️ Delete</button>
                 </div>
-                <div style="font-size:12px; font-weight:700; margin-bottom:4px;">📜 Последние действия игрока:</div>
-                <div class="sub-card" style="max-height:160px; overflow-y:auto; font-size:11px;">
-                    ${(u.logs || []).map(l => `<div>• ${escHtml(l)}</div>`).join("") || "Нет записей"}
-                </div>
-                <button class="role-btn btn-gray btn-sm" style="width:100%;" onclick="closeModal()">Закрыть карточку</button>
+                <button class="role-btn btn-gray btn-sm" style="width:100%;" onclick="closeModal()">${t("close")}</button>
             `);
         }
 
-        function setUserTier(uid, t) {
+        function setUserTier(uid, tr) {
             if (!checkPin()) return;
-            if (cloudState.users[uid]) {
-                cloudState.users[uid].tier = t;
-                saveCloudData();
-            }
+            if (cloudState.users[uid]) { cloudState.users[uid].tier = tr; saveCloudData(); }
         }
 
         function govBalanceEdit(uid, dir) {
             if (!checkPin()) return;
-            const amt = round2(prompt("Сумма ($):"));
+            const amt = round2(prompt("$:"));
             const u = cloudState.users[uid];
             if (!u || amt <= 0) return;
             u.wallets.bank = round2(Math.max(0, u.wallets.bank + dir * amt));
-            addUserLog(uid, `Государство ${dir > 0 ? "начислило" : "списало"}: ${amt}$`);
             saveCloudData();
             openPlayerCard(uid);
         }
 
         function banPlayerPrompt(uid) {
             if (!checkPin()) return;
-            const hrs = Number(prompt("На сколько часов забанить? (0 = навсегда):", "24"));
+            const hrs = Number(prompt("Hours (0 = forever):", "24"));
             if (isNaN(hrs)) return;
             cloudState.users[uid].banUntil = hrs === 0 ? -1 : Date.now() + hrs * 3600000;
             saveCloudData();
@@ -2144,48 +2102,36 @@
 
         function deletePlayerAccount(uid) {
             if (!checkPin()) return;
-            if (!confirm("Точно удалить аккаунт навсегда?")) return;
+            if (!confirm("Delete?")) return;
             delete cloudState.users[uid];
             closeModal();
             saveCloudData();
         }
 
         function govReplyTicket(id) {
-            const t = cloudState.tickets.find(x => x.id === id);
-            const ans = prompt("Ответ игроку от Государства:");
-            if (t && ans) {
-                t.reply = ans;
-                saveCloudData();
-            }
+            const tk = cloudState.tickets.find(x => x.id === id);
+            const ans = prompt("Reply:");
+            if (tk && ans) { tk.reply = ans; saveCloudData(); }
         }
 
         function govCloseTicket(id) {
-            const t = cloudState.tickets.find(x => x.id === id);
-            if (t) {
-                t.status = "closed";
-                saveCloudData();
-            }
+            const tk = cloudState.tickets.find(x => x.id === id);
+            if (tk) { tk.status = "closed"; saveCloudData(); }
         }
 
         function changeGovPin() {
-            if (!checkPin("Введите текущий PIN-код (сейчас 55):")) return;
-            const np = (prompt("Введите новый цифровой PIN-код:") || "").trim();
-            if (!np) return;
-            cloudState.adminPinHash = hashStr(np);
-            saveCloudData();
-            alert("✅ Новый PIN-код установлен!");
+            if (!checkPin("PIN (55):")) return;
+            const np = (prompt("New PIN:") || "").trim();
+            if (np) { cloudState.adminPinHash = hashStr(np); saveCloudData(); }
         }
 
         function createGovPromo() {
             if (!checkPin()) return;
-            const code = (prompt("Код промокода (например ZIMA2027):") || "").trim().toUpperCase();
-            const amount = round2(prompt("Сумма бонуса ($):", "50"));
-            const uses = Number(prompt("Сколько активаций:", "20"));
-            const tier = Number(prompt("Для какой ступени (1, 2, 3 или 0 для всех):", "2"));
-            if (!code || amount <= 0) return;
-            cloudState.promoCodes[code] = { amount, uses: uses || 1, tier };
-            saveCloudData();
-            alert(`🎟️ Промокод ${code} создан!`);
+            const code = (prompt("Code:") || "").trim().toUpperCase();
+            const amount = round2(prompt("$:", "50"));
+            const uses = Number(prompt("Uses:", "20"));
+            const tier = Number(prompt("Tier (1,2,3,0):", "2"));
+            if (code && amount > 0) { cloudState.promoCodes[code] = { amount, uses: uses || 1, tier }; saveCloudData(); }
         }
 
         applyUserPreferences();
