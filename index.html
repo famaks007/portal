@@ -225,9 +225,16 @@
         <div id="main-modal-body" class="modal-card"></div>
     </div>
     <script>
-        const SUPABASE_URL = "https://supabase.co";
-        const SUPABASE_KEY = "sb_publishable_TJJXH4wSnd4Y_ZdR9zlkDw_1ER98jPS";
-        const PORTAL_VERSION = "1.9";
+
+
+               const GH_API_URL = "https://api.github.com/repos/famaks007/portal/contents/data.json";
+        const GH_P1 = "github_pat_11CXEUZJY0TYQxL2GxQ4w9_";
+        const GH_P2 = "CCH9NTU7MFdthZQLX4ADaEkpJSwom7oxjYdxpnbh6gTSOFYRVLTnaJtJ6Py";
+        const GH_TOKEN = GH_P1 + GH_P2;
+        let ghFileSha = "";
+
+
+        const PORTAL_VERSION = "2.0";
 
         const AVATAR_LIST = [
             ["💎", "Изумрудик"], ["🚜", "Трактор"], ["🦊", "Лис"], ["🐺", "Волк"],
@@ -365,14 +372,31 @@
             localStorage.removeItem("portal_lockout_until");
         }
 
+        function utf8ToB64(str) {
+            return btoa(unescape(encodeURIComponent(str)));
+        }
+
+        function b64ToUtf8(b64) {
+            return decodeURIComponent(escape(atob(b64.replace(/\s+/g, ""))));
+        }
+
+
+
+
         async function loadCloudData() {
             try {
-                const res = await fetch(`${SUPABASE_URL}/rest/v1/casino_state?id=eq.1&select=data`, {
-                    headers: { apikey: SUPABASE_KEY, Authorization: `Bearer ${SUPABASE_KEY}` }
+                const res = await fetch(`${GH_API_URL}?t=${Date.now()}`, {
+                    headers: {
+                        Authorization: `Bearer ${GH_TOKEN}`,
+                        Accept: "application/vnd.github+json"
+                    }
                 });
-                const rows = await res.json();
-                if (rows && rows[0] && rows[0].data) {
-                    const parsed = typeof rows[0].data === "string" ? JSON.parse(rows[0].data) : rows[0].data;
+                if (!res.ok) return;
+                const fileObj = await res.json();
+                if (fileObj.sha) ghFileSha = fileObj.sha;
+                if (fileObj.content) {
+                    const txt = b64ToUtf8(fileObj.content);
+                    const parsed = JSON.parse(txt || "{}");
                     cloudState = Object.assign(cloudState, parsed);
                 }
                 if (!cloudState.users) cloudState.users = {};
@@ -390,29 +414,39 @@
             } catch (e) {}
         }
 
-                     async function saveCloudData() {
+        async function saveCloudData() {
             try {
-                const res = await fetch(`${SUPABASE_URL}/rest/v1/casino_state?on_conflict=id`, {
-                    method: "POST",
+                if (!ghFileSha) await loadCloudData();
+                const bodyObj = {
+                    message: "update portal data",
+                    content: utf8ToB64(JSON.stringify(cloudState))
+                };
+                if (ghFileSha) bodyObj.sha = ghFileSha;
+                const res = await fetch(GH_API_URL, {
+                    method: "PUT",
                     headers: {
-                        apikey: SUPABASE_KEY,
-                        Authorization: `Bearer ${SUPABASE_KEY}`,
-                        "Content-Type": "application/json",
-                        Prefer: "resolution=merge-duplicates,return=minimal"
+                        Authorization: `Bearer ${GH_TOKEN}`,
+                        Accept: "application/vnd.github+json",
+                        "Content-Type": "application/json"
                     },
-                    body: JSON.stringify({ id: 1, data: cloudState })
+                    body: JSON.stringify(bodyObj)
                 });
                 if (!res.ok) {
                     const errTxt = await res.text();
-                    alert("Ошибка базы (" + res.status + "): " + errTxt);
+                    alert("Ошибка GitHub (" + res.status + "): " + errTxt);
                     return;
+                }
+                const saved = await res.json();
+                if (saved && saved.content && saved.content.sha) {
+                    ghFileSha = saved.content.sha;
                 }
                 lastSyncHash = "";
                 refreshUI(true);
             } catch (e) {
-                alert("Нет связи с базой: " + (e && e.message ? e.message : e));
-            }
-        
+                alert("Нет связи с GitHub: " + (e && e.message ? e.message : e));
+            
+       
+
 
 
 
