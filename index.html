@@ -232,6 +232,10 @@
         const GH_P2 = "CCH9NTU7MFdthZQLX4ADaEkpJSwom7oxjYdxpnbh6gTSOFYRVLTnaJtJ6Py";
         const GH_TOKEN = GH_P1 + GH_P2;
         let ghFileSha = "";
+  
+
+        let isSavingCloud = false;
+
 
 
         const PORTAL_VERSION = "2.0";
@@ -384,6 +388,13 @@
 
 
         async function loadCloudData() {
+
+
+
+            if (isSavingCloud || isWheelSpinning) return;
+
+
+
             try {
                 const res = await fetch(`${GH_API_URL}?t=${Date.now()}`, {
                     headers: {
@@ -414,9 +425,17 @@
             } catch (e) {}
         }
 
+
+
         async function saveCloudData() {
+            isSavingCloud = true;
+            refreshUI(true);
             try {
-                if (!ghFileSha) await loadCloudData();
+                if (!ghFileSha) {
+                    isSavingCloud = false;
+                    await loadCloudData();
+                    isSavingCloud = true;
+                }
                 const bodyObj = {
                     message: "update portal data",
                     content: utf8ToB64(JSON.stringify(cloudState))
@@ -433,6 +452,7 @@
                 });
                 if (!res.ok) {
                     const errTxt = await res.text();
+                    isSavingCloud = false;
                     alert("Ошибка GitHub (" + res.status + "): " + errTxt);
                     return;
                 }
@@ -440,12 +460,14 @@
                 if (saved && saved.content && saved.content.sha) {
                     ghFileSha = saved.content.sha;
                 }
+                isSavingCloud = false;
                 lastSyncHash = "";
                 refreshUI(true);
             } catch (e) {
+                isSavingCloud = false;
                 alert("Нет связи с GitHub: " + (e && e.message ? e.message : e));
             
-        }
+        
 
 
 
@@ -701,6 +723,9 @@
         }
 
         function refreshUI(force) {
+
+if (isWheelSpinning) return;
+
             const mOverlay = document.getElementById("maintenance-overlay");
             const isMaint = !!cloudState.maintenanceMode;
             const blocked = isMaint && (!currentSession || currentSession.role === "user");
@@ -1004,6 +1029,7 @@
             if (cloudState.treasury.casino < 1000) realChance *= 0.72;
             if (cloudState.treasury.casino < 400) realChance *= 0.5;
 
+
             const profit = round2(bet * mult - bet);
             const isWin = (Math.random() * 100 < realChance) && (cloudState.treasury.casino > profit + 100);
             isWheelSpinning = true;
@@ -1012,9 +1038,13 @@
             const targetAngle = isWin ? Math.max(3, Math.floor(Math.random() * Math.max(4, winDeg - 4))) : Math.min(357, winDeg + 4 + Math.floor(Math.random() * Math.max(4, 354 - winDeg)));
             const rem = ((wheelAngle % 360) + 360) % 360;
             wheelAngle += 1800 + (((360 - targetAngle - rem) % 360 + 360) % 360);
-            const disc = document.getElementById("roulette-disc");
-            if (disc) disc.style.transform = `rotate(${wheelAngle}deg)`;
-
+                       const disc = document.getElementById("roulette-disc");
+            if (disc) {
+                disc.style.transition = "transform 2.4s cubic-bezier(0.15, 0.85, 0.25, 1)";
+                void disc.offsetWidth;
+                disc.style.transform = `rotate(${wheelAngle}deg)`;
+            }
+	
             setTimeout(() => {
                 isWheelSpinning = false;
                 u.ranks.casino = (u.ranks.casino || 0) + 10;
@@ -1033,6 +1063,9 @@
                     document.getElementById("roulette-res").textContent = cb ? `😔 Проигрыш: -${bet}$ (кэшбэк +${cb}$)` : `😔 Проигрыш: -${bet}$`;
                 }
                 saveCloudData();
+
+                refreshUI(true);
+
             }, 2450);
         }
 
