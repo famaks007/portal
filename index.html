@@ -769,12 +769,25 @@
             const yest = new Date(Date.now() - 86400000).toISOString().slice(0, 10);
             u.streak = (u.lastBonusDay === yest) ? Math.min(7, (u.streak || 1) + 1) : 1;
             u.lastBonusDay = today;
-            const bonus = u.streak * 10;
+            const bonus = u.streak * 15;
             u.wallets.casino = round2(u.wallets.casino + bonus);
             addUserLog(u.id, `Бонус дня (${u.streak} дн.): +${bonus}$`);
             await saveCloudData();
             alert(`🎁 Получен бонус дня: +${bonus}$!`);
         }
+
+
+        function openMenuPreviewModal() {
+            const list = (cloudState.foodMenu || []).map(f => `
+                <div class="sub-card" style="display:flex; justify-content:space-between;">
+                    <div><b>${escHtml(f.name)}</b> <span style="font-size:11px; color:var(--text-muted);">(${escHtml(f.meal)})</span></div>
+                    <div><b>${f.price} б.</b> (${f.qty} шт.)</div>
+                </div>`).join("") || "Меню пока пустое";
+            openModal(`<h3 style="margin-top:0;">🍽️ Меню кухни</h3>${list}<button class="role-btn btn-gray btn-sm" style="width:100%; margin-top:8px;" onclick="closeModal()">Закрыть</button>`);
+        }
+	
+
+
 
         function renderHub() {
             const u = cloudState.users[currentSession.uid], isTier3 = Number(u.tier || 1) === 3;
@@ -797,7 +810,17 @@
                         <div class="tile-btn" onclick="switchTab('casino')"><div style="font-size:32px;">🎄</div><div style="font-weight:700; margin-top:6px;">Новогоднее Казино</div><div style="font-size:12px; color:var(--text-muted);">${round2(u.wallets.casino)}$</div></div>
                         <div class="tile-btn" onclick="switchTab('bank')"><div style="font-size:32px;">🏦</div><div style="font-weight:700; margin-top:6px;">Банк</div><div style="font-size:12px; color:var(--text-muted);">Тайный счёт и Биржа</div></div>
                         <div class="tile-btn" onclick="switchTab('games')"><div style="font-size:32px;">🧭</div><div style="font-weight:700; margin-top:6px;">Лабиринт</div><div style="font-size:12px; color:var(--text-muted);">Уровень ${maxMaze}/50</div></div>
-                        ${tier3Tiles}
+                       
+
+                        <div class="tile-btn" onclick="openMenuPreviewModal()">
+                            <div style="font-size:32px;">🍽️</div>
+                            <div style="font-weight:700; margin-top:6px;">Меню кухни</div>
+                            <div style="font-size:12px; color:var(--text-muted);">Посмотреть блюда</div>
+                        </div>
+
+
+
+               ${tier3Tiles}
                     </div>
                 </div>`;
         }
@@ -984,7 +1007,7 @@
             const profit = round2(bet * mult - bet);
             const isWin = (Math.random() * 100 < realChance) && (cloudState.treasury.casino > profit + 100);
             isWheelSpinning = true;
-            setTimeout(() => { isWheelSpinning = false; }, 3000);
+            
 
             const targetAngle = isWin ? Math.max(3, Math.floor(Math.random() * Math.max(4, winDeg - 4))) : Math.min(357, winDeg + 4 + Math.floor(Math.random() * Math.max(4, 354 - winDeg)));
             const rem = ((wheelAngle % 360) + 360) % 360;
@@ -1100,11 +1123,15 @@
                         <div style="font-size:12px; color:var(--text-muted); margin-top:4px;">
                             Казино: ${round2(u.wallets.casino)}$ • Акции: ${u.stocks || 0} шт. (${round2((u.stocks || 0) * cloudState.stockPrice)}$)
                         </div>
-                        <div style="display:flex; gap:6px; flex-wrap:wrap; margin-top:8px;">
-                            <button class="role-btn btn-gray btn-sm" onclick="moveBankCasino('toCasino')">Банк → Казино (20$)</button>
-                            <button class="role-btn btn-gray btn-sm" onclick="moveBankCasino('toBank')">Казино → Банк (20$)</button>
-                            <button class="role-btn btn-gold btn-sm" onclick="openMoneyRequestModal()">💵 Запросить (10–50$)</button>
-                        </div>
+                                            <div style="display:flex; gap:6px; margin-top:8px;">
+                         <input id="bc-move-amt" type="number" class="text-input" style="margin:0; width:38%;" value="20" min="1" placeholder="$">
+                         <button class="role-btn btn-green btn-sm" style="flex:1;" onclick="moveBankCasino('toCasino')">Банк → Казино</button>
+                         <button class="role-btn btn-gray btn-sm" style="flex:1;" onclick="moveBankCasino('toBank')">Казино → Банк</button>
+                     </div>
+                     <button class="role-btn btn-gold btn-sm" style="width:100%; margin-top:6px;" onclick="openMoneyRequestModal()">
+                         💵 Запросить деньги (10–50$)
+                     </button>
+
                     </div>
                     <div class="pc-grid">
                         <div class="sub-card">
@@ -1138,19 +1165,22 @@
                     </div>
                 </div>`;
         }
-        function moveBankCasino(dir) {
-            const u = cloudState.users[currentSession.uid];
-            if (dir === "toCasino" && u.wallets.bank >= 20) {
-                u.wallets.bank = round2(u.wallets.bank - 20);
-                u.wallets.casino = round2(u.wallets.casino + 20);
-            } else if (dir === "toBank" && u.wallets.casino >= 20) {
-                u.wallets.casino = round2(u.wallets.casino - 20);
-                u.wallets.bank = round2(u.wallets.bank + 20);
-            } else {
-                return alert("Нужно минимум 20$!");
-            }
-            saveCloudData();
-        }
+           function moveBankCasino(dir) {
+         const u = cloudState.users[currentSession.uid];
+         const amt = round2(document.getElementById("bc-move-amt")?.value);
+         if (amt <= 0) return alert("Введите сумму больше 0$!");
+         if (dir === "toCasino") {
+             if (u.wallets.bank < amt) return alert("Недостаточно средств в Банке!");
+             u.wallets.bank = round2(u.wallets.bank - amt);
+             u.wallets.casino = round2(u.wallets.casino + amt);
+         } else {
+             if (u.wallets.casino < amt) return alert("Недостаточно средств в Казино!");
+             u.wallets.casino = round2(u.wallets.casino - amt);
+             u.wallets.bank = round2(u.wallets.bank + amt);
+         }
+         saveCloudData();
+     }
+
 
         function transferMoney() {
             const u = cloudState.users[currentSession.uid];
@@ -1496,12 +1526,7 @@
             const isUser = currentSession.role === "user";
             const u = isUser ? cloudState.users[currentSession.uid] : null;
 
-            const aptField = isUser && Number(u.tier) === 3 ? `
-                <select id="set-apt" class="select-input">
-                    <option ${u.apt === "Квартира 58" ? "selected" : ""}>Квартира 58</option>
-                    <option ${u.apt === "Квартира 2" ? "selected" : ""}>Квартира 2</option>
-                    <option ${u.apt === "Квартира 3" ? "selected" : ""}>Квартира 3</option>
-                </select>` : "";
+           
 
             const userFields = isUser ? `
                 <label style="font-size:12px;">Никнейм:</label>
@@ -1517,7 +1542,10 @@
                 </select>
                 <label style="font-size:12px;">Аватар:</label>
                 <select id="set-avatar" class="select-input">${buildAvatarOptions(u.avatar)}</select>
-                ${aptField}
+               
+
+
+
                 <label style="font-size:12px;">Новый пароль:</label>
                 <input id="set-pass" type="password" class="text-input">
                 <button class="role-btn btn-green" onclick="saveProfileSettings()">Сохранить профиль</button>` : "";
@@ -1552,7 +1580,9 @@
             if (nick) u.nick = nick;
             u.color = document.getElementById("set-color").value;
             u.avatar = document.getElementById("set-avatar").value || "💎";
-            if (document.getElementById("set-apt")) u.apt = document.getElementById("set-apt").value;
+           
+
+
             const np = (document.getElementById("set-pass").value || "").trim();
             if (np) u.passHash = hashStr(np);
             await saveCloudData();
