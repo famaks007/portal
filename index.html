@@ -6,54 +6,30 @@
     <title>Портал 2027 — v2.0 Beta</title>
     <style>
         :root {
-            --bg-main: #eef3fb;
-            --bg-card: #ffffff;
-            --bg-sub: #f5f8ff;
-            --text-main: #182238;
-            --text-muted: #5f6f8e;
-            --accent: #3b82f6;
-            --accent-2: #8b5cf6;
-            --gold: #f59e0b;
-            --green: #10b981;
-            --coral: #ff3b6b;
-            --cyan: #06b6d4;
-            --border: #dbe5f5;
-            --shadow: 0 8px 24px rgba(37, 99, 235, 0.08);
+            --bg-main: #eef3fb; --bg-card: #ffffff; --bg-sub: #f5f8ff;
+            --text-main: #182238; --text-muted: #5f6f8e;
+            --accent: #3b82f6; --accent-2: #8b5cf6; --gold: #f59e0b;
+            --green: #10b981; --coral: #ff3b6b; --cyan: #06b6d4;
+            --border: #dbe5f5; --shadow: 0 8px 24px rgba(37, 99, 235, 0.08);
             --glow: 0 0 18px rgba(59, 130, 246, 0.25);
         }
         body.dark-theme {
-            --bg-main: #0d1326;
-            --bg-card: #151e38;
-            --bg-sub: #1c2747;
-            --text-main: #f1f5ff;
-            --text-muted: #93a4c7;
-            --accent: #38bdf8;
-            --accent-2: #a855f7;
-            --gold: #fbbf24;
-            --green: #34d399;
-            --coral: #ff4d79;
-            --cyan: #22d3ee;
-            --border: #28365c;
-            --shadow: 0 10px 28px rgba(4, 9, 24, 0.45);
+            --bg-main: #0d1326; --bg-card: #151e38; --bg-sub: #1c2747;
+            --text-main: #f1f5ff; --text-muted: #93a4c7;
+            --accent: #38bdf8; --accent-2: #a855f7; --gold: #fbbf24;
+            --green: #34d399; --coral: #ff4d79; --cyan: #22d3ee;
+            --border: #28365c; --shadow: 0 10px 28px rgba(4, 9, 24, 0.45);
             --glow: 0 0 20px rgba(56, 189, 248, 0.28);
         }
         * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
         body {
-            margin: 0;
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-            background: var(--bg-main);
-            color: var(--text-main);
-            min-height: 100vh;
-            font-size: 15px;
+            margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            background: var(--bg-main); color: var(--text-main); min-height: 100vh; font-size: 15px;
         }
         .container { width: 100%; max-width: 820px; margin: 0 auto; padding: 8px 8px 96px; }
         .topbar {
-            background: var(--bg-card);
-            border-bottom: 1px solid var(--border);
-            padding: 9px 10px;
-            position: sticky;
-            top: 0;
-            z-index: 50;
+            background: var(--bg-card); border-bottom: 1px solid var(--border);
+            padding: 9px 10px; position: sticky; top: 0; z-index: 50;
             box-shadow: 0 4px 16px rgba(37, 99, 235, 0.08);
         }
         .topbar-inner {
@@ -62,9 +38,8 @@
         }
         .brand-title { font-weight: 900; font-size: 18px; display: flex; align-items: center; gap: 8px; }
         .beta-badge {
-            background: linear-gradient(135deg, #3b82f6, #a855f7);
-            color: #fff; font-size: 11px; font-weight: 800;
-            padding: 3px 9px; border-radius: 999px; letter-spacing: 0.5px;
+            background: linear-gradient(135deg, #3b82f6, #a855f7); color: #fff;
+            font-size: 11px; font-weight: 800; padding: 3px 9px; border-radius: 999px;
             box-shadow: 0 0 12px rgba(168, 85, 247, 0.45);
         }
         .nav-bar { display: flex; flex-wrap: wrap; gap: 5px; }
@@ -77,7 +52,6 @@
             background: linear-gradient(135deg, var(--accent), var(--accent-2));
             color: #fff; border-color: transparent; box-shadow: var(--glow);
         }
-
         .card {
             width: 100%; background: var(--bg-card); border: 1px solid var(--border);
             border-radius: 18px; padding: 15px; margin-bottom: 12px; box-shadow: var(--shadow);
@@ -123,16 +97,6 @@
         .btn-blue { background: linear-gradient(135deg, #3b82f6, #6366f1); }
         .btn-cyan { background: linear-gradient(135deg, #06b6d4, #0284c7); }
         .btn-gray { background: var(--bg-sub); color: var(--text-main); border: 1px solid var(--border); }
-
-
-
-
-
-
-
-
-
-
         .wallet-strip { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-bottom: 12px; }
         .wallet-box { background: var(--bg-sub); border: 1px solid var(--border); border-radius: 14px; padding: 10px; text-align: center; }
         .wallet-box-lbl { font-size: 12px; color: var(--text-muted); font-weight: 700; }
@@ -195,39 +159,28 @@
     <div class="modal-backdrop" id="modal-backdrop" onclick="if(event.target===this)closeModal()">
         <div class="modal-card" id="modal-content"></div>
     </div>
-
-
-
-
-
-
-
-
-
     <script>
-        const GH_API_URL = "https://github.com";
-        const GH_P1 = "github_pat_11CXEUZJY0TYQxL2GxQ4w9_";
-        const GH_P2 = "CCH9NTU7MFdthZQLX4ADaEkpJSwom7oxjYdxpnbh6gTSOFYRVLTnaJtJ6Py";
-        const GH_TOKEN = GH_P1 + GH_P2;
+        const REAL_GH_URL = "https://github.com";
+        const GH_TOKEN = "github_pat_11CXEUZJY0TYQxL2GxQ4w9_" + "CCH9NTU7MFdthZQLX4ADaEkpJSwom7oxjYdxpnbh6gTSOFYRVLTnaJtJ6Py";
         let ghFileSha = "";
 
-        const FOOD_CATEGORIES = ["Завтрак", "Обед", "Ужин", "Праздничные блюда"];
-        const AVATARS = ["🎅", "🦊", "🐺", "🐻", "🐼", "🦁", "🐯", "🐸", "🦉", "🐧", "🚀", "👑", "💎", "🔥", "⚡"];
-        const DEFAULT_STOCKS = [
+        const FOOD_CATEGORIES = "Завтрак,Обед,Ужин,Праздничные блюда".split(",");
+        const AVATARS = "🎅,🦊,🐺,🐻,🐼,🦁,🐯,🐸,🦉,🐧,🚀,👑,💎,🔥,⚡".split(",");
+        const DEFAULT_STOCKS = new Array(
             { id: "cyber", name: "🚀 CyberTech", price: 25, prev: 25, desc: "ИИ и нейросети" },
             { id: "volt", name: "⚡ VoltEnergy", price: 18, prev: 18, desc: "Энергия будущего" },
             { id: "nova", name: "💎 NovaPay", price: 32, prev: 32, desc: "Цифровые платежи" },
             { id: "bio", name: "🧬 BioCore", price: 14, prev: 14, desc: "Биотехнологии" },
             { id: "pixel", name: "🎮 PixelPlay", price: 22, prev: 22, desc: "Игровая индустрия" }
-        ];
+        );
 
         let cloudState = {
             users: {},
             treasury: { gov: 20000, bank: 20000, casino: 20000, work: 20000, food: 20000 },
-            foodMenu: [], foodOrders: [], workTasks: [], workSubmissions: [],
-            moneyRequests: [], deposits: [], loans: [],
+            foodMenu: new Array(), foodOrders: new Array(), workTasks: new Array(), workSubmissions: new Array(),
+            moneyRequests: new Array(), deposits: new Array(), loans: new Array(),
             stocks: JSON.parse(JSON.stringify(DEFAULT_STOCKS)),
-            publicChat: [], privateChats: {}, systemNotices: [], duels: [], auditLogs: [],
+            publicChat: new Array(), privateChats: {}, systemNotices: new Array(), duels: new Array(), auditLogs: new Array(),
             maintenance: false
         };
 
@@ -237,7 +190,7 @@
         let activeGame = "menu";
         let foodCatFilter = "Все";
         let adminFoodCatFilter = "Все";
-        let foodCart = [];
+        let foodCart = new Array();
         let activeChatPeer = "public";
         let auditSearch = "";
         let auditLimit = 60;
@@ -247,7 +200,14 @@
         let wheelAngle = 0;
         let isWheelSpinning = false;
         let isDiceRolling = false;
-        let lastDiceVals =;
+        let lastDiceVals = new Array(6, 6);
+
+
+
+
+
+
+        const GH_ENDPOINT = "https://github.com";
 
         function getDeviceId() {
             let id = localStorage.getItem("portal_dev_id");
@@ -278,27 +238,16 @@
             const d = new Date(), p = n => String(n).padStart(2, "0");
             return `${p(d.getDate())}.${p(d.getMonth() + 1)}.${d.getFullYear()} ${p(d.getHours())}:${p(d.getMinutes())}:${p(d.getSeconds())}`;
         }
-
-
-
-
-
-
-
         function logAudit(actor, action, details) {
-            if (!Array.isArray(cloudState.auditLogs)) cloudState.auditLogs = [];
+            if (!Array.isArray(cloudState.auditLogs)) cloudState.auditLogs = new Array();
             cloudState.auditLogs.unshift({
                 id: Date.now() + "_" + Math.random().toString(36).slice(2, 6),
-                time: nowTimeStr(),
-                actor: actor || "Система",
-                action: action || "Операция",
-                details: details || ""
+                time: nowTimeStr(), actor: actor || "Система", action: action || "Операция", details: details || ""
             });
             if (cloudState.auditLogs.length > 500) cloudState.auditLogs = cloudState.auditLogs.slice(0, 500);
         }
-
         function addSystemNotice(toUid, title, text, duelId = "", loanId = "") {
-            if (!Array.isArray(cloudState.systemNotices)) cloudState.systemNotices = [];
+            if (!Array.isArray(cloudState.systemNotices)) cloudState.systemNotices = new Array();
             cloudState.systemNotices.unshift({
                 id: "sn_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6),
                 toUid, title, text, duelId, loanId, read: false, time: nowTimeStr()
@@ -313,31 +262,30 @@
             if (!cloudState.users) cloudState.users = {};
             if (!cloudState.treasury) cloudState.treasury = { gov: 20000, bank: 20000, casino: 20000, work: 20000, food: 20000 };
             if (typeof cloudState.treasury.gov !== "number") cloudState.treasury.gov = 20000;
-            if (!Array.isArray(cloudState.foodMenu)) cloudState.foodMenu = [];
-            if (!Array.isArray(cloudState.foodOrders)) cloudState.foodOrders = [];
-            if (!Array.isArray(cloudState.workTasks)) cloudState.workTasks = [];
-            if (!Array.isArray(cloudState.workSubmissions)) cloudState.workSubmissions = [];
-            if (!Array.isArray(cloudState.moneyRequests)) cloudState.moneyRequests = [];
-            if (!Array.isArray(cloudState.deposits)) cloudState.deposits = [];
-            if (!Array.isArray(cloudState.loans)) cloudState.loans = [];
+            if (!Array.isArray(cloudState.foodMenu)) cloudState.foodMenu = new Array();
+            if (!Array.isArray(cloudState.foodOrders)) cloudState.foodOrders = new Array();
+            if (!Array.isArray(cloudState.workTasks)) cloudState.workTasks = new Array();
+            if (!Array.isArray(cloudState.workSubmissions)) cloudState.workSubmissions = new Array();
+            if (!Array.isArray(cloudState.moneyRequests)) cloudState.moneyRequests = new Array();
+            if (!Array.isArray(cloudState.deposits)) cloudState.deposits = new Array();
+            if (!Array.isArray(cloudState.loans)) cloudState.loans = new Array();
             if (!Array.isArray(cloudState.stocks) || !cloudState.stocks.length) {
                 cloudState.stocks = JSON.parse(JSON.stringify(DEFAULT_STOCKS));
             }
-            if (!Array.isArray(cloudState.publicChat)) cloudState.publicChat = [];
+            if (!Array.isArray(cloudState.publicChat)) cloudState.publicChat = new Array();
             if (!cloudState.privateChats) cloudState.privateChats = {};
-            if (!Array.isArray(cloudState.systemNotices)) cloudState.systemNotices = [];
-            if (!Array.isArray(cloudState.duels)) cloudState.duels = [];
-            if (!Array.isArray(cloudState.auditLogs)) cloudState.auditLogs = [];
+            if (!Array.isArray(cloudState.systemNotices)) cloudState.systemNotices = new Array();
+            if (!Array.isArray(cloudState.duels)) cloudState.duels = new Array();
+            if (!Array.isArray(cloudState.auditLogs)) cloudState.auditLogs = new Array();
         }
 
         let saveQueue = Promise.resolve();
         let isSavingCloud = false;
-        const REAL_GH_URL = "https://github.com";
 
         async function loadCloudData() {
             if (isSavingCloud || isWheelSpinning || isDiceRolling) return;
             try {
-                const res = await fetch(`${REAL_GH_URL}?t=${Date.now()}`, {
+                const res = await fetch(`${GH_ENDPOINT}?t=${Date.now()}`, {
                     headers: { Authorization: `Bearer ${GH_TOKEN}`, Accept: "application/vnd.github+json" }
                 });
                 if (!res.ok) return;
@@ -365,20 +313,20 @@
             isSavingCloud = true;
             try {
                 if (!ghFileSha) {
-                    const check = await fetch(`${REAL_GH_URL}?t=${Date.now()}`, {
+                    const check = await fetch(`${GH_ENDPOINT}?t=${Date.now()}`, {
                         headers: { Authorization: `Bearer ${GH_TOKEN}`, Accept: "application/vnd.github+json" }
                     });
                     if (check.ok) { const f = await check.json(); if (f.sha) ghFileSha = f.sha; }
                 }
                 const bodyObj = { message: "portal v2.0 beta sync", content: utf8ToB64(JSON.stringify(snapshot)) };
                 if (ghFileSha) bodyObj.sha = ghFileSha;
-                const res = await fetch(REAL_GH_URL, {
+                const res = await fetch(GH_ENDPOINT, {
                     method: "PUT",
                     headers: { Authorization: `Bearer ${GH_TOKEN}`, Accept: "application/vnd.github+json", "Content-Type": "application/json" },
                     body: JSON.stringify(bodyObj)
                 });
                 if ((res.status === 409 || res.status === 404) && attempt < 3) {
-                    const freshRes = await fetch(`${REAL_GH_URL}?t=${Date.now()}`, {
+                    const freshRes = await fetch(`${GH_ENDPOINT}?t=${Date.now()}`, {
                         headers: { Authorization: `Bearer ${GH_TOKEN}`, Accept: "application/vnd.github+json" }
                     });
                     if (freshRes.ok) { const f = await freshRes.json(); if (f.sha) ghFileSha = f.sha; }
@@ -393,14 +341,6 @@
             } catch (e) {}
             isSavingCloud = false;
         }
-
-
-
-
-
-
-
-
 
         function getUserRankTitle(u) {
             if (!u) return "";
@@ -446,7 +386,7 @@
                     <div class="sub-card"><b>1. Создай аккаунт:</b> придумай ник, аватар и пароль — сразу получишь <b>80$</b> в Банк!</div>
                     <div class="sub-card"><b>2. Забери ежедневный бонус:</b> на главном экране жми кнопку бонуса (от 15$ за серию дней).</div>
                     <div class="sub-card"><b>3. Банк и вклады:</b> переводи деньги друзьям, открывай вклады от 10$ (можно забрать досрочно без потерь) или бери кредиты.</div>
-                    <div class="sub-card"><b>4. Казино и Игры:</b> Рулетка до 70%, Кубики, 6 игр Классики и стратегия <b>Portal Craft</b> (Warcraft 2).</div>
+                    <div class="sub-card"><b>4. Казино и Игры:</b> Рулетка до 70%, Кубики, 5 игр Классики и стратегия <b>Portal Craft</b> (Warcraft 2).</div>
                     <div class="sub-card"><b>5. 3-я ступень:</b> открывает <b>Кухню</b> (кэшбэк 10%), <b>Работу</b> ($) и <b>Биржу акций</b>.</div>
                     <button class="role-btn btn-blue" style="width:100%;" onclick="closeModal()">Всё понятно!</button>`,
                 bank: `<h3>ℹ️ Информация о Банке</h3>
@@ -466,20 +406,12 @@
                     <div class="sub-card">• Вся оплата за домашние дела начисляется строго в долларах (<b>$</b>) после проверки Админом.</div>
                     <button class="role-btn btn-blue" style="width:100%;" onclick="closeModal()">Понятно</button>`,
                 games: `<h3>ℹ️ Информация об Играх</h3>
-                    <div class="sub-card">• <b>🎯 Классика:</b> Змейка (20 алмазиков = 1$, за 50 приз 50$), Тетрис, 2048 (до 131 072, 3 слота сохранения), Пятнашки (3 сложности, 3 слота сохранения), Крестики-нолики (бот или дуэль на 0$ / от 5$), Лабиринт (150 уровней, туман войны, премии 50$/80$/150$).</div>
+                    <div class="sub-card">• <b>🎯 Классика:</b> Змейка (20 алмазиков = 1$, за 50 приз 50$), 2048 (до 131 072, 3 слота сохранения), Пятнашки (3 сложности, 3 слота сохранения), Крестики-нолики (бот или дуэль на 0$ / от 5$), Лабиринт (150 уровней, туман войны, премии 50$/80$/150$).</div>
                     <div class="sub-card">• <b>🔥 Стратегии — Portal Craft:</b> золотой конвейер +10/сек, лес, 3 крестьянина (250 HP), казармы, башни, крепости на 10 юнитов (375 HP). Победа: разбить замок или всех 3 крестьян (таймер 5 мин).</div>
                     <button class="role-btn btn-blue" style="width:100%;" onclick="closeModal()">Понятно</button>`
             };
             openModal(infos[key] || infos.start);
         }
-
-
-
-
-
-
-
-
         function handleLogin() {
             const nick = (document.getElementById("login-nick")?.value || "").trim();
             const pass = (document.getElementById("login-pass")?.value || "").trim();
@@ -488,7 +420,7 @@
             if (!found) return showToast("Игрок с таким ником не найден!");
             if (found.pass !== pass) return showToast("Неверный пароль!");
             const devId = getDeviceId(), devLbl = getDeviceLabel();
-            if (!Array.isArray(found.devices)) found.devices = [];
+            if (!Array.isArray(found.devices)) found.devices = new Array();
             const known = found.devices.find(d => d.id === devId);
             if (!known) {
                 found.devices.push({ id: devId, label: devLbl, time: nowTimeStr() });
@@ -514,7 +446,7 @@
                 wallets: { bank: 80, casino: 0, work: 0, food: 0 },
                 foodPoints: 0, snakePoints: 0, mazeLevel: 1, best2048: 0, spins: 0, duelWins: 0,
                 portfolio: {}, dailyStreak: 0, lastDaily: "", banned: false, banUntil: 0, banReason: "",
-                devices: [{ id: devId, label: devLbl, time: nowTimeStr() }], darkTheme: false
+                devices: new Array({ id: devId, label: devLbl, time: nowTimeStr() }), darkTheme: false
             };
             logAudit(nick, "🆕 Регистрация", `Создан аккаунт ${nick} (+80$, ${devLbl})`);
             currentSession = { uid };
@@ -588,13 +520,6 @@
             logAudit(u.nick, "↩️ Досрочный возврат вклада", `${u.nick} забрал вклад ${dep.amount}$ досрочно без потерь`);
             saveCloudData(); showToast(`↩️ Возвращено ровно ${dep.amount}$ в Банк!`);
         }
-
-
-
-
-
-
-
         function requestLoan() {
             const u = cloudState.users[currentSession.uid];
             if (isUserBanned(u)) return showToast("Заблокировано в карантине!");
@@ -622,7 +547,7 @@
             const actor = cloudState.users[currentSession.uid];
             const loan = cloudState.loans.find(l => l.id === loanId && l.status === "pending");
             if (!loan) return;
-            if (loan.lenderUid === "bank" && !["gov", "admin", "manager"].includes(actor.role)) return showToast("Нет прав!");
+            if (loan.lenderUid === "bank" && !("gov,admin,manager".split(",").includes(actor.role))) return showToast("Нет прав!");
             if (loan.lenderUid !== "bank" && loan.lenderUid !== actor.uid) return showToast("Это не ваша заявка!");
             const borrower = cloudState.users[loan.borrowerUid];
             if (!borrower) return;
@@ -701,13 +626,6 @@
             logAudit(u.nick, "🔄 Перевод между счетами", `${u.nick}: ${amt}$ (${from} → ${to})`);
             saveCloudData(); showToast(`✅ Переведено ${amt}$!`);
         }
-
-
-
-
-
-
-
         function buyStock(stockId) {
             const u = cloudState.users[currentSession.uid];
             if (isUserBanned(u) || u.tier < 3) return showToast("Недоступно!");
@@ -746,7 +664,7 @@
                 root.innerHTML = `<div class="topbar"><div class="topbar-inner"><div class="brand-title">🌐 Портал 2027 <span class="beta-badge">v2.0 Beta</span></div><div class="nav-bar"><button class="top-icon-btn" onclick="showSectionInfo('start')">❓ Что делать?</button><button class="top-icon-btn" onclick="toggleTheme()">🌓 Тема</button></div></div></div>`;
                 return;
             }
-            const unread = (cloudState.systemNotices || []).filter(n => n.toUid === u.uid && !n.read).length;
+            const unread = (cloudState.systemNotices || new Array()).filter(n => n.toUid === u.uid && !n.read).length;
             root.innerHTML = `<div class="topbar"><div class="topbar-inner"><div class="brand-title" style="cursor:pointer;" onclick="activeTab='hub';activeGame='menu';refreshUI(true)">🌐 Портал <span class="beta-badge">v2.0 Beta</span></div><div class="nav-bar"><button class="top-icon-btn ${activeTab==='hub'?'active':''}" onclick="activeTab='hub';activeGame='menu';refreshUI(true)">🏠 Главная</button><button class="top-icon-btn ${activeTab==='chats'?'active':''}" onclick="activeTab='chats';refreshUI(true)">💬 Чаты ${unread>0?`<span style="background:#ff3b6b;color:#fff;padding:1px 6px;border-radius:999px;font-size:11px;">${unread}</span>`:''}</button><button class="top-icon-btn ${activeTab==='top'?'active':''}" onclick="activeTab='top';refreshUI(true)">🏆 Топ</button><button class="top-icon-btn ${activeTab==='profile'?'active':''}" onclick="activeTab='profile';refreshUI(true)">⚙️ Профиль</button></div></div></div>`;
         }
 
@@ -764,7 +682,7 @@
 
         function renderHub(u) {
             const banned = isUserBanned(u), today = new Date().toISOString().slice(0, 10), dailyReady = u.lastDaily !== today;
-            const isStaff = ["gov", "admin", "manager", "cook"].includes(u.role);
+            const isStaff = "gov,admin,manager,cook".split(",").includes(u.role);
             return `${banned ? `<div class="card" style="border:2px solid var(--coral);"><b style="color:var(--coral);">⛔ Карантин:</b> ${escHtml(u.banReason)} • Осталось: <b>${getBanRemainingText(u)}</b> (доступны Профиль и Поддержка)</div>` : ""}
                 <div class="card">
                     <div class="sec-head">
@@ -788,16 +706,10 @@
                     ${isStaff ? `<button class="tile-btn tile-role" style="grid-column:1/-1;" onclick="activeTab='panel';refreshUI(true)"><div class="tile-icon">🛡️</div><div class="tile-title">Панель управления (${u.role.toUpperCase()})</div><div class="tile-sub">Казна, одобрение кредитов, игроки и журнал 500</div></button>` : ""}
                 </div>`;
         }
-
-
-
-
-
-
         function renderBank(u) {
             const peers = Object.values(cloudState.users).filter(x => x.uid !== u.uid);
-            const myDeps = (cloudState.deposits || []).filter(d => d.uid === u.uid && d.status === "active");
-            const myLoans = (cloudState.loans || []).filter(l => l.borrowerUid === u.uid && (l.status === "active" || l.status === "pending"));
+            const myDeps = (cloudState.deposits || new Array()).filter(d => d.uid === u.uid && d.status === "active");
+            const myLoans = (cloudState.loans || new Array()).filter(l => l.borrowerUid === u.uid && (l.status === "active" || l.status === "pending"));
             return `<div class="card">
                 <div class="sec-head"><h3 class="sec-title">🏦 Банк</h3><div><button class="role-btn btn-gray btn-sm" onclick="showSectionInfo('bank')">ℹ️ Инфо</button> <button class="role-btn btn-blue btn-sm" onclick="activeTab='hub';refreshUI(true)">⬅️ Назад</button></div></div>
                 <div class="sub-card">
@@ -850,19 +762,11 @@
         function renderStocks(u) {
             if (u.tier < 3 && u.role === "player") return `<div class="card"><div class="sec-head"><h3 class="sec-title">📈 Биржа</h3><button class="role-btn btn-blue btn-sm" onclick="activeTab='hub';refreshUI(true)">⬅️ Назад</button></div><div class="sub-card">🔒 Доступно с 3-й ступени!</div></div>`;
             return `<div class="card"><div class="sec-head"><h3 class="sec-title">📈 Биржа акций ($)</h3><button class="role-btn btn-blue btn-sm" onclick="activeTab='hub';refreshUI(true)">⬅️ Назад</button></div>
-                ${(cloudState.stocks||[]).map(st => {
+                ${(cloudState.stocks || new Array()).map(st => {
                     const owned = (u.portfolio && u.portfolio[st.id]) || 0;
                     return `<div class="sub-card"><div style="display:flex;justify-content:space-between;"><b>${escHtml(st.name)}</b><b style="color:var(--accent);">${st.price}$</b></div><div style="font-size:12px;color:var(--text-muted);">${escHtml(st.desc)} • У вас: ${owned} шт.</div><div style="display:flex;gap:6px;margin-top:8px;"><input id="st-qty-${st.id}" type="number" class="text-input" style="margin:0;width:34%;" value="1" min="1"><button class="role-btn btn-green btn-sm" style="flex:1;" onclick="buyStock('${st.id}')">Купить ($)</button><button class="role-btn btn-coral btn-sm" style="flex:1;" onclick="sellStock('${st.id}')">Продать ($)</button></div></div>`;
                 }).join("")}</div>`;
         }
-
-
-
-
-
-
-
-
         function getCasinoWinChance(u, baseChance) {
             const casinoTreasury = cloudState.treasury.casino || 0;
             if ((u.spins || 0) < 3 && casinoTreasury > 2000) return 100;
@@ -923,7 +827,7 @@
             cloudState.treasury.casino = round2((cloudState.treasury.casino || 0) + bet);
             refreshUI(true);
 
-            const faces = ["⚀", "⚁", "⚂", "⚃", "⚄", "⚅"];
+            const faces = "⚀,⚁,⚂,⚃,⚄,⚅".split(",");
             let ticks = 0;
             const anim = setInterval(() => {
                 ticks++;
@@ -940,7 +844,7 @@
                     if (checkWin(v1, v2) && ((cloudState.treasury.casino || 0) <= 2000 || (cloudState.treasury.casino || 0) - winAmt < 300)) {
                         v1 = 3; v2 = mode === "eq7" ? 3 : 4;
                     }
-                    lastDiceVals = [v1, v2];
+                    lastDiceVals = new Array(v1, v2);
                     if (checkWin(v1, v2)) {
                         cloudState.treasury.casino = round2(cloudState.treasury.casino - winAmt);
                         u.wallets.casino = round2(u.wallets.casino + winAmt);
@@ -957,8 +861,8 @@
 
         function renderCasino(u) {
             const winDeg = (wheelChance / 100) * 360;
-            const faces = ["", "⚀", "⚁", "⚂", "⚃", "⚄", "⚅"];
-            const chances =;
+            const faces = ",⚀,⚁,⚂,⚃,⚄,⚅".split(",");
+            const chances = new Array(5, 10, 20, 30, 40, 50, 60, 70);
             return `<div class="card">
                 <div class="sec-head"><h3 class="sec-title">🎰 Казино (${round2(u.wallets.casino)}$)</h3><div><button class="role-btn btn-gray btn-sm" onclick="showSectionInfo('casino')">ℹ️ Инфо</button> <button class="role-btn btn-blue btn-sm" onclick="wheelChance=50;wheelBet=10;activeTab='hub';refreshUI(true)">⬅️ Назад</button></div></div>
                 ${(u.spins || 0) < 10 ? `<div class="sub-card" style="border-color:var(--gold);">🍀 <b>Удача новичка:</b> прокрутов ${u.spins||0}/10 (первые 3 — 100% победа!). Шансы 5–40% откроются после 10 спинов.</div>` : ""}
@@ -991,75 +895,207 @@
                 </div>
             </div>`;
         }
+        function addFoodDish() {
+            const u = cloudState.users[currentSession.uid];
+            const name = (document.getElementById("fd-name")?.value || "").trim();
+            const cat = document.getElementById("fd-cat")?.value || "Завтрак";
+            const price = round2(document.getElementById("fd-price")?.value);
+            const qty = Math.max(1, Math.floor(Number(document.getElementById("fd-qty")?.value || 1)));
+            if (!name || price <= 0) return showToast("Введите название блюда и цену в долларах ($)!");
+            cloudState.foodMenu.push({ id: "fd_" + Date.now(), name, cat, price, qty });
+            logAudit(u.nick, "🍽️ Новое блюдо", `${u.nick} добавил "${name}" (${cat}, ${price}$, ${qty} шт.)`);
+            saveCloudData(); showToast(`✅ Блюдо "${name}" добавлено в меню!`);
+        }
+
+        function modFoodDish(id, delta) {
+            const idx = cloudState.foodMenu.findIndex(d => d.id === id);
+            if (idx === -1) return;
+            if (delta === 0) cloudState.foodMenu.splice(idx, 1);
+            else cloudState.foodMenu[idx].qty = Math.max(0, (cloudState.foodMenu[idx].qty || 0) + delta);
+            saveCloudData();
+        }
+
+        function addToFoodCart(dishId) {
+            const dish = cloudState.foodMenu.find(d => d.id === dishId);
+            if (!dish || dish.qty <= 0) return showToast("Блюдо закончилось!");
+            const inCart = foodCart.find(c => c.id === dishId);
+            const curQty = inCart ? inCart.qty : 0;
+            if (curQty + 1 > dish.qty) return showToast("Больше порций нет в наличии!");
+            if (inCart) inCart.qty++;
+            else foodCart.push({ id: dish.id, name: dish.name, cat: dish.cat, price: dish.price, qty: 1 });
+            refreshUI(true); showToast(`🛒 ${dish.name} добавлено в корзину`);
+        }
+
+        function openFoodCartModal() {
+            const u = cloudState.users[currentSession.uid];
+            if (!foodCart.length) return showToast("Корзина пуста!");
+            const total = round2(foodCart.reduce((s, c) => s + c.price * c.qty, 0));
+            const cashback = Math.max(1, Math.round(total * 0.1));
+            openModal(`<h3>🛒 Ваша корзина</h3>
+                <table class="order-table"><tr><th>Блюдо</th><th>Кол-во</th><th>Сумма</th></tr>
+                ${foodCart.map(c => `<tr><td>${escHtml(c.name)}</td><td>${c.qty} шт.</td><td>${round2(c.price*c.qty)}$</td></tr>`).join("")}
+                </table>
+                <div class="sub-card">Итого к оплате: <b>${total}$</b> (счёт Еды: ${round2(u.wallets.food)}$)<br>🎁 Кэшбэк бонусами: <b>+${cashback} б.</b></div>
+                <label class="field-lbl">💬 Хотите оставить комментарий к заказу? (необязательно)</label>
+                <input id="order-comment-inp" class="text-input" placeholder="Например: приеду через 20 минут">
+                <div style="display:flex;gap:6px;">
+                    <button class="role-btn btn-green" style="flex:1;" onclick="submitFoodOrder(true)">Отправить с комментарием</button>
+                    <button class="role-btn btn-blue" style="flex:1;" onclick="submitFoodOrder(false)">Не надо, просто заказать</button>
+                </div>`);
+        }
+
+        function submitFoodOrder(withComment) {
+            const u = cloudState.users[currentSession.uid];
+            if (u.tier < 3 && u.role === "player") return showToast("Заказ еды доступен с 3-й ступени!");
+            const total = round2(foodCart.reduce((s, c) => s + c.price * c.qty, 0));
+            if ((u.wallets.food || 0) < total) return showToast("Недостаточно долларов ($) на счёте Еды!");
+            const comment = withComment ? (document.getElementById("order-comment-inp")?.value || "").trim() : "";
+            foodCart.forEach(c => {
+                const dish = cloudState.foodMenu.find(d => d.id === c.id);
+                if (dish) dish.qty = Math.max(0, dish.qty - c.qty);
+            });
+            u.wallets.food = round2(u.wallets.food - total);
+            cloudState.treasury.food = round2((cloudState.treasury.food || 0) + total);
+            const cashback = Math.max(1, Math.round(total * 0.1));
+            u.foodPoints = (u.foodPoints || 0) + cashback;
+            cloudState.foodOrders.unshift({
+                id: "ord_" + Date.now(), uid: u.uid, nick: u.nick, items: JSON.parse(JSON.stringify(foodCart)),
+                total, cashback, comment: comment || "Без комментария", status: "new", time: nowTimeStr()
+            });
+            logAudit(u.nick, "🍽️ Заказ на Кухне", `${u.nick} заказал на ${total}$ (+${cashback} б. кэшбэк)`);
+            foodCart = new Array(); closeModal(); saveCloudData();
+            showToast(`✅ Заказ оформлен! Кэшбэк +${cashback} б.`);
+        }
+
+        function renderFood(u) {
+            const isCook = "gov,admin,cook".split(",").includes(u.role);
+            const list = (cloudState.foodMenu || new Array()).filter(d => foodCatFilter === "Все" || d.cat === foodCatFilter);
+            const adminList = (cloudState.foodMenu || new Array()).filter(d => adminFoodCatFilter === "Все" || d.cat === adminFoodCatFilter);
+            const allCats = new Array("Все").concat(FOOD_CATEGORIES);
+            return `<div class="card">
+                <div class="sec-head"><h3 class="sec-title">🍽️ Кухня (${round2(u.wallets.food)}$ • 🎁 ${u.foodPoints||0} б.)</h3><div><button class="role-btn btn-gray btn-sm" onclick="showSectionInfo('food')">ℹ️ Инфо</button> <button class="role-btn btn-blue btn-sm" onclick="activeTab='hub';refreshUI(true)">⬅️ Назад</button></div></div>
+                <div class="cat-tabs">${allCats.map(c => `<button class="cat-tab ${foodCatFilter===c?'active':''}" onclick="foodCatFilter='${c}';refreshUI(true)">${c}</button>`).join("")}</div>
+                ${list.length ? list.map(d => `<div class="sub-card" style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+                    <div><b>${escHtml(d.name)}</b> <span class="rank-badge">${d.cat}</span><div style="font-size:13px;color:var(--text-muted);">Цена: <b>${d.price}$</b> • Осталось: <b>${d.qty} шт.</b></div></div>
+                    ${u.tier >= 3 || isCook ? `<button class="role-btn btn-green btn-sm" ${d.qty<=0?'disabled':''} onclick="addToFoodCart('${d.id}')">➕ В корзину</button>` : `<span style="font-size:12px;">С 3-й ступени</span>`}
+                </div>`).join("") : `<div class="sub-card">📋 Меню пока пустое — повар ещё не выставил блюда.</div>`}
+                ${isCook ? `<div class="sub-card" style="border-color:var(--gold);margin-top:14px;">
+                    <b>👨‍🍳 Панель повара и админа:</b>
+                    <label class="field-lbl" style="margin-top:6px;">Название блюда</label><input id="fd-name" class="text-input" placeholder="Например: Пицца Пепперони">
+                    <label class="field-lbl">Категория</label><select id="fd-cat" class="text-input">${FOOD_CATEGORIES.map(c=>`<option value="${c}">${c}</option>`).join("")}</select>
+                    <label class="field-lbl">Цена в долларах ($)</label><input id="fd-price" type="number" class="text-input" min="1" placeholder="Цена в $">
+                    <label class="field-lbl">Количество порций (шт.)</label><input id="fd-qty" type="number" class="text-input" value="5" min="1">
+                    <button class="role-btn btn-gold" style="width:100%;" onclick="addFoodDish()">➕ Добавить блюдо в меню</button>
+                    <div class="cat-tabs" style="margin-top:10px;">${allCats.map(c => `<button class="cat-tab ${adminFoodCatFilter===c?'active':''}" onclick="adminFoodCatFilter='${c}';refreshUI(true)">${c}</button>`).join("")}</div>
+                    ${adminList.map(d => `<div style="display:flex;justify-content:space-between;align-items:center;padding:6px 0;border-bottom:1px solid var(--border);">
+                        <span style="font-size:13px;"><b>${escHtml(d.name)}</b> (${d.cat}) — <b>${d.price}$</b> [${d.qty} шт.]</span>
+                        <div style="display:flex;gap:4px;"><button class="role-btn btn-green btn-sm" onclick="modFoodDish('${d.id}',1)">+</button><button class="role-btn btn-gray btn-sm" onclick="modFoodDish('${d.id}',-1)">-</button><button class="role-btn btn-coral btn-sm" onclick="modFoodDish('${d.id}',0)">❌</button></div>
+                    </div>`).join("")}
+                    <div style="margin-top:10px;"><b>📦 Входящие заказы табличкой:</b></div>
+                    ${(cloudState.foodOrders || new Array()).slice(0, 10).map(o => `<div style="margin-top:8px;padding:8px;border:1px solid var(--border);border-radius:10px;">
+                        <div style="font-size:13px;"><b>${escHtml(o.nick)}</b> (${o.time}) • Итого: <b>${o.total}$</b></div>
+                        <table class="order-table"><tr><th>Блюдо</th><th>Кол-во</th><th>Сумма</th></tr>${(o.items || new Array()).map(i=>`<tr><td>${escHtml(i.name)}</td><td>${i.qty}</td><td>${round2(i.price*i.qty)}$</td></tr>`).join("")}</table>
+                        <div style="font-size:12px;">💬 Комментарий: <b>${escHtml(o.comment)}</b></div>
+                    </div>`).join("")}
+                </div>` : ""}
+            </div>`;
+        }
+        function addWorkTask() {
+            const u = cloudState.users[currentSession.uid];
+            const title = (document.getElementById("wk-title")?.value || "").trim();
+            const pay = round2(document.getElementById("wk-pay")?.value);
+            if (!title || pay <= 0) return showToast("Введите название дела и оплату в долларах ($)!");
+            cloudState.workTasks.push({ id: "wk_" + Date.now(), title, pay });
+            logAudit(u.nick, "💼 Новое домашнее дело", `${u.nick} добавил "${title}" (${pay}$)`);
+            saveCloudData(); showToast("✅ Задание добавлено!");
+        }
+
+        function submitWorkReport(taskId) {
+            const u = cloudState.users[currentSession.uid];
+            const t = cloudState.workTasks.find(x => x.id === taskId);
+            if (!t) return;
+            cloudState.workSubmissions.unshift({ id: "ws_" + Date.now(), uid: u.uid, nick: u.nick, taskTitle: t.title, pay: t.pay, status: "pending", time: nowTimeStr() });
+            logAudit(u.nick, "📩 Отчёт о работе", `${u.nick} сдал задание "${t.title}" (${t.pay}$)`);
+            saveCloudData(); showToast("📩 Отчёт отправлен на проверку Админу!");
+        }
+
+        function approveWorkSub(subId, ok) {
+            const actor = cloudState.users[currentSession.uid];
+            const s = cloudState.workSubmissions.find(x => x.id === subId && x.status === "pending");
+            if (!s) return;
+            if (!ok) { s.status = "rejected"; saveCloudData(); return showToast("Отклонено"); }
+            if ((cloudState.treasury.work || 0) < s.pay) return showToast("⚠️ В Казне Работы не хватает средств!");
+            const target = cloudState.users[s.uid];
+            if (!target) return;
+            cloudState.treasury.work = round2(cloudState.treasury.work - s.pay);
+            target.wallets.work = round2((target.wallets.work || 0) + s.pay);
+            s.status = "approved";
+            logAudit(actor.nick, "✅ Оплата работы", `${actor.nick} выплатил ${s.pay}$ игроку ${s.nick} за "${s.taskTitle}"`);
+            addSystemNotice(target.uid, "✅ Работа оплачена!", `Вам начислено ${s.pay}$ на счёт Работы за "${s.taskTitle}".`);
+            saveCloudData(); showToast(`✅ Выплачено ${s.pay}$!`);
+        }
+
+        function renderWork(u) {
+            if (u.tier < 3 && u.role === "player") return `<div class="card"><div class="sec-head"><h3 class="sec-title">💼 Работа</h3><button class="role-btn btn-blue btn-sm" onclick="activeTab='hub';refreshUI(true)">⬅️ Назад</button></div><div class="sub-card">🔒 Работа открывается с 3-й ступени!</div></div>`;
+            const isAdm = "gov,admin".split(",").includes(u.role);
+            return `<div class="card">
+                <div class="sec-head"><h3 class="sec-title">💼 Домашняя работа (${round2(u.wallets.work)}$)</h3><div><button class="role-btn btn-gray btn-sm" onclick="showSectionInfo('work')">ℹ️ Инфо</button> <button class="role-btn btn-blue btn-sm" onclick="activeTab='hub';refreshUI(true)">⬅️ Назад</button></div></div>
+                ${(cloudState.workTasks || new Array()).length ? cloudState.workTasks.map(t => `<div class="sub-card" style="display:flex;justify-content:space-between;align-items:center;">
+                    <div><b>${escHtml(t.title)}</b><div style="font-size:13px;color:var(--green);">Оплата: <b>${t.pay}$</b></div></div>
+                    <button class="role-btn btn-green btn-sm" onclick="submitWorkReport('${t.id}')">✅ Сдать отчёт</button>
+                </div>`).join("") : `<div class="sub-card">📋 Пока нет активных домашних заданий.</div>`}
+                ${isAdm ? `<div class="sub-card" style="border-color:var(--gold);margin-top:12px;">
+                    <b>🛡️ Управление домашними делами:</b>
+                    <label class="field-lbl" style="margin-top:6px;">Название домашнего дела</label><input id="wk-title" class="text-input" placeholder="Например: Помыть посуду">
+                    <label class="field-lbl">Оплата в долларах ($)</label><input id="wk-pay" type="number" class="text-input" min="1" placeholder="Сколько $ заплатить">
+                    <button class="role-btn btn-gold" style="width:100%;" onclick="addWorkTask()">➕ Добавить задание</button>
+                    ${(cloudState.workSubmissions || new Array()).filter(s => s.status === "pending").map(s => `<div style="margin-top:8px;padding:8px;border:1px solid var(--border);border-radius:10px;display:flex;justify-content:space-between;align-items:center;">
+                        <span style="font-size:13px;"><b>${escHtml(s.nick)}</b>: ${escHtml(s.taskTitle)} (<b>${s.pay}$</b>)</span>
+                        <div style="display:flex;gap:4px;"><button class="role-btn btn-green btn-sm" onclick="approveWorkSub('${s.id}',true)">✅</button><button class="role-btn btn-coral btn-sm" onclick="approveWorkSub('${s.id}',false)">❌</button></div>
+                    </div>`).join("")}
+                </div>` : ""}
+            </div>`;
+        }
 
 
 
 
 
-
-
-
-        let snakeTimer = null, snakeDir = { x: 1, y: 0 }, snakeBody = [], snakeFood = { x: 10, y: 10 }, snakeRunPts = 0, snakeCount = 0;
+        let snakeTimer = null, snakeDir = { x: 1, y: 0 }, snakeBody = new Array(), snakeGem = { x: 10, y: 10 }, snakeCount = 0, snakeScore = 0;
 
         function startSnakeGame() {
             clearInterval(snakeTimer);
-            snakeBody = [{ x: 6, y: 10 }, { x: 5, y: 10 }, { x: 4, y: 10 }];
+            snakeBody = new Array({ x: 10, y: 10 }, { x: 9, y: 10 }, { x: 8, y: 10 });
             snakeDir = { x: 1, y: 0 };
-            snakeRunPts = 0;
-            placeSnakeDiamond();
-            let cd = 3;
-            const statusEl = document.getElementById("snake-status");
-            if (statusEl) statusEl.innerHTML = `<b style="font-size:20px;color:var(--accent);">Старт через ${cd}...</b>`;
-            drawSnakeCanvas();
+            snakeGem = { x: Math.floor(Math.random() * 20), y: Math.floor(Math.random() * 20) };
+            snakeScore = 0; snakeCount = 3;
+            const cdEl = document.getElementById("snake-cd");
+            if (cdEl) cdEl.textContent = "3";
             const cdInt = setInterval(() => {
-                cd--;
-                if (cd > 0) {
-                    if (statusEl) statusEl.innerHTML = `<b style="font-size:20px;color:var(--accent);">Старт через ${cd}...</b>`;
-                } else {
-                    clearInterval(cdInt);
-                    if (statusEl) statusEl.innerHTML = `<b style="color:var(--green);">💎 Собирай алмазики!</b>`;
-                    runSnakeLoop();
-                }
+                snakeCount--;
+                if (cdEl) cdEl.textContent = snakeCount > 0 ? String(snakeCount) : "GO!";
+                if (snakeCount <= 0) { clearInterval(cdInt); if (cdEl) cdEl.textContent = ""; runSnakeLoop(); }
             }, 650);
-        }
-
-        function placeSnakeDiamond() {
-            while (true) {
-                const fx = Math.floor(Math.random() * 20), fy = Math.floor(Math.random() * 20);
-                if (!snakeBody.some(s => s.x === fx && s.y === fy)) { snakeFood = { x: fx, y: fy }; break; }
-            }
         }
 
         function runSnakeLoop() {
             clearInterval(snakeTimer);
-            let speed = 155;
-            if (snakeRunPts >= 40) speed = 58;
-            else if (snakeRunPts >= 30) speed = 85;
-            else if (snakeRunPts >= 20) speed = 115;
-            else if (snakeRunPts >= 10) speed = 135;
-
+            const speed = snakeScore >= 40 ? 60 : snakeScore >= 30 ? 95 : 145;
             snakeTimer = setInterval(() => {
-                if (activeTab !== "games" || activeGame !== "snake") { clearInterval(snakeTimer); return; }
                 const head = { x: snakeBody[0].x + snakeDir.x, y: snakeBody[0].y + snakeDir.y };
                 if (head.x < 0 || head.x >= 20 || head.y < 0 || head.y >= 20 || snakeBody.some(s => s.x === head.x && s.y === head.y)) {
-                    clearInterval(snakeTimer);
-                    showToast(`💥 Игра окончена! Собрано за заезд: ${snakeRunPts} 💎`);
-                    return;
+                    clearInterval(snakeTimer); showToast(`🐍 Врезались! Собрано алмазиков: ${snakeScore}`); return;
                 }
                 snakeBody.unshift(head);
-                if (head.x === snakeFood.x && head.y === snakeFood.y) {
-                    snakeRunPts++;
+                if (head.x === snakeGem.x && head.y === snakeGem.y) {
+                    snakeScore++;
                     const u = cloudState.users[currentSession.uid];
                     u.snakePoints = (u.snakePoints || 0) + 1;
-                    if (snakeRunPts === 50) {
-                        if (payFromGov(u, 50, "Супер-приз Змейки за 50 алмазиков")) showToast("🏆 НЕВЕРОЯТНО! +50$ за 50 алмазиков!");
-                    }
-                    placeSnakeDiamond();
-                    updateSnakeHeader(u);
-                    runSnakeLoop();
-                } else {
-                    snakeBody.pop();
-                }
+                    if (snakeScore === 50) { payFromGov(u, 50, "Супер-приз 50 алмазиков в Змейке"); showToast("💎🏆 НЕВЕРОЯТНО! 50 алмазиков — приз +50$!"); }
+                    snakeGem = { x: Math.floor(Math.random() * 20), y: Math.floor(Math.random() * 20) };
+                    if (snakeScore === 30 || snakeScore === 40) runSnakeLoop();
+                    updateSnakeScaleUI(u);
+                } else { snakeBody.pop(); }
                 drawSnakeCanvas();
             }, speed);
         }
@@ -1068,321 +1104,131 @@
             const cv = document.getElementById("snake-cv");
             if (!cv) return;
             const ctx = cv.getContext("2d");
-            ctx.fillStyle = "#0f172a";
-            ctx.fillRect(0, 0, 300, 300);
-            ctx.strokeStyle = "#1e293b";
-            for (let i = 0; i <= 20; i++) {
-                ctx.beginPath(); ctx.moveTo(i * 15, 0); ctx.lineTo(i * 15, 300); ctx.stroke();
-                ctx.beginPath(); ctx.moveTo(0, i * 15); ctx.lineTo(300, i * 15); ctx.stroke();
-            }
-            ctx.font = "13px sans-serif";
-            ctx.fillText("💎", snakeFood.x * 15 + 1, snakeFood.y * 15 + 12);
-            snakeBody.forEach((s, idx) => {
-                ctx.fillStyle = idx === 0 ? "#38bdf8" : "#10b981";
-                ctx.fillRect(s.x * 15 + 1, s.y * 15 + 1, 13, 13);
-            });
+            ctx.fillStyle = "#0f172a"; ctx.fillRect(0, 0, 300, 300);
+            ctx.fillStyle = "#38bdf8"; ctx.font = "14px sans-serif";
+            ctx.fillText("💎", snakeGem.x * 15 + 1, snakeGem.y * 15 + 13);
+            snakeBody.forEach((p, idx) => { ctx.fillStyle = idx === 0 ? "#34d399" : "#10b981"; ctx.fillRect(p.x * 15 + 1, p.y * 15 + 1, 13, 13); });
         }
 
-        function updateSnakeHeader(u) {
-            const pts = u.snakePoints || 0;
-            const readyUsd = Math.floor(pts / 20);
-            const rem = pts % 20;
-            const sc = document.getElementById("snake-scale-wrap");
-            if (sc) {
-                let cells = "";
-                for (let i = 0; i < 20; i++) cells += `<div class="snake-cell ${i < rem ? 'filled' : ''}"></div>`;
-                sc.innerHTML = `<div style="font-size:12px;font-weight:800;">Шкала: ${rem} / 20 💎 • Готово к выводу: <b>${readyUsd}$</b> (Заезд: ${snakeRunPts} 💎)</div><div class="snake-scale">${cells}</div>`;
-            }
+        function updateSnakeScaleUI(u) {
+            const pts = u.snakePoints || 0, rem = pts % 20, dollars = Math.floor(pts / 20);
+            const sc = document.getElementById("snake-scale-box");
+            if (sc) sc.innerHTML = Array.from({ length: 20 }, (_, i) => `<div class="snake-cell ${i < rem ? 'filled' : ''}"></div>`).join("");
+            const info = document.getElementById("snake-pts-info");
+            if (info) info.innerHTML = `Шкала: <b>${rem}/20</b> • Готово в Банк: <b>${dollars}$</b>`;
         }
 
-        function withdrawSnakeMoney() {
+        function convertSnakeToBank() {
             const u = cloudState.users[currentSession.uid];
-            const pts = u.snakePoints || 0;
-            const usd = Math.floor(pts / 20);
-            if (usd < 1) return showToast(`Нужно 20 💎 для 1$ (сейчас ${pts} 💎)`);
-            if (!payFromGov(u, usd, `Конвертация ${usd * 20} алмазиков из Змейки`)) return;
-            u.snakePoints = pts % 20;
-            saveCloudData();
-            showToast(`💸 Переведено ${usd}$ в Банк!`);
+            const dollars = Math.floor((u.snakePoints || 0) / 20);
+            if (dollars < 1) return showToast(`Нужно минимум 20 алмазиков (сейчас ${u.snakePoints || 0})`);
+            if (!payFromGov(u, dollars, `Обмен ${dollars * 20} алмазиков из Змейки`)) return;
+            u.snakePoints = (u.snakePoints || 0) % 20;
+            saveCloudData(); showToast(`💸 Переведено ${dollars}$ в Банк!`);
         }
 
-        // ТЕТРИС (классический без сохранений)
-        let tetTimer = null, tetGrid = [], tetCur = null, tetScore = 0, tetLines = 0;
-        const TET_SHAPES = [[[1,1,1,1]], [[1,1],[1,1]], [[0,1,0],[1,1,1]], [[1,0,0],[1,1,1]], [[0,0,1],[1,1,1]], [[1,1,0],[0,1,1]], [[0,1,1],[1,1,0]]];
-        const TET_COLS = ["#38bdf8", "#fbbf24", "#a855f7", "#3b82f6", "#f97316", "#10b981", "#ff3b6b"];
-
-        function startTetris() {
-            clearInterval(tetTimer);
-            tetGrid = Array.from({ length: 20 }, () => Array(10).fill(0));
-            tetScore = 0; tetLines = 0;
-            spawnTetPiece();
-            tetTimer = setInterval(() => {
-                if (activeTab !== "games" || activeGame !== "tetris") { clearInterval(tetTimer); return; }
-                moveTet(0, 1);
-            }, 520);
-        }
-
-        function spawnTetPiece() {
-            const idx = Math.floor(Math.random() * TET_SHAPES.length);
-            tetCur = { shape: TET_SHAPES[idx], color: TET_COLS[idx], x: 3, y: 0 };
-            if (tetCollide(tetCur.x, tetCur.y, tetCur.shape)) {
-                clearInterval(tetTimer);
-                showToast(`🧱 Тетрис окончен! Линий: ${tetLines}`);
-            }
-            drawTetris();
-        }
-
-        function tetCollide(nx, ny, sh) {
-            for (let r = 0; r < sh.length; r++) {
-                for (let c = 0; c < sh[r].length; c++) {
-                    if (!sh[r][c]) continue;
-                    const gx = nx + c, gy = ny + r;
-                    if (gx < 0 || gx >= 10 || gy >= 20 || (gy >= 0 && tetGrid[gy][gx])) return true;
-                }
-            }
-            return false;
-        }
-
-        function moveTet(dx, dy) {
-            if (!tetCur) return;
-            if (!tetCollide(tetCur.x + dx, tetCur.y + dy, tetCur.shape)) {
-                tetCur.x += dx; tetCur.y += dy;
-            } else if (dy === 1) {
-                tetCur.shape.forEach((row, r) => row.forEach((v, c) => {
-                    if (v && tetCur.y + r >= 0) tetGrid[tetCur.y + r][tetCur.x + c] = tetCur.color;
-                }));
-                let cleared = 0;
-                for (let r = 19; r >= 0; r--) {
-                    if (tetGrid[r].every(cell => cell !== 0)) {
-                        tetGrid.splice(r, 1);
-                        tetGrid.unshift(Array(10).fill(0));
-                        cleared++; r++;
-                    }
-                }
-                if (cleared > 0) {
-                    const prev5 = Math.floor(tetLines / 5);
-                    tetLines += cleared;
-                    tetScore += cleared * 100;
-                    const now5 = Math.floor(tetLines / 5);
-                    if (now5 > prev5) {
-                        const u = cloudState.users[currentSession.uid];
-                        if (payFromGov(u, now5 - prev5, `Награда Тетрис (${tetLines} линий)`)) {
-                            saveCloudData();
-                            showToast(`🧱 +${now5 - prev5}$ в Банк за линии!`);
-                        }
-                    }
-                }
-                spawnTetPiece();
-            }
-            drawTetris();
-        }
-
-        function rotateTet() {
-            if (!tetCur) return;
-            const rot = tetCur.shape[0].map((_, i) => tetCur.shape.map(row => row[i]).reverse());
-            if (!tetCollide(tetCur.x, tetCur.y, rot)) { tetCur.shape = rot; drawTetris(); }
-        }
-
-        function drawTetris() {
-            const cv = document.getElementById("tet-cv");
-            if (!cv) return;
-            const ctx = cv.getContext("2d");
-            ctx.fillStyle = "#0f172a"; ctx.fillRect(0, 0, 200, 400);
-            for (let r = 0; r < 20; r++) for (let c = 0; c < 10; c++) {
-                if (tetGrid[r][c]) { ctx.fillStyle = tetGrid[r][c]; ctx.fillRect(c * 20 + 1, r * 20 + 1, 18, 18); }
-            }
-            if (tetCur) {
-                ctx.fillStyle = tetCur.color;
-                tetCur.shape.forEach((row, r) => row.forEach((v, c) => {
-                    if (v) ctx.fillRect((tetCur.x + c) * 20 + 1, (tetCur.y + r) * 20 + 1, 18, 18);
-                }));
-            }
-            const info = document.getElementById("tet-info");
-            if (info) info.innerHTML = `Линий: <b>${tetLines}</b> • Очки: <b>${tetScore}</b> (каждые 5 линий = +1$)`;
-        }
-
-
-
-
-
-
-
-
-        // 3 СЛОТА СОХРАНЕНИЯ ДЛЯ 2048 И ПЯТНАШЕК
-        function getGameSlots(gameKey) {
-            const uid = currentSession?.uid || "guest";
-            return JSON.parse(localStorage.getItem(`slots_${gameKey}_${uid}`) || "[]");
-        }
-        function saveGameToSlot(gameKey, stateObj, label) {
-            const uid = currentSession?.uid || "guest";
-            let slots = getGameSlots(gameKey);
-            const entry = { label, time: nowTimeStr(), state: stateObj };
-            if (slots.length < 3) {
-                slots.push(entry);
-                localStorage.setItem(`slots_${gameKey}_${uid}`, JSON.stringify(slots));
-                showToast(`💾 Сохранено в Слот ${slots.length}!`);
-                refreshUI(true);
-            } else {
-                openModal(`<h3>💾 Все 3 слота заняты</h3>
-                    <div class="sub-card">Выберите, какое сохранение перезаписать:</div>
-                    ${slots.map((s, idx) => `<button class="role-btn btn-gold" style="width:100%;margin-bottom:6px;" onclick="overwriteGameSlot('${gameKey}',${idx})">Заменить Слот ${idx+1}: ${escHtml(s.label)} (${s.time})</button>`).join("")}
-                    <button class="role-btn btn-gray" style="width:100%;" onclick="closeModal()">Отмена</button>`);
-                window._pendingSlotEntry = entry;
-            }
-        }
-        function overwriteGameSlot(gameKey, idx) {
-            const uid = currentSession?.uid || "guest";
-            let slots = getGameSlots(gameKey);
-            if (window._pendingSlotEntry) slots[idx] = window._pendingSlotEntry;
-            localStorage.setItem(`slots_${gameKey}_${uid}`, JSON.stringify(slots));
-            closeModal(); showToast(`💾 Слот ${idx + 1} перезаписан!`); refreshUI(true);
-        }
-
-        // ИГРА 2048 (до 131 072)
-        let board2048 = Array(16).fill(0), score2048 = 0, claimed2048 = {};
-        function init2048(loaded) {
-            if (loaded) { board2048 = [...loaded.board]; score2048 = loaded.score || 0; claimed2048 = loaded.claimed || {}; }
-            else { board2048 = Array(16).fill(0); score2048 = 0; claimed2048 = {}; addTile2048(); addTile2048(); }
+        let grid2048 = Array(16).fill(0), score2048 = 0, claimed2048 = {};
+        function init2048(reset = true) {
+            if (reset) { grid2048 = Array(16).fill(0); score2048 = 0; claimed2048 = {}; addTile2048(); addTile2048(); }
             refreshUI(true);
         }
         function addTile2048() {
-            const empty = board2048.map((v, i) => v === 0 ? i : -1).filter(i => i >= 0);
-            if (empty.length) board2048[empty[Math.floor(Math.random() * empty.length)]] = Math.random() < 0.9 ? 2 : 4;
+            const empty = grid2048.map((v, i) => v === 0 ? i : -1).filter(i => i !== -1);
+            if (empty.length) grid2048[empty[Math.floor(Math.random() * empty.length)]] = Math.random() < 0.9 ? 2 : 4;
         }
         function move2048(dir) {
+            const u = cloudState.users[currentSession.uid];
             let moved = false;
-            const slide = arr => {
-                let f = arr.filter(v => v);
-                for (let i = 0; i < f.length - 1; i++) {
-                    if (f[i] === f[i + 1]) { f[i] *= 2; score2048 += f[i]; f.splice(i + 1, 1); }
-                }
-                while (f.length < 4) f.push(0);
-                return f;
-            };
-            for (let i = 0; i < 4; i++) {
-                let line = [];
-                for (let j = 0; j < 4; j++) {
-                    const idx = dir === "left" ? i * 4 + j : dir === "right" ? i * 4 + (3 - j) : dir === "up" ? j * 4 + i : (3 - j) * 4 + i;
-                    line.push(board2048[idx]);
-                }
-                const res = slide(line);
-                for (let j = 0; j < 4; j++) {
-                    const idx = dir === "left" ? i * 4 + j : dir === "right" ? i * 4 + (3 - j) : dir === "up" ? j * 4 + i : (3 - j) * 4 + i;
-                    if (board2048[idx] !== res[j]) moved = true;
-                    board2048[idx] = res[j];
-                }
+            const getLine = r => Array.from({ length: 4 }, (_, c) => dir === 'L' ? grid2048[r*4+c] : dir === 'R' ? grid2048[r*4+3-c] : dir === 'U' ? grid2048[c*4+r] : grid2048[(3-c)*4+r]);
+            const setLine = (r, arr) => arr.forEach((v, c) => {
+                const idx = dir === 'L' ? r*4+c : dir === 'R' ? r*4+3-c : dir === 'U' ? c*4+r : (3-c)*4+r;
+                if (grid2048[idx] !== v) moved = true;
+                grid2048[idx] = v;
+            });
+            for (let r = 0; r < 4; r++) {
+                let arr = getLine(r).filter(v => v);
+                for (let i = 0; i < arr.length - 1; i++) { if (arr[i] === arr[i+1]) { arr[i] *= 2; score2048 += arr[i]; arr.splice(i+1, 1); } }
+                while (arr.length < 4) arr.push(0);
+                setLine(r, arr);
             }
             if (moved) {
                 addTile2048();
-                const maxTile = Math.max(...board2048);
-                const u = cloudState.users[currentSession.uid];
-                if (maxTile > (u.best2048 || 0)) { u.best2048 = maxTile; saveCloudData(); }
-                const prizes = { 2048: 2, 4096: 5, 8192: 12, 16384: 25, 32768: 45, 65536: 90, 131072: 150 };
-                if (prizes[maxTile] && !claimed2048[maxTile]) {
+                const maxTile = Math.max(...grid2048);
+                if (maxTile > (u.best2048 || 0)) u.best2048 = maxTile;
+                const rewards = { 2048: 2, 4096: 5, 8192: 12, 16384: 25, 32768: 45, 65536: 90, 131072: 150 };
+                if (rewards[maxTile] && !claimed2048[maxTile]) {
                     claimed2048[maxTile] = true;
-                    if (payFromGov(u, prizes[maxTile], `2048: плитка ${maxTile}`)) {
-                        saveCloudData();
-                        showToast(`🔢 Плитка ${maxTile}! Награда +${prizes[maxTile]}$ в Банк!`);
-                    }
+                    if (payFromGov(u, rewards[maxTile], `Плитка ${maxTile} в 2048`)) showToast(`🎉 Плитка ${maxTile}! Награда +${rewards[maxTile]}$!`);
+                    saveCloudData();
                 }
                 refreshUI(true);
             }
         }
 
-        // ИГРА ПЯТНАШКИ (3 сложности)
-        let puzSize = 4, puzTiles = [], puzMoves = 0;
-        function initPuzzle(size = 4, loaded = null) {
-            if (loaded) { puzSize = loaded.size; puzTiles = [...loaded.tiles]; puzMoves = loaded.moves || 0; refreshUI(true); return; }
-            puzSize = size; puzMoves = 0;
-            const total = size * size;
-            puzTiles = Array.from({ length: total }, (_, i) => (i + 1) % total);
-            const shuffles = size === 3 ? 40 : size === 4 ? 130 : 280;
-            for (let s = 0; s < shuffles; s++) {
-                const z = puzTiles.indexOf(0), zr = Math.floor(z / size), zc = z % size;
-                const nbrs = [];
-                if (zr > 0) nbrs.push(z - size);
-                if (zr < size - 1) nbrs.push(z + size);
-                if (zc > 0) nbrs.push(z - 1);
-                if (zc < size - 1) nbrs.push(z + 1);
-                const pick = nbrs[Math.floor(Math.random() * nbrs.length)];
-                [puzTiles[z], puzTiles[pick]] = [puzTiles[pick], puzTiles[z]];
+        function saveSlotGame(gameKey) {
+            const key = "portal_slots_" + gameKey + "_" + currentSession.uid;
+            const slots = JSON.parse(localStorage.getItem(key) || "null") || new Array(null, null, null);
+            const payload = gameKey === "2048" ? { grid: grid2048, score: score2048, time: nowTimeStr() } : { board: puzBoard, size: puzSize, moves: puzMoves, time: nowTimeStr() };
+            const freeIdx = slots.findIndex(s => !s);
+            if (freeIdx !== -1) { slots[freeIdx] = payload; localStorage.setItem(key, JSON.stringify(slots)); return showToast(`💾 Сохранено в Слот ${freeIdx + 1}!`); }
+            openModal(`<h3>💾 Все 3 слота заняты</h3><p>Выберите слот для перезаписи:</p>
+                ${slots.map((s, i) => `<button class="role-btn btn-gold" style="width:100%;margin-bottom:6px;" onclick="overwriteSlot('${gameKey}',${i})">Перезаписать Слот ${i+1} (${s.time})</button>`).join("")}
+                <button class="role-btn btn-gray" style="width:100%;" onclick="closeModal()">Отмена</button>`);
+        }
+        function overwriteSlot(gameKey, idx) {
+            const key = "portal_slots_" + gameKey + "_" + currentSession.uid;
+            const slots = JSON.parse(localStorage.getItem(key) || "null") || new Array(null, null, null);
+            slots[idx] = gameKey === "2048" ? { grid: grid2048, score: score2048, time: nowTimeStr() } : { board: puzBoard, size: puzSize, moves: puzMoves, time: nowTimeStr() };
+            localStorage.setItem(key, JSON.stringify(slots)); closeModal(); showToast(`💾 Слот ${idx + 1} перезаписан!`);
+        }
+        function loadSlotGame(gameKey, idx) {
+            const key = "portal_slots_" + gameKey + "_" + currentSession.uid;
+            const slots = JSON.parse(localStorage.getItem(key) || "null") || new Array(null, null, null);
+            if (!slots[idx]) return showToast("Слот пуст!");
+            if (gameKey === "2048") { grid2048 = slots[idx].grid; score2048 = slots[idx].score; }
+            else { puzBoard = slots[idx].board; puzSize = slots[idx].size; puzMoves = slots[idx].moves; }
+            refreshUI(true); showToast(`▶️ Загружен Слот ${idx + 1}`);
+        }
+
+        let puzSize = 4, puzBoard = new Array(), puzMoves = 0;
+        function initPuzzle(sz = 4) {
+            puzSize = sz; puzMoves = 0;
+            puzBoard = Array.from({ length: sz * sz }, (_, i) => (i + 1) % (sz * sz));
+            let empty = sz * sz - 1;
+            const steps = sz === 3 ? 40 : sz === 4 ? 130 : 300;
+            for (let s = 0; s < steps; s++) {
+                const r = Math.floor(empty / sz), c = empty % sz, nbs = new Array();
+                if (r > 0) nbs.push(empty - sz); if (r < sz - 1) nbs.push(empty + sz);
+                if (c > 0) nbs.push(empty - 1); if (c < sz - 1) nbs.push(empty + 1);
+                const pick = nbs[Math.floor(Math.random() * nbs.length)];
+                const tmp = puzBoard[empty]; puzBoard[empty] = puzBoard[pick]; puzBoard[pick] = tmp;
+                empty = pick;
             }
             refreshUI(true);
         }
-        function clickPuzzleTile(idx) {
-            const z = puzTiles.indexOf(0), zr = Math.floor(z / puzSize), zc = z % puzSize;
-            const r = Math.floor(idx / puzSize), c = idx % puzSize;
-            if (Math.abs(zr - r) + Math.abs(zc - c) === 1) {
-                [puzTiles[z], puzTiles[idx]] = [puzTiles[idx], puzTiles[z]];
-                puzMoves++;
-                const won = puzTiles.every((v, i) => v === (i + 1) % (puzSize * puzSize));
-                if (won) {
-                    const reward = puzSize === 3 ? 1 : puzSize === 4 ? 4 : 12;
-                    const u = cloudState.users[currentSession.uid];
-                    if (payFromGov(u, reward, `Победа в Пятнашках ${puzSize}x${puzSize}`)) saveCloudData();
-                    showToast(`🧩 Пятнашки собраны за ${puzMoves} ходов! +${reward}$ в Банк!`);
-                }
-                refreshUI(true);
-            }
-        }
-
-        // ХАРДКОР-ЛАБИРИНТ (150 уровней + туман войны + премии 50/80/150)
-        let mazeGrid = [], mazeDim = 15, mazePlayer = { x: 1, y: 1 }, mazeExit = { x: 13, y: 13 }, mazeVisited = new Set();
-        function buildMazeLevel(lvl) {
-            mazeDim = lvl <= 10 ? 15 : lvl <= 40 ? 23 : lvl <= 80 ? 33 : lvl <= 120 ? 43 : 53;
-            if (mazeDim % 2 === 0) mazeDim++;
-            mazeGrid = Array.from({ length: mazeDim }, () => Array(mazeDim).fill(1));
-            const carve = (cx, cy) => {
-                mazeGrid[cy][cx] = 0;
-                const dirs = [[0,-2],[2,0],[0,2],[-2,0]].sort(() => Math.random() - 0.5);
-                for (const [dx, dy] of dirs) {
-                    const nx = cx + dx, ny = cy + dy;
-                    if (nx > 0 && nx < mazeDim - 1 && ny > 0 && ny < mazeDim - 1 && mazeGrid[ny][nx] === 1) {
-                        mazeGrid[cy + dy / 2][cx + dx / 2] = 0;
-                        carve(nx, ny);
-                    }
-                }
-            };
-            carve(1, 1);
-            mazePlayer = { x: 1, y: 1 };
-            mazeExit = { x: mazeDim - 2, y: mazeDim - 2 };
-            mazeGrid[mazeExit.y][mazeExit.x] = 0;
-            mazeVisited = new Set(["1,1"]);
-        }
-        function moveMaze(dx, dy) {
-            const nx = mazePlayer.x + dx, ny = mazePlayer.y + dy;
-            if (nx < 0 || nx >= mazeDim || ny < 0 || ny >= mazeDim || mazeGrid[ny][nx] === 1) return;
-            mazePlayer = { x: nx, y: ny };
-            mazeVisited.add(`${nx},${ny}`);
-            if (nx === mazeExit.x && ny === mazeExit.y) {
+        function clickPuzzleCell(idx) {
+            const empty = puzBoard.indexOf(0);
+            const r1 = Math.floor(idx / puzSize), c1 = idx % puzSize, r2 = Math.floor(empty / puzSize), c2 = empty % puzSize;
+            if (Math.abs(r1 - r2) + Math.abs(c1 - c2) !== 1) return;
+            const tmp = puzBoard[empty]; puzBoard[empty] = puzBoard[idx]; puzBoard[idx] = tmp;
+            puzMoves++;
+            if (puzBoard.every((v, i) => v === (i + 1) % (puzSize * puzSize))) {
                 const u = cloudState.users[currentSession.uid];
-                const cur = u.mazeLevel || 1;
-                u.mazeLevel = Math.min(151, cur + 1);
-                let bonus = 0;
-                if (cur === 50) bonus = 50;
-                else if (cur === 100) bonus = 80;
-                else if (cur === 150) bonus = 150;
-                if (bonus > 0) payFromGov(u, bonus, `Лабиринт: прохождение уровня ${cur}`);
+                const prize = puzSize === 3 ? 1 : puzSize === 4 ? 4 : 12;
+                if (payFromGov(u, prize, `Сборка Пятнашек ${puzSize}x${puzSize}`)) showToast(`🧩 Победа за ${puzMoves} ходов! +${prize}$!`);
                 saveCloudData();
-                showToast(bonus > 0 ? `🏆 Уровень ${cur} пройден! Премия +${bonus}$ из казны!` : `🧭 Уровень ${cur} пройден!`);
-                buildMazeLevel(u.mazeLevel);
             }
             refreshUI(true);
         }
-
-
-
-
-
-
 
         let tttSize = 3, tttDiff = "med", tttBoard = Array(9).fill(""), tttTurn = "X";
         function initTTT(sz = 3) { tttSize = sz; tttBoard = Array(sz * sz).fill(""); tttTurn = "X"; refreshUI(true); }
         function checkTTTWin(b, sz, sym) {
             const need = sz === 3 ? 3 : sz === 5 ? 4 : 5;
+            const dirs = new Array(new Array(0, 1), new Array(1, 0), new Array(1, 1), new Array(1, -1));
             for (let r = 0; r < sz; r++) for (let c = 0; c < sz; c++) {
-                const dirs = [[0,1],[1,0],[1,1],[1,-1]];
-                for (const [dr, dc] of dirs) {
+                for (let d = 0; d < dirs.length; d++) {
+                    const dr = dirs[d][0], dc = dirs[d][1];
                     let cnt = 0;
                     for (let k = 0; k < need; k++) {
                         const nr = r + dr * k, nc = c + dc * k;
@@ -1402,9 +1248,9 @@
             const empty = tttBoard.map((v, i) => v === "" ? i : -1).filter(i => i !== -1);
             let pick = empty[Math.floor(Math.random() * empty.length)];
             if (tttDiff !== "easy") {
-                for (const e of empty) { const cp = [...tttBoard]; cp[e] = "O"; if (checkTTTWin(cp, tttSize, "O")) { pick = e; break; } }
+                for (const e of empty) { const cp = tttBoard.slice(); cp[e] = "O"; if (checkTTTWin(cp, tttSize, "O")) { pick = e; break; } }
                 if (tttDiff === "hard") {
-                    for (const e of empty) { const cp = [...tttBoard]; cp[e] = "X"; if (checkTTTWin(cp, tttSize, "X")) { pick = e; break; } }
+                    for (const e of empty) { const cp = tttBoard.slice(); cp[e] = "X"; if (checkTTTWin(cp, tttSize, "X")) { pick = e; break; } }
                 }
             }
             tttBoard[pick] = "O";
@@ -1447,13 +1293,6 @@
             closeModal(); saveCloudData(); showToast("⚔️ Вызов отправлен!");
         }
 
-
-
-
-
-
-
-
         function respondDuelInvite(duelId, accept) {
             const u = cloudState.users[currentSession.uid];
             const dl = cloudState.duels.find(d => d.id === duelId && d.status === "pending");
@@ -1492,20 +1331,20 @@
             }
         }
 
-        let mazeGrid = [], mazeSz = 15, mazePos = { x: 1, y: 1 }, mazeEnd = { x: 13, y: 13 }, mazeSeen = {};
+        let mazeGrid = new Array(), mazeSz = 15, mazePos = { x: 1, y: 1 }, mazeEnd = { x: 13, y: 13 }, mazeSeen = {};
         function buildMazeLevel(lvl) {
             mazeSz = lvl <= 10 ? 15 : lvl <= 40 ? 23 : lvl <= 80 ? 33 : lvl <= 120 ? 43 : 53;
             mazeGrid = Array.from({ length: mazeSz }, () => Array(mazeSz).fill(1));
-            const stack = [[1, 1]]; mazeGrid[1][1] = 0;
+            const stack = new Array(new Array(1, 1)); mazeGrid[1][1] = 0;
             while (stack.length) {
-                const [cx, cy] = stack[stack.length - 1];
-                const dirs = [[0,-2],[2,0],[0,2],[-2,0]].sort(() => Math.random() - 0.5);
+                const cur = stack[stack.length - 1], cx = cur[0], cy = cur[1];
+                const dirs = new Array(new Array(0, -2), new Array(2, 0), new Array(0, 2), new Array(-2, 0)).sort(() => Math.random() - 0.5);
                 let carved = false;
-                for (const [dx, dy] of dirs) {
-                    const nx = cx + dx, ny = cy + dy;
+                for (let i = 0; i < dirs.length; i++) {
+                    const dx = dirs[i][0], dy = dirs[i][1], nx = cx + dx, ny = cy + dy;
                     if (nx > 0 && nx < mazeSz - 1 && ny > 0 && ny < mazeSz - 1 && mazeGrid[ny][nx] === 1) {
-                        mazeGrid[cy + dy/2][cx + dx/2] = 0; mazeGrid[ny][nx] = 0;
-                        stack.push([nx, ny]); carved = true; break;
+                        mazeGrid[cy + dy / 2][cx + dx / 2] = 0; mazeGrid[ny][nx] = 0;
+                        stack.push(new Array(nx, ny)); carved = true; break;
                     }
                 }
                 if (!carved) stack.pop();
@@ -1532,10 +1371,7 @@
             refreshUI(true);
         }
 
-
-
-
-
+        function h(str) { return str.replace(/\[/g, "<").replace(/\]/g, ">"); }
 
         let pcState = null, pcLoop = null, pcDiff = "med";
         function startPortalCraft(diff = "med") {
@@ -1544,10 +1380,10 @@
             pcState = {
                 timeLeft: 300, goldA: 150, woodA: 100, goldB: 150, woodB: 100,
                 castleA: 1000, castleB: 1000, camX: 0, targetX: 500, targetY: 145,
-                rocks: [{ x: 245, y: 40, w: 34, h: 75 }, { x: 245, y: 175, w: 34, h: 75 }],
-                trees: [{ x: 45, y: 35, hp: 3, reg: 0 }, { x: 75, y: 230, hp: 3, reg: 0 }, { x: 470, y: 35, hp: 3, reg: 0 }, { x: 440, y: 230, hp: 3, reg: 0 }],
-                buildings: [],
-                units: [
+                rocks: new Array({ x: 245, y: 40, w: 34, h: 75 }, { x: 245, y: 175, w: 34, h: 75 }),
+                trees: new Array({ x: 45, y: 35, hp: 3, reg: 0 }, { x: 75, y: 230, hp: 3, reg: 0 }, { x: 470, y: 35, hp: 3, reg: 0 }, { x: 440, y: 230, hp: 3, reg: 0 }),
+                buildings: new Array(),
+                units: new Array(
                     { id: 1, side: "A", type: "peasant", hp: 250, maxHp: 250, x: 70, y: 110, dmg: 6, cd: 0, inFort: null },
                     { id: 2, side: "A", type: "peasant", hp: 250, maxHp: 250, x: 70, y: 150, dmg: 6, cd: 0, inFort: null },
                     { id: 3, side: "A", type: "peasant", hp: 250, maxHp: 250, x: 70, y: 190, dmg: 6, cd: 0, inFort: null },
@@ -1560,7 +1396,7 @@
                     { id: 10, side: "B", type: "footman", hp: 100, maxHp: 100, x: 430, y: 120, dmg: 22, cd: 0, inFort: null },
                     { id: 11, side: "B", type: "footman", hp: 100, maxHp: 100, x: 430, y: 170, dmg: 22, cd: 0, inFort: null },
                     { id: 12, side: "B", type: "archer", hp: 75, maxHp: 75, x: 445, y: 145, dmg: 16, cd: 0, inFort: null }
-                ]
+                )
             };
             pcLoop = setInterval(tickPortalCraft, 250);
             refreshUI(true);
@@ -1604,7 +1440,7 @@
             const aiRate = pcDiff === "easy" ? 0.015 : pcDiff === "med" ? 0.045 : 0.09;
             if (Math.random() < aiRate && pcState.goldB >= 40) {
                 pcState.goldB -= 40;
-                pcState.units.push({ id: Date.now() + Math.random(), side: "B", type: "footman", hp: 100, maxHp: 100, x: 470, y: 120 + Math.random()*50, dmg: 22, cd: 0, inFort: null });
+                pcState.units.push({ id: Date.now() + Math.random(), side: "B", type: "footman", hp: 100, maxHp: 100, x: 470, y: 120 + Math.random() * 50, dmg: 22, cd: 0, inFort: null });
             }
             const pA = pcState.units.filter(u => u.side === "A" && u.type === "peasant" && u.hp > 0).length;
             const pB = pcState.units.filter(u => u.side === "B" && u.type === "peasant" && u.hp > 0).length;
@@ -1616,15 +1452,10 @@
             if (pcState.timeLeft <= 0) { clearInterval(pcLoop); showToast("🤝 5 минут вышло — Ничья!"); activeGame = "menu"; return refreshUI(true); }
             drawPortalCraftCanvas();
         }
-
-
-
-
-
         function pcBuild(bType) {
             if (!pcState) return;
-            const costs = { wall:, barracks:, tower:, fort: [200, 140, 375, 20] };
-            const [g, w, hp, tm] = costs[bType];
+            const costs = { wall: new Array(60, 40, 450, 8), barracks: new Array(120, 80, 500, 15), tower: new Array(150, 100, 375, 18), fort: new Array(200, 140, 375, 20) };
+            const item = costs[bType], g = item[0], w = item[1], hp = item[2], tm = item[3];
             if (pcState.goldA < g || pcState.woodA < w) return showToast(`Нужно ${g} золота и ${w} досок!`);
             pcState.goldA -= g; pcState.woodA -= w;
             pcState.buildings.push({ id: "b_" + Date.now(), side: "A", bType, x: 165 + Math.random() * 35, y: 70 + Math.random() * 150, hp, maxHp: hp, buildLeft: tm });
@@ -1635,7 +1466,8 @@
             if (!pcState) return;
             const hasBar = pcState.buildings.some(b => b.side === "A" && b.bType === "barracks" && b.hp > 0 && b.buildLeft <= 0);
             if (!hasBar) return showToast("Сначала постройте Казарму и дождитесь конца стройки!");
-            const spec = { footman:, archer:, knight: [90, 45, 150, 32] }[uType];
+            const specs = { footman: new Array(40, 0, 100, 22), archer: new Array(55, 25, 75, 16), knight: new Array(90, 45, 150, 32) };
+            const spec = specs[uType];
             if (pcState.goldA < spec[0] || pcState.woodA < spec[1]) return showToast(`Нужно ${spec[0]} золота и ${spec[1]} досок!`);
             pcState.goldA -= spec[0]; pcState.woodA -= spec[1];
             pcState.units.push({ id: Date.now(), side: "A", type: uType, hp: spec[2], maxHp: spec[2], x: 150, y: 140, dmg: spec[3], cd: 0, inFort: null });
@@ -1647,10 +1479,7 @@
             const fort = pcState.buildings.find(b => b.side === "A" && b.bType === "fort" && b.hp > 0 && b.buildLeft <= 0);
             if (!fort) return showToast("Нет готовой Крепости!");
             const inside = pcState.units.filter(u => u.inFort === fort.id);
-            if (inside.length > 0) {
-                inside.forEach(u => { u.inFort = null; u.x = fort.x + 15; });
-                return showToast("🚪 Все юниты вышли из Крепости!");
-            }
+            if (inside.length > 0) { inside.forEach(u => { u.inFort = null; u.x = fort.x + 15; }); return showToast("🚪 Все юниты вышли из Крепости!"); }
             let cnt = 0;
             pcState.units.forEach(u => { if (u.side === "A" && u.hp > 0 && !u.inFort && cnt < 10) { u.inFort = fort.id; cnt++; } });
             showToast(`🏰 В Крепость укрылось ${cnt} юнитов!`);
@@ -1667,15 +1496,10 @@
             pcState.trees.forEach(t => { ctx.fillStyle = t.hp > 0 ? "#16a34a" : "#78350f"; ctx.fillRect(t.x, t.y, 18, 18); });
             ctx.fillStyle = "#2563eb"; ctx.fillRect(15, 110, 42, 65);
             ctx.fillStyle = "#dc2626"; ctx.fillRect(500, 110, 42, 65);
-            pcState.buildings.forEach(b => {
-                if (b.hp <= 0) return;
-                ctx.fillStyle = b.buildLeft > 0 ? "#eab308" : "#38bdf8";
-                ctx.fillRect(b.x - 12, b.y - 12, 24, 24);
-            });
+            pcState.buildings.forEach(b => { if (b.hp <= 0) return; ctx.fillStyle = b.buildLeft > 0 ? "#eab308" : "#38bdf8"; ctx.fillRect(b.x - 12, b.y - 12, 24, 24); });
             pcState.units.forEach(u => {
                 if (u.hp <= 0 || u.inFort) return;
-                ctx.fillStyle = u.side === "A" ? "#60a5fa" : "#f87171";
-                ctx.fillRect(u.x - 6, u.y - 6, 12, 12);
+                ctx.fillStyle = u.side === "A" ? "#60a5fa" : "#f87171"; ctx.fillRect(u.x - 6, u.y - 6, 12, 12);
                 ctx.fillStyle = "#10b981"; ctx.fillRect(u.x - 6, u.y - 10, 12 * (u.hp / u.maxHp), 2);
             });
             ctx.restore();
@@ -1691,90 +1515,82 @@
             const hitUnit = pcState.units.find(u => u.hp > 0 && !u.inFort && Math.hypot(u.x - x, u.y - y) < 18);
             if (hitUnit) {
                 const insp = document.getElementById("pc-inspect");
-                if (insp) insp.textContent = `🔍 ${hitUnit.side === 'A' ? 'Наш' : 'Враг'} (${hitUnit.type}): ❤️ ${hitUnit.hp}/${hitUnit.maxHp} HP`;
+                if (insp) insp.textContent = `🔍 ${hitUnit.side==='A'?'Наш':'Враг'} (${hitUnit.type}): ❤️ ${hitUnit.hp}/${hitUnit.maxHp} HP`;
             }
             pcState.targetX = x; pcState.targetY = y;
         }
-
-
-
-
-
-
         function renderGames(u) {
             if (activeGame === "menu") {
-                return `<div class="card">
-                    <div class="sec-head"><h3 class="sec-title">🎮 Игровой зал</h3><div><button class="role-btn btn-gray btn-sm" onclick="showSectionInfo('games')">ℹ️ Инфо</button> <button class="role-btn btn-blue btn-sm" onclick="activeTab='hub';refreshUI(true)">⬅️ Назад</button></div></div>
-                    <div class="cat-tabs">
-                        <button class="cat-tab ${activeGameTab==='classic'?'active':''}" onclick="activeGameTab='classic';refreshUI(true)">🎯 Классика</button>
-                        <button class="cat-tab ${activeGameTab==='strategy'?'active':''}" onclick="activeGameTab='strategy';refreshUI(true)">🔥 Стратегии (Portal Craft)</button>
-                    </div>
-                    ${activeGameTab === "classic" ? `<div class="grid-2">
-                        <button class="tile-btn tile-bank" onclick="activeGame='snake';refreshUI(true);setTimeout(startSnakeGame,100)"><div class="tile-icon">🐍</div><div class="tile-title">Змейка</div><div class="tile-sub">20 💎 = 1$ • Приз 50$</div></button>
-                        <button class="tile-btn tile-games" onclick="activeGame='2048';init2048(true)"><div class="tile-icon">🔢</div><div class="tile-title">2048 (до 131 072)</div><div class="tile-sub">Рекорд: ${u.best2048||0} • 3 слота</div></button>
-                        <button class="tile-btn tile-food" onclick="activeGame='puzzle';initPuzzle(4)"><div class="tile-icon">🧩</div><div class="tile-title">Пятнашки</div><div class="tile-sub">3×3 / 4×4 / 5×5 • 3 слота</div></button>
-                        <button class="tile-btn tile-casino" onclick="activeGame='ttt';initTTT(3)"><div class="tile-icon">⭕</div><div class="tile-title">Крестики-нолики</div><div class="tile-sub">Бот или дуэль по сети</div></button>
-                        <button class="tile-btn tile-role" style="grid-column:1/-1;" onclick="activeGame='maze';buildMazeLevel(${u.mazeLevel||1});refreshUI(true)"><div class="tile-icon">🧭</div><div class="tile-title">Хардкор-Лабиринт (Ур. ${u.mazeLevel||1}/150)</div><div class="tile-sub">Туман войны • Премии 50$/80$/150$</div></button>
-                    </div>` : `<div class="sub-card" style="text-align:center;">
-                        <div style="font-size:48px;">⚔️🏰</div>
-                        <h3>Portal Craft (Пиксельная стратегия)</h3>
-                        <p style="font-size:13px;color:var(--text-muted);">Золотой конвейер +10/сек, лес, 3 крестьянина (250 HP), казармы, башни и крепости на 10 юнитов.</p>
-                        <div style="display:flex;gap:6px;margin-bottom:8px;">
-                            <button class="role-btn btn-green btn-sm" style="flex:1;" onclick="activeGame='portal_craft';startPortalCraft('easy')">🟢 Лёгкий ИИ</button>
-                            <button class="role-btn btn-gold btn-sm" style="flex:1;" onclick="activeGame='portal_craft';startPortalCraft('med')">🟡 Средний ИИ</button>
-                            <button class="role-btn btn-coral btn-sm" style="flex:1;" onclick="activeGame='portal_craft';startPortalCraft('hard')">🔴 Сложный ИИ</button>
-                        </div>
-                        <button class="role-btn btn-blue" style="width:100%;" onclick="openDuelModal('pc')">⚔️ Вызвать игрока 1×1 (0$ или от 5$)</button>
-                    </div>`}
-                </div>`;
+                const classicBtns = h(`[div class="grid-2"]
+                    [button class="tile-btn tile-bank" onclick="activeGame='snake';refreshUI(true);setTimeout(startSnakeGame,100)"][div class="tile-icon"]🐍[/div][div class="tile-title"]Змейка[/div][div class="tile-sub"]20 💎 = 1$ • Приз 50$[/div][/button]
+                    [button class="tile-btn tile-games" onclick="activeGame='2048';init2048(true)"][div class="tile-icon"]🔢[/div][div class="tile-title"]2048 (до 131 072)[/div][div class="tile-sub"]Рекорд: ${u.best2048||0} • 3 слота[/div][/button]
+                    [button class="tile-btn tile-food" onclick="activeGame='puzzle';initPuzzle(4)"][div class="tile-icon"]🧩[/div][div class="tile-title"]Пятнашки[/div][div class="tile-sub"]3×3 / 4×4 / 5×5 • 3 слота[/div][/button]
+                    [button class="tile-btn tile-casino" onclick="activeGame='ttt';initTTT(3)"][div class="tile-icon"]⭕[/div][div class="tile-title"]Крестики-нолики[/div][div class="tile-sub"]Бот или дуэль по сети[/div][/button]
+                    [button class="tile-btn tile-role" style="grid-column:1/-1;" onclick="activeGame='maze';buildMazeLevel(${u.mazeLevel||1});refreshUI(true)"][div class="tile-icon"]🧭[/div][div class="tile-title"]Хардкор-Лабиринт (Ур. ${u.mazeLevel||1}/150)[/div][div class="tile-sub"]Туман войны • Премии 50$/80$/150$[/div][/button]
+                [/div]`);
+                const stratCard = h(`[div class="sub-card" style="text-align:center;"]
+                    [div style="font-size:48px;"]⚔️🏰[/div]
+                    [h3]Portal Craft (Пиксельная стратегия)[/h3]
+                    [p style="font-size:13px;color:var(--text-muted);"]Золотой конвейер +10/сек, лес, 3 крестьянина (250 HP), казармы, башни и крепости на 10 юнитов.[/p]
+                    [div style="display:flex;gap:6px;margin-bottom:8px;"]
+                        [button class="role-btn btn-green btn-sm" style="flex:1;" onclick="activeGame='portal_craft';startPortalCraft('easy')"]🟢 Лёгкий ИИ[/button]
+                        [button class="role-btn btn-gold btn-sm" style="flex:1;" onclick="activeGame='portal_craft';startPortalCraft('med')"]🟡 Средний ИИ[/button]
+                        [button class="role-btn btn-coral btn-sm" style="flex:1;" onclick="activeGame='portal_craft';startPortalCraft('hard')"]🔴 Сложный ИИ[/button]
+                    [/div]
+                    [button class="role-btn btn-blue" style="width:100%;" onclick="openDuelModal('pc')"]⚔️ Вызвать игрока 1×1 (0$ или от 5$)[/button]
+                [/div]`);
+                return h(`[div class="card"]
+                    [div class="sec-head"][h3 class="sec-title"]🎮 Игровой зал[/h3][div][button class="role-btn btn-gray btn-sm" onclick="showSectionInfo('games')"]ℹ️ Инфо[/button] [button class="role-btn btn-blue btn-sm" onclick="activeTab='hub';refreshUI(true)"]⬅️ Назад[/button][/div][/div]
+                    [div class="cat-tabs"]
+                        [button class="cat-tab ${activeGameTab==='classic'?'active':''}" onclick="activeGameTab='classic';refreshUI(true)"]🎯 Классика[/button]
+                        [button class="cat-tab ${activeGameTab==='strategy'?'active':''}" onclick="activeGameTab='strategy';refreshUI(true)"]🔥 Стратегии (Portal Craft)[/button]
+                    [/div]`) + (activeGameTab === "classic" ? classicBtns : stratCard) + h(`[/div]`);
             }
             if (activeGame === "snake") {
                 const pts = u.snakePoints || 0, rem = pts % 20, dollars = Math.floor(pts / 20);
-                return `<div class="card" style="text-align:center;">
-                    <div class="sec-head"><h3 class="sec-title">🐍 Змейка</h3><button class="role-btn btn-blue btn-sm" onclick="clearInterval(snakeTimer);activeGame='menu';refreshUI(true)">⬅️ К играм</button></div>
-                    <div id="snake-pts-info">Шкала: <b>${rem}/20</b> • Готово в Банк: <b>${dollars}$</b></div>
-                    <div id="snake-scale-wrap" class="snake-scale">${Array.from({length:20},(_,i)=>`<div class="snake-cell ${i<rem?'filled':''}"></div>`).join("")}</div>
-                    <button class="role-btn btn-green btn-sm" style="width:100%;margin-bottom:8px;" onclick="convertSnakeToBank()">💸 Перевести ${dollars}$ в Банк</button>
-                    <div style="position:relative;display:inline-block;"><canvas id="snake-cv" width="300" height="300" style="border-radius:14px;border:2px solid var(--accent);"></canvas><div id="snake-cd" style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:52px;font-weight:900;color:#fff;pointer-events:none;"></div></div>
-                    <div style="display:grid;grid-template-columns:repeat(3,64px);gap:6px;justify-content:center;margin-top:8px;">
-                        <div></div><button class="role-btn btn-gray" onclick="if(snakeDir.y!==1)snakeDir={x:0,y:-1}">⬆️</button><div></div>
-                        <button class="role-btn btn-gray" onclick="if(snakeDir.x!==1)snakeDir={x:-1,y:0}">⬅️</button><button class="role-btn btn-gold" onclick="startSnakeGame()">🔄</button><button class="role-btn btn-gray" onclick="if(snakeDir.x!==-1)snakeDir={x:1,y:0}">➡️</button>
-                        <div></div><button class="role-btn btn-gray" onclick="if(snakeDir.y!==-1)snakeDir={x:0,y:1}">⬇️</button><div></div>
-                    </div>
-                </div>`;
+                const cells = Array.from({ length: 20 }, (_, i) => h(`[div class="snake-cell ${i<rem?'filled':''}"][/div]`)).join("");
+                return h(`[div class="card" style="text-align:center;"]
+                    [div class="sec-head"][h3 class="sec-title"]🐍 Змейка[/h3][button class="role-btn btn-blue btn-sm" onclick="clearInterval(snakeTimer);activeGame='menu';refreshUI(true)"]⬅️ К играм[/button][/div]
+                    [div id="snake-pts-info"]Шкала: [b]${rem}/20[/b] • Готово в Банк: [b]${dollars}$[/b][/div]
+                    [div id="snake-scale-wrap" class="snake-scale"]`) + cells + h(`[/div]
+                    [button class="role-btn btn-green btn-sm" style="width:100%;margin-bottom:8px;" onclick="convertSnakeToBank()"]💸 Перевести ${dollars}$ в Банк[/button]
+                    [div style="position:relative;display:inline-block;"][canvas id="snake-cv" width="300" height="300" style="border-radius:14px;border:2px solid var(--accent);"][/canvas][div id="snake-cd" style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:52px;font-weight:900;color:#fff;pointer-events:none;"][/div][/div]
+                    [div style="display:grid;grid-template-columns:repeat(3,64px);gap:6px;justify-content:center;margin-top:8px;"]
+                        [div][/div][button class="role-btn btn-gray" onclick="if(snakeDir.y!==1)snakeDir={x:0,y:-1}"]⬆️[/button][div][/div]
+                        [button class="role-btn btn-gray" onclick="if(snakeDir.x!==1)snakeDir={x:-1,y:0}"]⬅️[/button][button class="role-btn btn-gold" onclick="startSnakeGame()"]🔄[/button][button class="role-btn btn-gray" onclick="if(snakeDir.x!==-1)snakeDir={x:1,y:0}"]➡️[/button]
+                        [div][/div][button class="role-btn btn-gray" onclick="if(snakeDir.y!==-1)snakeDir={x:0,y:1}"]⬇️[/button][div][/div]
+                    [/div]
+                [/div]`);
             }
-
-
-
-
-
-
             if (activeGame === "2048") {
-                return `<div class="card" style="text-align:center;">
-                    <div class="sec-head"><h3 class="sec-title">🔢 2048 (Рекорд: ${u.best2048||0})</h3><button class="role-btn btn-blue btn-sm" onclick="activeGame='menu';refreshUI(true)">⬅️ Выйти</button></div>
-                    <div style="display:flex;gap:5px;margin-bottom:8px;"><button class="role-btn btn-green btn-sm" style="flex:1;" onclick="saveSlotGame('2048')">💾 Сохранить</button><button class="role-btn btn-gray btn-sm" onclick="loadSlotGame('2048',0)">Слот 1</button><button class="role-btn btn-gray btn-sm" onclick="loadSlotGame('2048',1)">Слот 2</button><button class="role-btn btn-gray btn-sm" onclick="loadSlotGame('2048',2)">Слот 3</button></div>
-                    <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:6px;max-width:300px;margin:0 auto;">${grid2048.map(v=>`<div style="height:64px;border-radius:12px;background:var(--bg-sub);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;font-weight:900;font-size:${v>9999?14:18}px;">${v||""}</div>`).join("")}</div>
-                    <div style="display:grid;grid-template-columns:repeat(3,64px);gap:6px;justify-content:center;margin-top:10px;">
-                        <div></div><button class="role-btn btn-blue" onclick="move2048('U')">⬆️</button><div></div>
-                        <button class="role-btn btn-blue" onclick="move2048('L')">⬅️</button><button class="role-btn btn-gray" onclick="init2048(true)">🔄</button><button class="role-btn btn-blue" onclick="move2048('R')">➡️</button>
-                        <div></div><button class="role-btn btn-blue" onclick="move2048('D')">⬇️</button><div></div>
-                    </div>
-                </div>`;
+                const tiles = grid2048.map(v => h(`[div style="height:64px;border-radius:12px;background:var(--bg-sub);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;font-weight:900;font-size:${v>9999?14:18}px;"]${v||""}[/div]`)).join("");
+                return h(`[div class="card" style="text-align:center;"]
+                    [div class="sec-head"][h3 class="sec-title"]🔢 2048 (Рекорд: ${u.best2048||0})[/h3][button class="role-btn btn-blue btn-sm" onclick="activeGame='menu';refreshUI(true)"]⬅️ Выйти[/button][/div]
+                    [div style="display:flex;gap:5px;margin-bottom:8px;"][button class="role-btn btn-green btn-sm" style="flex:1;" onclick="saveSlotGame('2048')"]💾 Сохранить[/button][button class="role-btn btn-gray btn-sm" onclick="loadSlotGame('2048',0)"]Слот 1[/button][button class="role-btn btn-gray btn-sm" onclick="loadSlotGame('2048',1)"]Слот 2[/button][button class="role-btn btn-gray btn-sm" onclick="loadSlotGame('2048',2)"]Слот 3[/button][/div]
+                    [div style="display:grid;grid-template-columns:repeat(4,1fr);gap:6px;max-width:300px;margin:0 auto;"]`) + tiles + h(`[/div]
+                    [div style="display:grid;grid-template-columns:repeat(3,64px);gap:6px;justify-content:center;margin-top:10px;"]
+                        [div][/div][button class="role-btn btn-blue" onclick="move2048('U')"]⬆️[/button][div][/div]
+                        [button class="role-btn btn-blue" onclick="move2048('L')"]⬅️[/button][button class="role-btn btn-gray" onclick="init2048(true)"]🔄[/button][button class="role-btn btn-blue" onclick="move2048('R')"]➡️[/button]
+                        [div][/div][button class="role-btn btn-blue" onclick="move2048('D')"]⬇️[/button][div][/div]
+                    [/div]
+                [/div]`);
             }
             if (activeGame === "puzzle") {
-                return `<div class="card" style="text-align:center;">
-                    <div class="sec-head"><h3 class="sec-title">🧩 Пятнашки (${puzMoves} ход.)</h3><button class="role-btn btn-blue btn-sm" onclick="activeGame='menu';refreshUI(true)">⬅️ К играм</button></div>
-                    <div style="display:flex;gap:5px;margin-bottom:8px;"><button class="role-btn btn-green btn-sm" style="flex:1;" onclick="initPuzzle(3)">3×3 (1$)</button><button class="role-btn btn-gold btn-sm" style="flex:1;" onclick="initPuzzle(4)">4×4 (4$)</button><button class="role-btn btn-coral btn-sm" style="flex:1;" onclick="initPuzzle(5)">5×5 (12$)</button></div>
-                    <div style="display:flex;gap:5px;margin-bottom:8px;"><button class="role-btn btn-cyan btn-sm" style="flex:1;" onclick="saveSlotGame('puz')">💾 Сохранить</button><button class="role-btn btn-gray btn-sm" onclick="loadSlotGame('puz',0)">Слот 1</button><button class="role-btn btn-gray btn-sm" onclick="loadSlotGame('puz',1)">Слот 2</button><button class="role-btn btn-gray btn-sm" onclick="loadSlotGame('puz',2)">Слот 3</button></div>
-                    <div style="display:grid;grid-template-columns:repeat(${puzSize},1fr);gap:5px;max-width:300px;margin:0 auto;">${puzBoard.map((v,i)=>`<button class="role-btn ${v?'btn-blue':'btn-gray'}" style="height:54px;padding:0;" onclick="clickPuzzleCell(${i})">${v||""}</button>`).join("")}</div>
-                </div>`;
+                const cells = puzBoard.map((v, i) => h(`[button class="role-btn ${v?'btn-blue':'btn-gray'}" style="height:54px;padding:0;" onclick="clickPuzzleCell(${i})"]${v||""}[/button]`)).join("");
+                return h(`[div class="card" style="text-align:center;"]
+                    [div class="sec-head"][h3 class="sec-title"]🧩 Пятнашки (${puzMoves} ход.)[/h3][button class="role-btn btn-blue btn-sm" onclick="activeGame='menu';refreshUI(true)"]⬅️ К играм[/button][/div]
+                    [div style="display:flex;gap:5px;margin-bottom:8px;"][button class="role-btn btn-green btn-sm" style="flex:1;" onclick="initPuzzle(3)"]3×3 (1$)[/button][button class="role-btn btn-gold btn-sm" style="flex:1;" onclick="initPuzzle(4)"]4×4 (4$)[/button][button class="role-btn btn-coral btn-sm" style="flex:1;" onclick="initPuzzle(5)"]5×5 (12$)[/button][/div]
+                    [div style="display:flex;gap:5px;margin-bottom:8px;"][button class="role-btn btn-cyan btn-sm" style="flex:1;" onclick="saveSlotGame('puz')"]💾 Сохранить[/button][button class="role-btn btn-gray btn-sm" onclick="loadSlotGame('puz',0)"]Слот 1[/button][button class="role-btn btn-gray btn-sm" onclick="loadSlotGame('puz',1)"]Слот 2[/button][button class="role-btn btn-gray btn-sm" onclick="loadSlotGame('puz',2)"]Слот 3[/button][/div]
+                    [div style="display:grid;grid-template-columns:repeat(${puzSize},1fr);gap:5px;max-width:300px;margin:0 auto;"]`) + cells + h(`[/div]
+                [/div]`);
             }
             if (activeGame === "ttt") {
-                return `<div class="card" style="text-align:center;">
-                    <div class="sec-head"><h3 class="sec-title">⭕ Крестики-нолики</h3><button class="role-btn btn-blue btn-sm" onclick="activeGame='menu';refreshUI(true)">⬅️ К играм</button></div>
-                    <div style="display:flex;gap:5px;margin-bottom:8px;"><button class="role-btn btn-gray btn-sm" style="flex:1;" onclick="initTTT(3)">3×3</button><button class="role-btn btn-gray btn-sm" style="flex:1;" onclick="initTTT(5)">5×5</button><button class="role-btn btn-gray btn-sm" style="flex:1;" onclick="initTTT(7)">7×7</button><button class="role-btn btn-coral btn-sm" onclick="openDuelModal('ttt')">⚔️ Дуэль 1×1</button></div>
-                    <div style="display:grid;grid-template-columns:repeat(${tttSize},1fr);gap:4px;max-width:320px;margin:0 auto;">${tttBoard.map((v,i)=>`<button class="role-btn btn-gray" style="height:${tttSize===7?38:52}px;padding:0;font-size:18px;" onclick="clickTTTCell(${i})">${v}</button>`).join("")}</div>
-                </div>`;
+                const cells = tttBoard.map((v, i) => h(`[button class="role-btn btn-gray" style="height:${tttSize===7?38:52}px;padding:0;font-size:18px;" onclick="clickTTTCell(${i})"]${v}[/button]`)).join("");
+                return h(`[div class="card" style="text-align:center;"]
+                    [div class="sec-head"][h3 class="sec-title"]⭕ Крестики-нолики[/h3][button class="role-btn btn-blue btn-sm" onclick="activeGame='menu';refreshUI(true)"]⬅️ К играм[/button][/div]
+                    [div style="display:flex;gap:5px;margin-bottom:8px;"][button class="role-btn btn-gray btn-sm" style="flex:1;" onclick="initTTT(3)"]3×3[/button][button class="role-btn btn-gray btn-sm" style="flex:1;" onclick="initTTT(5)"]5×5[/button][button class="role-btn btn-gray btn-sm" style="flex:1;" onclick="initTTT(7)"]7×7[/button][button class="role-btn btn-coral btn-sm" onclick="openDuelModal('ttt')"]⚔️ Дуэль 1×1[/button][/div]
+                    [div style="display:grid;grid-template-columns:repeat(${tttSize},1fr);gap:4px;max-width:320px;margin:0 auto;"]`) + cells + h(`[/div]
+                [/div]`);
             }
             if (activeGame === "maze") {
                 const viewR = (u.mazeLevel || 1) >= 41 ? 5 : 15;
@@ -1784,46 +1600,42 @@
                         const isP = x === mazePos.x && y === mazePos.y, isE = x === mazeExit.x && y === mazeExit.y;
                         const vis = (u.mazeLevel || 1) < 41 || mazeSeen[`${x},${y}`] || isE;
                         const bg = !vis ? "#0f172a" : isP ? "#ff3b6b" : isE ? "#10b981" : mazeGrid[y][x] === 1 ? "#334155" : "#e2e8f0";
-                        cellsHtml += `<div style="aspect-ratio:1;background:${bg};border-radius:2px;"></div>`;
+                        cellsHtml += h(`[div style="aspect-ratio:1;background:${bg};border-radius:2px;"][/div]`);
                     }
                 }
                 const cols = Math.min(mazeSz, viewR * 2 + 1);
-                return `<div class="card" style="text-align:center;">
-                    <div class="sec-head"><h3 class="sec-title">🧭 Лабиринт Ур. ${u.mazeLevel||1}/150</h3><button class="role-btn btn-blue btn-sm" onclick="activeGame='menu';refreshUI(true)">⬅️ К играм</button></div>
-                    <div style="display:grid;grid-template-columns:repeat(${cols},1fr);gap:1px;max-width:310px;margin:0 auto;">${cellsHtml}</div>
-                    <div style="display:grid;grid-template-columns:repeat(3,64px);gap:6px;justify-content:center;margin-top:10px;">
-                        <div></div><button class="role-btn btn-blue" onclick="moveMazePlayer(0,-1)">⬆️</button><div></div>
-                        <button class="role-btn btn-blue" onclick="moveMazePlayer(-1,0)">⬅️</button><div></div><button class="role-btn btn-blue" onclick="moveMazePlayer(1,0)">➡️</button>
-                        <div></div><button class="role-btn btn-blue" onclick="moveMazePlayer(0,1)">⬇️</button><div></div>
-                    </div>
-                </div>`;
+                return h(`[div class="card" style="text-align:center;"]
+                    [div class="sec-head"][h3 class="sec-title"]🧭 Лабиринт Ур. ${u.mazeLevel||1}/150[/h3][button class="role-btn btn-blue btn-sm" onclick="activeGame='menu';refreshUI(true)"]⬅️ К играм[/button][/div]
+                    [div style="display:grid;grid-template-columns:repeat(${cols},1fr);gap:1px;max-width:310px;margin:0 auto;"]`) + cellsHtml + h(`[/div]
+                    [div style="display:grid;grid-template-columns:repeat(3,64px);gap:6px;justify-content:center;margin-top:10px;"]
+                        [div][/div][button class="role-btn btn-blue" onclick="moveMazePlayer(0,-1)"]⬆️[/button][div][/div]
+                        [button class="role-btn btn-blue" onclick="moveMazePlayer(-1,0)"]⬅️[/button][div][/div][button class="role-btn btn-blue" onclick="moveMazePlayer(1,0)"]➡️[/button]
+                        [div][/div][button class="role-btn btn-blue" onclick="moveMazePlayer(0,1)"]⬇️[/button][div][/div]
+                    [/div]
+                [/div]`);
             }
             if (activeGame === "portal_craft") {
-                return `<div class="card" style="text-align:center;">
-                    <div class="sec-head"><h3 class="sec-title">⚔️ Portal Craft</h3><button class="role-btn btn-blue btn-sm" onclick="clearInterval(pcLoop);activeGame='menu';refreshUI(true)">⬅️ Сдаться</button></div>
-                    <div id="pc-hud" style="font-size:12px;font-weight:800;margin-bottom:4px;"></div>
-                    <div id="pc-inspect" style="font-size:12px;color:var(--accent);margin-bottom:6px;">Нажмите на юнита для осмотра HP</div>
-                    <canvas id="pc-cv" width="320" height="260" onclick="handlePcTap(event)" style="width:100%;max-width:340px;border-radius:12px;border:2px solid var(--accent);"></canvas>
-                    <div style="display:flex;gap:4px;margin:6px 0;"><button class="role-btn btn-gray btn-sm" style="flex:1;" onclick="if(pcState)pcState.camX=Math.max(0,pcState.camX-60)">◀️ Камера</button><button class="role-btn btn-gray btn-sm" style="flex:1;" onclick="if(pcState)pcState.camX=Math.min(240,pcState.camX+60)">Камера ▶️</button><button class="role-btn btn-cyan btn-sm" onclick="pcGarrisonAll()">🏰 Крепость</button></div>
-                    <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:5px;margin-bottom:6px;">
-                        <button class="role-btn btn-gray btn-sm" onclick="pcBuild('wall')">🧱 Забор (60🪙/40🪵)</button>
-                        <button class="role-btn btn-gray btn-sm" onclick="pcBuild('barracks')">⛺ Казарма (120🪙/80🪵)</button>
-                        <button class="role-btn btn-gray btn-sm" onclick="pcBuild('tower')">🗼 Башня (150🪙/100🪵)</button>
-                        <button class="role-btn btn-gray btn-sm" onclick="pcBuild('fort')">🏰 Крепость (200🪙/140🪵)</button>
-                    </div>
-                    <div style="display:flex;gap:5px;">
-                        <button class="role-btn btn-green btn-sm" style="flex:1;" onclick="pcHire('footman')">🗡️ Пехота (40🪙)</button>
-                        <button class="role-btn btn-blue btn-sm" style="flex:1;" onclick="pcHire('archer')">🏹 Лучник (55🪙/25🪵)</button>
-                        <button class="role-btn btn-gold btn-sm" style="flex:1;" onclick="pcHire('knight')">🛡️ Рыцарь (90🪙/45🪵)</button>
-                    </div>
-                </div>`;
+                return h(`[div class="card" style="text-align:center;"]
+                    [div class="sec-head"][h3 class="sec-title"]⚔️ Portal Craft[/h3][button class="role-btn btn-blue btn-sm" onclick="clearInterval(pcLoop);activeGame='menu';refreshUI(true)"]⬅️ Сдаться[/button][/div]
+                    [div id="pc-hud" style="font-size:12px;font-weight:800;margin-bottom:4px;"][/div]
+                    [div id="pc-inspect" style="font-size:12px;color:var(--accent);margin-bottom:6px;"]Нажмите на юнита для осмотра HP[/div]
+                    [canvas id="pc-cv" width="320" height="260" onclick="handlePcTap(event)" style="width:100%;max-width:340px;border-radius:12px;border:2px solid var(--accent);"][/canvas]
+                    [div style="display:flex;gap:4px;margin:6px 0;"][button class="role-btn btn-gray btn-sm" style="flex:1;" onclick="if(pcState)pcState.camX=Math.max(0,pcState.camX-60)"]◀️ Камера[/button][button class="role-btn btn-gray btn-sm" style="flex:1;" onclick="if(pcState)pcState.camX=Math.min(240,pcState.camX+60)"]Камера ▶️[/button][button class="role-btn btn-cyan btn-sm" onclick="pcGarrisonAll()"]🏰 Крепость[/button][/div]
+                    [div style="display:grid;grid-template-columns:repeat(2,1fr);gap:5px;margin-bottom:6px;"]
+                        [button class="role-btn btn-gray btn-sm" onclick="pcBuild('wall')"]🧱 Забор (60🪙/40🪵)[/button]
+                        [button class="role-btn btn-gray btn-sm" onclick="pcBuild('barracks')"]⛺ Казарма (120🪙/80🪵)[/button]
+                        [button class="role-btn btn-gray btn-sm" onclick="pcBuild('tower')"]🗼 Башня (150🪙/100🪵)[/button]
+                        [button class="role-btn btn-gray btn-sm" onclick="pcBuild('fort')"]🏰 Крепость (200🪙/140🪵)[/button]
+                    [/div]
+                    [div style="display:flex;gap:5px;"]
+                        [button class="role-btn btn-green btn-sm" style="flex:1;" onclick="pcHire('footman')"]🗡️ Пехота (40🪙)[/button]
+                        [button class="role-btn btn-blue btn-sm" style="flex:1;" onclick="pcHire('archer')"]🏹 Лучник (55🪙/25🪵)[/button]
+                        [button class="role-btn btn-gold btn-sm" style="flex:1;" onclick="pcHire('knight')"]🛡️ Рыцарь (90🪙/45🪵)[/button]
+                    [/div]
+                [/div]`);
             }
             return "";
         }
-
-
-
-
 
 
         function sendChatMessage() {
@@ -1835,8 +1647,8 @@
                 cloudState.publicChat.push({ uid: u.uid, nick: u.nick, avatar: u.avatar, rank: getUserRankTitle(u), text: txt, time: nowTimeStr() });
                 if (cloudState.publicChat.length > 100) cloudState.publicChat = cloudState.publicChat.slice(-100);
             } else {
-                const key = [u.uid, activeChatPeer].sort().join("_");
-                if (!cloudState.privateChats[key]) cloudState.privateChats[key] = [];
+                const key = new Array(u.uid, activeChatPeer).sort().join("_");
+                if (!cloudState.privateChats[key]) cloudState.privateChats[key] = new Array();
                 cloudState.privateChats[key].push({ uid: u.uid, nick: u.nick, text: txt, time: nowTimeStr() });
             }
             document.getElementById("chat-msg-inp").value = "";
@@ -1845,29 +1657,27 @@
 
         function renderChats(u) {
             const banned = isUserBanned(u);
-            const peers = Object.values(cloudState.users).filter(x => x.uid !== u.uid && (!banned || ["gov", "admin"].includes(x.role)));
-            const notices = (cloudState.systemNotices || []).filter(n => n.toUid === u.uid);
+            const peers = Object.values(cloudState.users).filter(x => x.uid !== u.uid && (!banned || "gov,admin".split(",").includes(x.role)));
+            const notices = (cloudState.systemNotices || new Array()).filter(n => n.toUid === u.uid);
             notices.forEach(n => n.read = true);
             let msgsHtml = "";
             if (activeChatPeer === "system") {
-                msgsHtml = notices.length ? notices.map(n => `<div class="sub-card"><b>${escHtml(n.title)}</b> <span style="font-size:11px;color:var(--text-muted);">${n.time}</span><div style="margin:4px 0;">${escHtml(n.text)}</div>
-                    ${n.duelId ? `<div style="display:flex;gap:6px;margin-top:6px;"><button class="role-btn btn-green btn-sm" onclick="respondDuelInvite('${n.duelId}',true)">✅ Согласиться</button><button class="role-btn btn-coral btn-sm" onclick="respondDuelInvite('${n.duelId}',false)">❌ Отклонить</button></div>` : ""}
-                    ${n.loanId ? `<div style="display:flex;gap:6px;margin-top:6px;"><button class="role-btn btn-green btn-sm" onclick="handleLoanDecision('${n.loanId}',true)">✅ Выдать кредит</button><button class="role-btn btn-coral btn-sm" onclick="handleLoanDecision('${n.loanId}',false)">❌ Отказать</button></div>` : ""}
-                </div>`).join("") : `<div class="sub-card">🔔 Системных уведомлений пока нет.</div>`;
+                msgsHtml = notices.length ? notices.map(n => h(`[div class="sub-card"][b]${escHtml(n.title)}[/b] [span style="font-size:11px;color:var(--text-muted);"]${n.time}[/span][div style="margin:4px 0;"]${escHtml(n.text)}[/div]`) +
+                    (n.duelId ? h(`[div style="display:flex;gap:6px;margin-top:6px;"][button class="role-btn btn-green btn-sm" onclick="respondDuelInvite('${n.duelId}',true)"]✅ Согласиться[/button][button class="role-btn btn-coral btn-sm" onclick="respondDuelInvite('${n.duelId}',false)"]❌ Отклонить[/button][/div]`) : "") +
+                    (n.loanId ? h(`[div style="display:flex;gap:6px;margin-top:6px;"][button class="role-btn btn-green btn-sm" onclick="handleLoanDecision('${n.loanId}',true)"]✅ Выдать кредит[/button][button class="role-btn btn-coral btn-sm" onclick="handleLoanDecision('${n.loanId}',false)"]❌ Отказать[/button][/div]`) : "") + h(`[/div]`)).join("") : h(`[div class="sub-card"]🔔 Системных уведомлений пока нет.[/div]`);
             } else {
-                const list = activeChatPeer === "public" ? cloudState.publicChat : (cloudState.privateChats[[u.uid, activeChatPeer].sort().join("_")] || []);
-                msgsHtml = list.slice(-40).map(m => `<div class="sub-card" style="padding:8px 10px;"><b>${m.avatar||"💬"} ${escHtml(m.nick)}</b> <span style="font-size:11px;color:var(--text-muted);">${m.time}</span><div>${escHtml(m.text)}</div></div>`).join("");
+                const list = activeChatPeer === "public" ? cloudState.publicChat : (cloudState.privateChats[new Array(u.uid, activeChatPeer).sort().join("_")] || new Array());
+                msgsHtml = list.slice(-40).map(m => h(`[div class="sub-card" style="padding:8px 10px;"][b]${m.avatar||"💬"} ${escHtml(m.nick)}[/b] [span style="font-size:11px;color:var(--text-muted);"]${m.time}[/span][div]${escHtml(m.text)}[/div][/div]`)).join("");
             }
-            return `<div class="card">
-                <div class="sec-head"><h3 class="sec-title">💬 Чаты и уведомления</h3><button class="role-btn btn-blue btn-sm" onclick="activeTab='hub';refreshUI(true)">⬅️ Назад</button></div>
-                <div class="cat-tabs">
-                    ${!banned ? `<button class="cat-tab ${activeChatPeer==='public'?'active':''}" onclick="activeChatPeer='public';refreshUI(true)">🌍 Общий чат</button>` : ""}
-                    <button class="cat-tab ${activeChatPeer==='system'?'active':''}" onclick="activeChatPeer='system';refreshUI(true)">🔔 Системные (${notices.length})</button>
-                    ${peers.map(p => `<button class="cat-tab ${activeChatPeer===p.uid?'active':''}" onclick="activeChatPeer='${p.uid}';refreshUI(true)">${p.avatar} ${escHtml(p.nick)} ${['gov','admin'].includes(p.role)?'(Поддержка)':''}</button>`).join("")}
-                </div>
-                <div style="max-height:340px;overflow-y:auto;margin-bottom:8px;">${msgsHtml}</div>
-                ${activeChatPeer !== "system" ? `<div style="display:flex;gap:6px;"><input id="chat-msg-inp" class="text-input" style="margin:0;" placeholder="Написать сообщение..."><button class="role-btn btn-blue" onclick="sendChatMessage()">➤</button></div>` : ""}
-            </div>`;
+            const peerTabs = peers.map(p => h(`[button class="cat-tab ${activeChatPeer===p.uid?'active':''}" onclick="activeChatPeer='${p.uid}';refreshUI(true)"]${p.avatar} ${escHtml(p.nick)} ${"gov,admin".split(",").includes(p.role)?'(Поддержка)':''}[/button]`)).join("");
+            return h(`[div class="card"]
+                [div class="sec-head"][h3 class="sec-title"]💬 Чаты и уведомления[/h3][button class="role-btn btn-blue btn-sm" onclick="activeTab='hub';refreshUI(true)"]⬅️ Назад[/button][/div]
+                [div class="cat-tabs"]
+                    ${!banned ? `[button class="cat-tab ${activeChatPeer==='public'?'active':''}" onclick="activeChatPeer='public';refreshUI(true)"]🌍 Общий чат[/button]` : ""}
+                    [button class="cat-tab ${activeChatPeer==='system'?'active':''}" onclick="activeChatPeer='system';refreshUI(true)"]🔔 Системные (${notices.length})[/button]`) + peerTabs + h(`[/div]
+                [div style="max-height:340px;overflow-y:auto;margin-bottom:8px;"]`) + msgsHtml + h(`[/div]
+                ${activeChatPeer !== "system" ? `[div style="display:flex;gap:6px;"][input id="chat-msg-inp" class="text-input" style="margin:0;" placeholder="Написать сообщение..."][button class="role-btn btn-blue" onclick="sendChatMessage()"]➤[/button][/div]` : ""}
+            [/div]`);
         }
 
         function govTreasuryOp(mode) {
@@ -1876,135 +1686,90 @@
             const amt = round2(document.getElementById("gov-amt")?.value);
             const target = document.getElementById("gov-target")?.value || "bank";
             if (amt <= 0) return showToast("Введите сумму в долларах ($)!");
-            if (mode === "print") {
-                cloudState.treasury.gov = round2((cloudState.treasury.gov || 0) + amt);
-                logAudit(u.nick, "🖨️ Эмиссия в Казну", `Государство напечатало +${amt}$ в свою казну`);
-                showToast(`🖨️ Напечатано +${amt}$ в Казну Государства!`);
-            } else if (mode === "burn") {
-                if ((cloudState.treasury.gov || 0) < amt) return showToast("В Казне Государства нет столько денег!");
-                cloudState.treasury.gov = round2(cloudState.treasury.gov - amt);
-                logAudit(u.nick, "🔥 Сжигание денег", `Государство сожгло ${amt}$ обратно в воздух`);
-                showToast(`🔥 Сожжено ${amt}$ из Казны Государства!`);
-            } else if (mode === "send") {
-                if ((cloudState.treasury.gov || 0) < amt) return showToast("Не хватает средств в Казне Государства!");
+            if (mode === "print") { cloudState.treasury.gov = round2((cloudState.treasury.gov || 0) + amt); logAudit(u.nick, "🖨️ Эмиссия в Казну", `Государство напечатало +${amt}$ в свою казну`); showToast(`🖨️ Напечатано +${amt}$!`); }
+            else if (mode === "burn") { if ((cloudState.treasury.gov || 0) < amt) return showToast("В Казне Государства нет столько денег!"); cloudState.treasury.gov = round2(cloudState.treasury.gov - amt); logAudit(u.nick, "🔥 Сжигание денег", `Государство сожгло ${amt}$ в воздух`); showToast(`🔥 Сожжено ${amt}$!`); }
+            else if (mode === "send") {
+                if ((cloudState.treasury.gov || 0) < amt) return showToast("Не хватает средств в Казне!");
                 cloudState.treasury.gov = round2(cloudState.treasury.gov - amt);
                 if (cloudState.treasury[target] !== undefined) cloudState.treasury[target] = round2(cloudState.treasury[target] + amt);
                 else if (cloudState.users[target]) cloudState.users[target].wallets.bank = round2((cloudState.users[target].wallets.bank || 0) + amt);
-                logAudit(u.nick, "🏛️ Перевод из Казны", `Государство перевело ${amt}$ → ${target}`);
-                showToast(`✅ Переведено ${amt}$!`);
+                logAudit(u.nick, "🏛️ Перевод из Казны", `Государство перевело ${amt}$ → ${target}`); showToast(`✅ Переведено ${amt}$!`);
             } else if (mode === "take") {
-                if (cloudState.treasury[target] !== undefined) {
-                    const take = Math.min(amt, cloudState.treasury[target]);
-                    cloudState.treasury[target] = round2(cloudState.treasury[target] - take);
-                    cloudState.treasury.gov = round2(cloudState.treasury.gov + take);
-                    logAudit(u.nick, "📥 Изъятие в Казну", `Государство забрало ${take}$ из казны ${target}`);
-                } else if (cloudState.users[target]) {
-                    const take = Math.min(amt, cloudState.users[target].wallets.bank || 0);
-                    cloudState.users[target].wallets.bank = round2(cloudState.users[target].wallets.bank - take);
-                    cloudState.treasury.gov = round2(cloudState.treasury.gov + take);
-                    logAudit(u.nick, "📥 Изъятие у игрока", `Государство изъяло ${take}$ у ${cloudState.users[target].nick}`);
-                }
-                showToast("📥 Средства возвращены в Казну Государства!");
+                if (cloudState.treasury[target] !== undefined) { const take = Math.min(amt, cloudState.treasury[target]); cloudState.treasury[target] = round2(cloudState.treasury[target] - take); cloudState.treasury.gov = round2(cloudState.treasury.gov + take); }
+                else if (cloudState.users[target]) { const take = Math.min(amt, cloudState.users[target].wallets.bank || 0); cloudState.users[target].wallets.bank = round2(cloudState.users[target].wallets.bank - take); cloudState.treasury.gov = round2(cloudState.treasury.gov + take); }
+                logAudit(u.nick, "📥 Изъятие в Казну", `Государство забрало ${amt}$ из ${target}`); showToast("📥 Средства возвращены в Казну!");
             }
             saveCloudData();
         }
 
         function banOrUnbanUser(uid, unban = false) {
-            const actor = cloudState.users[currentSession.uid];
-            const target = cloudState.users[uid];
+            const actor = cloudState.users[currentSession.uid], target = cloudState.users[uid];
             if (!target || target.role === "gov") return;
-            if (unban) {
-                target.banned = false; target.banUntil = 0; target.banReason = "";
-                logAudit(actor.nick, "🔓 Разбан игрока", `${actor.nick} разбанил ${target.nick}`);
-                saveCloudData(); return showToast(`🔓 Игрок ${target.nick} разбанен!`);
-            }
+            if (unban) { target.banned = false; target.banUntil = 0; target.banReason = ""; logAudit(actor.nick, "🔓 Разбан", `${actor.nick} разбанил ${target.nick}`); saveCloudData(); return showToast(`🔓 ${target.nick} разбанен!`); }
             const hrs = Number(document.getElementById("ban-hrs-" + uid)?.value || 0);
             const reason = (document.getElementById("ban-rsn-" + uid)?.value || "Нарушение правил").trim();
-            target.banned = true;
-            target.banUntil = hrs > 0 ? (Date.now() + hrs * 3600000) : 0;
-            target.banReason = reason;
-            logAudit(actor.nick, "⛔ Бан игрока", `${actor.nick} забанил ${target.nick} (${hrs > 0 ? hrs + ' ч.' : 'Навсегда'}): ${reason}`);
-            saveCloudData(); showToast(`⛔ Игрок ${target.nick} помещён в карантин!`);
+            target.banned = true; target.banUntil = hrs > 0 ? (Date.now() + hrs * 3600000) : 0; target.banReason = reason;
+            logAudit(actor.nick, "⛔ Бан", `${actor.nick} забанил ${target.nick}: ${reason}`); saveCloudData(); showToast(`⛔ ${target.nick} в карантине!`);
         }
-
-
 
 
 
 
 
         function renderPanel(u) {
-            const tr = cloudState.treasury;
-            const usersList = Object.values(cloudState.users);
-            const bankLoans = (cloudState.loans || []).filter(l => l.lenderUid === "bank" && l.status === "pending");
-            const logs = (cloudState.auditLogs || []).filter(l => !auditSearch || (l.actor + l.action + l.details).toLowerCase().includes(auditSearch.toLowerCase()));
-            return `<div class="card">
-                <div class="sec-head"><h3 class="sec-title">🛡️ Панель управления (${u.role.toUpperCase()})</h3><button class="role-btn btn-blue btn-sm" onclick="activeTab='hub';refreshUI(true)">⬅️ Назад</button></div>
-                <div class="wallet-strip">
-                    <div class="wallet-box"><div class="wallet-box-lbl">🏛️ Государство</div><div class="wallet-box-val">${round2(tr.gov)}$</div></div>
-                    <div class="wallet-box"><div class="wallet-box-lbl">🏦 Банк</div><div class="wallet-box-val">${round2(tr.bank)}$</div></div>
-                    <div class="wallet-box"><div class="wallet-box-lbl">🎰 Казино</div><div class="wallet-box-val">${round2(tr.casino)}$</div></div>
-                    <div class="wallet-box"><div class="wallet-box-lbl">💼 Работа / 🍽️ Еда</div><div class="wallet-box-val">${round2(tr.work)}$ / ${round2(tr.food)}$</div></div>
-                </div>
-                ${u.role === "gov" ? `<div class="sub-card">
-                    <b>🏛️ Управление Казной Государства (эмиссия, сжигание, переводы):</b>
-                    <label class="field-lbl" style="margin-top:6px;">Сумма в долларах ($)</label><input id="gov-amt" type="number" class="text-input" value="100" min="1">
-                    <label class="field-lbl">Цель перевода / изъятия</label><select id="gov-target" class="text-input"><option value="bank">🏦 Казна Банка</option><option value="casino">🎰 Казна Казино</option><option value="work">💼 Казна Работы</option><option value="food">🍽️ Казна Еды</option>${usersList.map(x=>`<option value="${x.uid}">👤 ${escHtml(x.nick)}</option>`).join("")}</select>
-                    <div style="display:flex;gap:5px;flex-wrap:wrap;">
-                        <button class="role-btn btn-green btn-sm" onclick="govTreasuryOp('print')">🖨️ Напечатать в Казну</button>
-                        <button class="role-btn btn-coral btn-sm" onclick="govTreasuryOp('burn')">🔥 Сжечь в воздух</button>
-                        <button class="role-btn btn-blue btn-sm" onclick="govTreasuryOp('send')">➡️ Перевести из Казны</button>
-                        <button class="role-btn btn-gold btn-sm" onclick="govTreasuryOp('take')">⬅️ Забрать в Казну</button>
-                    </div>
-                </div>` : ""}
-                ${["gov", "admin", "manager"].includes(u.role) && bankLoans.length ? `<div class="sub-card"><b>💳 Заявки на кредит у Банка:</b>${bankLoans.map(l=>`<div style="margin-top:6px;display:flex;justify-content:space-between;align-items:center;"><span><b>${escHtml(l.borrowerNick)}</b> просит <b>${l.amount}$</b> (${escHtml(l.reason)})</span><div><button class="role-btn btn-green btn-sm" onclick="handleLoanDecision('${l.id}',true)">✅</button> <button class="role-btn btn-coral btn-sm" onclick="handleLoanDecision('${l.id}',false)">❌</button></div></div>`).join("")}</div>` : ""}
-                ${["gov", "admin"].includes(u.role) ? `<div class="sub-card"><b>👥 Игроки, ступени, устройства и бан:</b>
-                    ${usersList.map(x => `<div style="padding:8px 0;border-bottom:1px solid var(--border);">
-                        <div><b>${x.avatar} ${escHtml(x.nick)}</b> [${x.role} | Ст.${x.tier}] • Банк: <b>${round2(x.wallets.bank)}$</b> • Устройств: <b>${(x.devices||[]).length}</b> ${x.banned?'<span style="color:var(--coral);">⛔ В БАНЕ</span>':''}</div>
-                        ${x.role !== "gov" ? `<div style="display:flex;gap:4px;flex-wrap:wrap;margin-top:5px;">
-                            <button class="role-btn btn-blue btn-sm" onclick="cloudState.users['${x.uid}'].tier=Math.min(3,(cloudState.users['${x.uid}'].tier||1)+1);saveCloudData()">⬆️ Ступень</button>
-                            ${u.role === "gov" ? `<select class="text-input" style="margin:0;width:auto;padding:4px;" onchange="cloudState.users['${x.uid}'].role=this.value;saveCloudData()"><option value="player" ${x.role==='player'?'selected':''}>Игрок</option><option value="cook" ${x.role==='cook'?'selected':''}>Повар</option><option value="manager" ${x.role==='manager'?'selected':''}>Менеджер</option><option value="admin" ${x.role==='admin'?'selected':''}>Админ</option></select>` : ""}
-                            ${x.banned ? `<button class="role-btn btn-green btn-sm" onclick="banOrUnbanUser('${x.uid}',true)">🔓 Разбанить</button>` : `<input id="ban-hrs-${x.uid}" type="number" class="text-input" style="margin:0;width:72px;padding:5px;" placeholder="Часы" min="0"><input id="ban-rsn-${x.uid}" class="text-input" style="margin:0;width:110px;padding:5px;" placeholder="Причина"><button class="role-btn btn-coral btn-sm" onclick="banOrUnbanUser('${x.uid}',false)">⛔ Бан</button>`}
-                        </div>` : ""}
-                    </div>`).join("")}
-                </div>` : ""}
-                <div class="sub-card">
-                    <b>📜 Журнал операций (хранится до 500 записей):</b>
-                    <input class="text-input" style="margin-top:6px;" value="${escHtml(auditSearch)}" oninput="auditSearch=this.value;refreshUI(true)" placeholder="🔍 Поиск по нику или событию...">
-                    <div style="max-height:280px;overflow-y:auto;font-size:12px;">
-                        ${logs.slice(0, auditLimit).map(l => `<div style="padding:4px 0;border-bottom:1px solid var(--border);"><b>[${l.time}] ${escHtml(l.action)}:</b> ${escHtml(l.details)}</div>`).join("")}
-                    </div>
-                    ${logs.length > auditLimit ? `<button class="role-btn btn-gray btn-sm" style="width:100%;margin-top:6px;" onclick="auditLimit+=80;refreshUI(true)">Показать ещё</button>` : ""}
-                </div>
-            </div>`;
+            const tr = cloudState.treasury, usersList = Object.values(cloudState.users);
+            const bankLoans = (cloudState.loans || new Array()).filter(l => l.lenderUid === "bank" && l.status === "pending");
+            const logs = (cloudState.auditLogs || new Array()).filter(l => !auditSearch || (l.actor + l.action + l.details).toLowerCase().includes(auditSearch.toLowerCase()));
+            const govOpts = usersList.map(x => h(`[option value="${x.uid}"]👤 ${escHtml(x.nick)}[/option]`)).join("");
+            const govBox = u.role === "gov" ? h(`[div class="sub-card"][b]🏛️ Управление Казной Государства:[/b]
+                [input id="gov-amt" type="number" class="text-input" style="margin-top:6px;" value="500" min="1"]
+                [select id="gov-target" class="text-input"][option value="bank"]🏦 Казна Банка[/option][option value="casino"]🎰 Казна Казино[/option][option value="work"]💼 Казна Работы[/option][option value="food"]🍽️ Казна Еды[/option]`) + govOpts + h(`[/select]
+                [div class="grid-2"]
+                    [button class="role-btn btn-green btn-sm" onclick="govTreasuryOp('print')"]🖨️ Напечатать в Казну[/button]
+                    [button class="role-btn btn-coral btn-sm" onclick="govTreasuryOp('burn')"]🔥 Сжечь в воздух[/button]
+                    [button class="role-btn btn-blue btn-sm" onclick="govTreasuryOp('send')"]➡️ Перевести из Казны[/button]
+                    [button class="role-btn btn-gray btn-sm" onclick="govTreasuryOp('take')"]⬅️ Забрать в Казну[/button]
+                [/div][/div]`) : "";
+            const loansBox = ("gov,admin,manager".split(",").includes(u.role) && bankLoans.length) ? h(`[div class="sub-card"][b]💳 Заявки на кредит:[/b]`) + bankLoans.map(l => h(`[div style="margin-top:6px;"][b]${escHtml(l.borrowerNick)}[/b] просит [b]${l.amount}$[/b] [button class="role-btn btn-green btn-sm" onclick="handleLoanDecision('${l.id}',true)"]✅[/button] [button class="role-btn btn-coral btn-sm" onclick="handleLoanDecision('${l.id}',false)"]❌[/button][/div]`)).join("") + h(`[/div]`) : "";
+            const usersHtml = usersList.map(x => {
+                const ctrl = x.role !== "gov" ? (h(`[div style="display:flex;gap:4px;margin-top:5px;flex-wrap:wrap;"][button class="role-btn btn-gray btn-sm" onclick="cloudState.users['${x.uid}'].tier=Math.min(3,(cloudState.users['${x.uid}'].tier||1)+1);saveCloudData()"]⬆️ Ступень[/button]`) +
+                    (x.banned ? h(`[button class="role-btn btn-green btn-sm" onclick="banOrUnbanUser('${x.uid}',true)"]🔓 Разбанить[/button]`) : h(`[input id="ban-hrs-${x.uid}" type="number" class="text-input" style="margin:0;width:70px;padding:5px;" placeholder="Часы"][input id="ban-rsn-${x.uid}" class="text-input" style="margin:0;width:110px;padding:5px;" placeholder="Причина"][button class="role-btn btn-coral btn-sm" onclick="banOrUnbanUser('${x.uid}',false)"]⛔ Бан[/button]`)) + h(`[/div]`)) : "";
+                return h(`[div style="padding:8px 0;border-bottom:1px solid var(--border);"][b]${x.avatar} ${escHtml(x.nick)}[/b] (Ст.${x.tier} | ${x.role}) • Банк: [b]${round2(x.wallets.bank)}$[/b] • Устройств: ${(x.devices||new Array()).length}`) + ctrl + h(`[/div]`);
+            }).join("");
+            const usersBox = ("gov,admin".split(",").includes(u.role)) ? h(`[div class="sub-card"][b]👥 Игроки и бан:[/b]`) + usersHtml + h(`[/div]`) : "";
+            const logsHtml = logs.slice(0, auditLimit).map(l => h(`[div style="padding:4px 0;border-bottom:1px solid var(--border);"][b](${l.time}) ${escHtml(l.action)}:[/b] ${escHtml(l.details)}[/div]`)).join("");
+            return h(`[div class="card"]
+                [div class="sec-head"][h3 class="sec-title"]🛡️ Панель управления (${u.role.toUpperCase()})[/h3][button class="role-btn btn-blue btn-sm" onclick="activeTab='hub';refreshUI(true)"]⬅️ Назад[/button][/div]
+                [div class="wallet-strip"]
+                    [div class="wallet-box"][div class="wallet-box-lbl"]🏛️ Государство[/div][div class="wallet-box-val"]${round2(tr.gov)}$[/div][/div]
+                    [div class="wallet-box"][div class="wallet-box-lbl"]🏦 Банк[/div][div class="wallet-box-val"]${round2(tr.bank)}$[/div][/div]
+                    [div class="wallet-box"][div class="wallet-box-lbl"]🎰 Казино[/div][div class="wallet-box-val"]${round2(tr.casino)}$[/div][/div]
+                    [div class="wallet-box"][div class="wallet-box-lbl"]💼 Работа / 🍽️ Еда[/div][div class="wallet-box-val"]${round2(tr.work)}$ / ${round2(tr.food)}$[/div][/div]
+                [/div]`) + govBox + loansBox + usersBox + h(`[div class="sub-card"][b]📜 Журнал операций (до 500 записей):[/b]
+                [input class="text-input" style="margin-top:6px;" value="${escHtml(auditSearch)}" oninput="auditSearch=this.value;refreshUI(true)" placeholder="🔍 Поиск..."]
+                [div style="max-height:260px;overflow-y:auto;font-size:12px;"]`) + logsHtml + h(`[/div][/div][/div]`);
         }
 
         function renderTopAndProfile(u) {
             if (activeTab === "top") {
                 const sorted = Object.values(cloudState.users).sort((a, b) => ((b.wallets.bank||0)+(b.wallets.casino||0)) - ((a.wallets.bank||0)+(a.wallets.casino||0)));
-                return `<div class="card"><div class="sec-head"><h3 class="sec-title">🏆 Топ игроков</h3><button class="role-btn btn-blue btn-sm" onclick="activeTab='hub';refreshUI(true)">⬅️ Назад</button></div>
-                    ${sorted.map((x, idx) => `<div class="sub-card" style="display:flex;justify-content:space-between;align-items:center;">
-                        <div><b>#${idx+1} ${x.avatar} ${escHtml(x.nick)}</b><span class="rank-badge">${escHtml(getUserRankTitle(x))}</span><div style="font-size:12px;color:var(--text-muted);">Лабиринт: Ур.${x.mazeLevel||1} • Рекорд 2048: ${x.best2048||0}</div></div>
-                        <b style="color:var(--accent);font-size:16px;">${round2((x.wallets.bank||0)+(x.wallets.casino||0))}$</b>
-                    </div>`).join("")}</div>`;
+                const rows = sorted.map((x, idx) => h(`[div class="sub-card" style="display:flex;justify-content:space-between;align-items:center;"][div][b]#${idx+1} ${x.avatar} ${escHtml(x.nick)}[/b][span class="rank-badge"]${escHtml(getUserRankTitle(x))}[/span][/div][b style="color:var(--accent);"]${round2((x.wallets.bank||0)+(x.wallets.casino||0))}$[/b][/div]`)).join("");
+                return h(`[div class="card"][div class="sec-head"][h3 class="sec-title"]🏆 Топ игроков[/h3][button class="role-btn btn-blue btn-sm" onclick="activeTab='hub';refreshUI(true)"]⬅️ Назад[/button][/div]`) + rows + h(`[/div]`);
             }
-            return `<div class="card"><div class="sec-head"><h3 class="sec-title">⚙️ Профиль</h3><button class="role-btn btn-blue btn-sm" onclick="activeTab='hub';refreshUI(true)">⬅️ Назад</button></div>
-                <div class="sub-card"><div><b>${u.avatar} ${escHtml(u.nick)}</b> <span class="rank-badge">${escHtml(getUserRankTitle(u))}</span></div><div style="font-size:13px;margin-top:4px;">Устройств привязано: <b>${(u.devices||[]).length}</b></div></div>
-                <button class="role-btn btn-gray" style="width:100%;margin-bottom:8px;" onclick="toggleTheme()">🌓 Переключить тему</button>
-                <button class="role-btn btn-coral" style="width:100%;" onclick="logoutUser()">🚪 Выйти из аккаунта</button>
-            </div>`;
+            return h(`[div class="card"][div class="sec-head"][h3 class="sec-title"]⚙️ Профиль[/h3][button class="role-btn btn-blue btn-sm" onclick="activeTab='hub';refreshUI(true)"]⬅️ Назад[/button][/div]
+                [div class="sub-card"][b]${u.avatar} ${escHtml(u.nick)}[/b] [span class="rank-badge"]${escHtml(getUserRankTitle(u))}[/span][/div]
+                [button class="role-btn btn-gray" style="width:100%;margin-bottom:8px;" onclick="toggleTheme()"]🌓 Переключить тему[/button]
+                [button class="role-btn btn-coral" style="width:100%;" onclick="logoutUser()"]🚪 Выйти[/button][/div]`);
         }
 
         function refreshUI(force) {
             const u = currentSession ? cloudState.users[currentSession.uid] : null;
-            if (u && u.darkTheme) document.body.classList.add("dark-theme");
-            else if (u) document.body.classList.remove("dark-theme");
+            if (u && u.darkTheme) document.body.classList.add("dark-theme"); else if (u) document.body.classList.remove("dark-theme");
             renderTopbar(u);
-            const app = document.getElementById("app-root");
-            const cartRoot = document.getElementById("cart-float-root");
+            const app = document.getElementById("app-root"), cartRoot = document.getElementById("cart-float-root");
             if (!app) return;
             if (!u) { app.innerHTML = renderAuthScreen(); if (cartRoot) cartRoot.innerHTML = ""; return; }
-            if (isUserBanned(u) && !["hub", "chats", "profile"].includes(activeTab)) activeTab = "hub";
+            if (isUserBanned(u) && !("hub,chats,profile".split(",").includes(activeTab))) activeTab = "hub";
 
             if (activeTab === "hub") app.innerHTML = renderHub(u);
             else if (activeTab === "bank") app.innerHTML = renderBank(u);
@@ -2020,7 +1785,7 @@
             if (cartRoot) {
                 const cnt = foodCart.reduce((s, c) => s + c.qty, 0);
                 const sum = round2(foodCart.reduce((s, c) => s + c.price * c.qty, 0));
-                cartRoot.innerHTML = (activeTab === "food" && cnt > 0) ? `<button class="floating-cart-btn" onclick="openFoodCartModal()">🛒 Корзина (${cnt} шт. — ${sum}$)</button>` : "";
+                cartRoot.innerHTML = (activeTab === "food" && cnt > 0) ? h(`[button class="floating-cart-btn" onclick="openFoodCartModal()"]🛒 Корзина (${cnt} шт. — ${sum}$)[/button]`) : "";
             }
         }
 
@@ -2029,4 +1794,3 @@
     </script>
 </body>
 </html>
-
