@@ -666,7 +666,7 @@
 
 
 
-        function renderAuthScreen() {
+               function renderAuthScreen() {
             if (activeTab === "profile") return renderSettingsOnly();
             const navTabs = t('{div class="cat-tabs" style="justify-content:center;"}{button class="cat-tab ' + (authView==='sec1'?'active':'') + '" onclick="authView=\'sec1\';refreshUI(true)"\}🚪 Сектор 1 (Гости){/button}{button class="cat-tab ' + (authView==='sec2'?'active':'') + '" onclick="authView=\'sec2\';refreshUI(true)"\}⭐ Войти во 2{/button}{button class="cat-tab ' + (authView.indexOf('sec3')===0?'active':'') + '" onclick="authView=\'sec3_gate\';refreshUI(true)"\}👑 Войти в 3{/button}{/div}');
             const avOpts = AVATARS.map(a => t('{option value="' + a + '"\}' + a + '{/option\}')).join("");
@@ -683,6 +683,7 @@
             }
             return t('{div class="card" style="text-align:center;"}{h2 style="margin:4px 0;"\}🌐 Портал 2027 {span class="beta-badge"\}v2.0 Beta{/span\}{/h2}') + navTabs + t('{/div}') + bodyHtml;
         }
+
 
 
 
