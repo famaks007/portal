@@ -1807,6 +1807,203 @@ const GH_TOKEN = "github_pat_11CXEUZJY0TYQxL2GxQ4w9_" + "CCH9NTU7MFdthZQLX4ADaEk
             }
         }
 
+
+
+
+
+        let activeGovChatGroup = 2;
+
+        function getGroupNum(u) {
+            if (!u) return 1;
+            if (u.role === "gov") return 3;
+            return Number(u.groupNum || (u.tier >= 3 ? 2 : 1));
+        }
+
+        function getGroupLabel(g) {
+            const num = Number(g || 1);
+            if (num === 3) return "👑 Группа 3 (Свои)";
+            if (num === 2) return "⭐ Группа 2 (Друзья и близкие)";
+            return "🚪 Группа 1 (Незваные гости)";
+        }
+
+        const _origReg = handleRegister;
+        handleRegister = function () {
+            _origReg();
+            if (currentSession && cloudState.users[currentSession.uid]) {
+                const u = cloudState.users[currentSession.uid];
+                const isFirst = u.role === "gov";
+                u.groupNum = isFirst ? 3 : 1;
+                u.tier = isFirst ? 3 : 1;
+                saveCloudData();
+            }
+        };
+
+        function setUserGroup(uid, grpNum) {
+            const actor = cloudState.users[currentSession.uid];
+            const target = cloudState.users[uid];
+            if (!actor || actor.role !== "gov" || !target || target.role === "gov") return;
+            target.groupNum = grpNum;
+            target.tier = grpNum >= 2 ? 3 : 1;
+            logAudit(actor.nick, "👥 Смена группы", `${actor.nick} перевёл ${target.nick} в ${getGroupLabel(grpNum)}`);
+            addSystemNotice(target.uid, "👥 Изменена ваша группа!", `Государство перевело вас в: ${getGroupLabel(grpNum)}.`);
+            saveCloudData();
+            showToast(`✅ ${target.nick} → ${getGroupLabel(grpNum)}`);
+        }
+
+        function postGroupAnnouncement() {
+            const u = cloudState.users[currentSession.uid];
+            if (!u || u.role !== "gov") return;
+            const targetGrp = document.getElementById("ann-grp")?.value || "ALL";
+            const text = (document.getElementById("ann-txt")?.value || "").trim();
+            if (!text) return showToast("Введите текст объявления!");
+            if (!Array.isArray(cloudState.groupAnnouncements)) cloudState.groupAnnouncements = new Array();
+            cloudState.groupAnnouncements.unshift({
+                id: "ann_" + Date.now(), targetGrp, text, author: u.nick, time: nowTimeStr()
+            });
+            if (cloudState.groupAnnouncements.length > 50) cloudState.groupAnnouncements = cloudState.groupAnnouncements.slice(0, 50);
+            logAudit(u.nick, "📢 Объявление", `Опубликовано объявление для группы ${targetGrp}`);
+            saveCloudData();
+            showToast("📢 Объявление опубликовано!");
+        }
+
+        function deleteGroupAnnouncement(id) {
+            if (!Array.isArray(cloudState.groupAnnouncements)) return;
+            cloudState.groupAnnouncements = cloudState.groupAnnouncements.filter(a => a.id !== id);
+            saveCloudData();
+        }
+
+        const _origHub = renderHub;
+        renderHub = function (u) {
+            const gNum = getGroupNum(u);
+            u.tier = gNum >= 2 ? 3 : 1;
+            const anns = (cloudState.groupAnnouncements || new Array()).filter(a => a.targetGrp === "ALL" || Number(a.targetGrp) === gNum || u.role === "gov").slice(0, 3);
+            const annsHtml = anns.length ? h(`[div class="card" style="border-color:var(--gold);"][b]📢 Объявления (${getGroupLabel(gNum)}):[/b]`) +
+                anns.map(a => h(`[div class="sub-card" style="margin-top:6px;margin-bottom:4px;"][div style="font-size:11px;color:var(--text-muted);"]${a.targetGrp==='ALL'?'🌐 Для всех':getGroupLabel(a.targetGrp)} • ${a.time}[/div][div style="margin-top:2px;"]${escHtml(a.text)}[/div][/div]`)).join("") + h(`[/div]`) : "";
+            const grpBanner = h(`[div class="sub-card" style="padding:9px 12px;display:flex;justify-content:space-between;align-items:center;"][span][b]${getGroupLabel(gNum)}[/b][/span][span style="font-size:12px;color:var(--text-muted);"]${gNum===1?'Доступ: Банк, Казино, Игры':'Полный доступ'}[/span][/div]`);
+            return grpBanner + annsHtml + _origHub(u);
+        };
+
+
+
+
+        renderChats = function (u) {
+            const banned = isUserBanned(u);
+            const myG = u.role === "gov" ? activeGovChatGroup : getGroupNum(u);
+            const peers = Object.values(cloudState.users).filter(x => {
+                if (x.uid === u.uid) return false;
+                if (banned) return "gov,admin".split(",").includes(x.role);
+                if (u.role === "gov") return getGroupNum(x) === myG || x.role === "admin";
+                return getGroupNum(x) === myG || "gov,admin".split(",").includes(x.role);
+            });
+            const notices = (cloudState.systemNotices || new Array()).filter(n => n.toUid === u.uid);
+            notices.forEach(n => n.read = true);
+            const grpChatKey = "grp_chat_" + myG;
+            if (!cloudState.privateChats[grpChatKey]) cloudState.privateChats[grpChatKey] = new Array();
+
+            let msgsHtml = "";
+            if (activeChatPeer === "system") {
+                msgsHtml = notices.length ? notices.map(n => h(`[div class="sub-card"][b]${escHtml(n.title)}[/b] [span style="font-size:11px;color:var(--text-muted);"]${n.time}[/span][div style="margin:4px 0;"]${escHtml(n.text)}[/div]`) +
+                    (n.duelId ? h(`[div style="display:flex;gap:6px;margin-top:6px;"][button class="role-btn btn-green btn-sm" onclick="respondDuelInvite('${n.duelId}',true)"]✅ Согласиться[/button][button class="role-btn btn-coral btn-sm" onclick="respondDuelInvite('${n.duelId}',false)"]❌ Отклонить[/button][/div]`) : "") +
+                    (n.loanId ? h(`[div style="display:flex;gap:6px;margin-top:6px;"][button class="role-btn btn-green btn-sm" onclick="handleLoanDecision('${n.loanId}',true)"]✅ Выдать кредит[/button][button class="role-btn btn-coral btn-sm" onclick="handleLoanDecision('${n.loanId}',false)"]❌ Отказать[/button][/div]`) : "") + h(`[/div]`)).join("") : h(`[div class="sub-card"]🔔 Системных уведомлений пока нет.[/div]`);
+            } else if (activeChatPeer === "public") {
+                const list = cloudState.privateChats[grpChatKey] || new Array();
+                msgsHtml = list.slice(-40).map(m => h(`[div class="sub-card" style="padding:8px 10px;"][b]${m.avatar||"💬"} ${escHtml(m.nick)}[/b] [span style="font-size:11px;color:var(--text-muted);"]${m.time}[/span][div]${escHtml(m.text)}[/div][/div]`)).join("") || h(`[div class="sub-card"]Общий чат (${getGroupLabel(myG)}) пока пуст.[/div]`);
+            } else {
+                const list = cloudState.privateChats[new Array(u.uid, activeChatPeer).sort().join("_")] || new Array();
+                msgsHtml = list.slice(-40).map(m => h(`[div class="sub-card" style="padding:8px 10px;"][b]${m.avatar||"💬"} ${escHtml(m.nick)}[/b] [span style="font-size:11px;color:var(--text-muted);"]${m.time}[/span][div]${escHtml(m.text)}[/div][/div]`)).join("");
+            }
+
+            const govGrpTabs = u.role === "gov" ? h(`[div class="cat-tabs"][button class="cat-tab ${activeGovChatGroup===1?'active':''}" onclick="activeGovChatGroup=1;activeChatPeer='public';refreshUI(true)"]🚪 Группа 1[/button][button class="cat-tab ${activeGovChatGroup===2?'active':''}" onclick="activeGovChatGroup=2;activeChatPeer='public';refreshUI(true)"]⭐ Группа 2[/button][button class="cat-tab ${activeGovChatGroup===3?'active':''}" onclick="activeGovChatGroup=3;activeChatPeer='public';refreshUI(true)"]👑 Группа 3[/button][/div]`) : "";
+            const peerTabs = peers.map(p => h(`[button class="cat-tab ${activeChatPeer===p.uid?'active':''}" onclick="activeChatPeer='${p.uid}';refreshUI(true)"]${p.avatar} ${escHtml(p.nick)} ${"gov,admin".split(",").includes(p.role)?'(Поддержка)':''}[/button]`)).join("");
+
+            return h(`[div class="card"][div class="sec-head"][h3 class="sec-title"]💬 Чаты (${getGroupLabel(myG)})[/h3][button class="role-btn btn-blue btn-sm" onclick="activeTab='hub';refreshUI(true)"]⬅️ Назад[/button][/div]`) + govGrpTabs +
+                h(`[div class="cat-tabs"]${!banned ? `[button class="cat-tab ${activeChatPeer==='public'?'active':''}" onclick="activeChatPeer='public';refreshUI(true)"]🌍 Чат группы ${myG}[/button]` : ""}[button class="cat-tab ${activeChatPeer==='system'?'active':''}" onclick="activeChatPeer='system';refreshUI(true)"]🔔 Системные (${notices.length})[/button]`) + peerTabs + h(`[/div]`) +
+                h(`[div style="max-height:340px;overflow-y:auto;margin-bottom:8px;"]`) + msgsHtml + h(`[/div]`) +
+                (activeChatPeer !== "system" ? h(`[div style="display:flex;gap:6px;"][input id="chat-msg-inp" class="text-input" style="margin:0;" placeholder="Сообщение в чат..."][button class="role-btn btn-blue" onclick="sendGroupScopedMsg(${myG})"]➤[/button][/div]`) : "") + h(`[/div]`);
+        };
+
+        function sendGroupScopedMsg(gNum) {
+            const u = cloudState.users[currentSession.uid];
+            const txt = (document.getElementById("chat-msg-inp")?.value || "").trim();
+            if (!txt) return;
+            if (isUserBanned(u) && activeChatPeer === "public") return showToast("В карантине можно писать только в Поддержку!");
+            const key = activeChatPeer === "public" ? ("grp_chat_" + gNum) : new Array(u.uid, activeChatPeer).sort().join("_");
+            if (!cloudState.privateChats[key]) cloudState.privateChats[key] = new Array();
+            cloudState.privateChats[key].push({ uid: u.uid, nick: u.nick, avatar: u.avatar, text: txt, time: nowTimeStr() });
+            document.getElementById("chat-msg-inp").value = "";
+            saveCloudData();
+        }
+
+
+
+
+
+        const _origPanel = renderPanel;
+        renderPanel = function (u) {
+            const baseHtml = _origPanel(u);
+            if (u.role !== "gov") return baseHtml;
+            const usersList = Object.values(cloudState.users || {}).filter(x => x.role !== "gov");
+            const anns = cloudState.groupAnnouncements || new Array();
+
+            const annListHtml = anns.map(a => h(`[div style="margin-top:6px;padding:6px;border:1px solid var(--border);border-radius:8px;display:flex;justify-content:space-between;align-items:center;font-size:12px;"][span][b]${a.targetGrp==='ALL'?'🌐 Все':getGroupLabel(a.targetGrp)}:[/b] ${escHtml(a.text)}[/span][button class="role-btn btn-coral btn-sm" onclick="deleteGroupAnnouncement('${a.id}')"]❌[/button][/div]`)).join("");
+            const annBox = h(`[div class="sub-card" style="border-color:var(--accent);"][b]📢 Объявления для групп (Государство):[/b][select id="ann-grp" class="text-input" style="margin-top:6px;"][option value="1"]🚪 Для Группы 1 (Незваные гости)[/option][option value="2"]⭐ Для Группы 2 (Друзья и близкие)[/option][option value="3"]👑 Для Группы 3 (Свои)[/option][option value="ALL"]🌐 Для всех групп сразу[/option][/select][input id="ann-txt" class="text-input" placeholder="Текст объявления для выбранной группы..."][button class="role-btn btn-blue btn-sm" style="width:100%;" onclick="postGroupAnnouncement()"]📢 Опубликовать объявление[/button]`) + annListHtml + h(`[/div]`);
+
+            const usersRows = usersList.map(x => {
+                const gNum = getGroupNum(x);
+                return h(`[div style="padding:8px 0;border-bottom:1px solid var(--border);"][div][b]${x.avatar} ${escHtml(x.nick)}[/b] — ${getGroupLabel(gNum)} (${x.role.toUpperCase()})[/div][div style="display:flex;gap:4px;flex-wrap:wrap;margin-top:6px;"][button class="role-btn ${gNum===1?'btn-coral':'btn-gray'} btn-sm" onclick="setUserGroup('${x.uid}',1)"]1: Гости[/button][button class="role-btn ${gNum===2?'btn-green':'btn-gray'} btn-sm" onclick="setUserGroup('${x.uid}',2)"]2: Друзья[/button][button class="role-btn ${gNum===3?'btn-gold':'btn-gray'} btn-sm" onclick="setUserGroup('${x.uid}',3)"]3: Свои[/button][select class="text-input" style="margin:0;width:auto;padding:4px 8px;" onchange="cloudState.users['${x.uid}'].role=this.value;saveCloudData()"][option value="player" ${x.role==='player'?'selected':''}]Роль: Игрок[/option][option value="cook" ${x.role==='cook'?'selected':''}]Роль: Повар[/option][option value="manager" ${x.role==='manager'?'selected':''}]Роль: Менеджер[/option][option value="admin" ${x.role==='admin'?'selected':''}]Роль: Админ[/option][/select][/div][/div]`);
+            }).join("");
+            const groupControlHtml = h(`[div class="sub-card" style="border-color:var(--gold);"][b]👥 Управление группами игроков (Государство):[/b]`) + usersRows + h(`[/div]`);
+
+            return baseHtml.replace(h(`[div class="sub-card"][b]📜 Журнал`), annBox + groupControlHtml + h(`[div class="sub-card"][b]📜 Журнал`));
+        };
+
+
+
+
+        function getSameGroupPeers(u) {
+            const all = Object.values(cloudState.users || {}).filter(x => x.uid !== u.uid);
+            if (!u || u.role === "gov") return all;
+            const myG = getGroupNum(u);
+            return all.filter(x => getGroupNum(x) === myG);
+        }
+
+        const _origRenderBank = renderBank;
+        renderBank = function (u) {
+            const allowedUids = new Set(getSameGroupPeers(u).map(x => x.uid));
+            const savedUsers = cloudState.users;
+            const filtered = {};
+            Object.keys(savedUsers).forEach(k => { if (k === u.uid || allowedUids.has(k)) filtered[k] = savedUsers[k]; });
+            cloudState.users = filtered;
+            const html = _origRenderBank(u);
+            cloudState.users = savedUsers;
+            return html;
+        };
+
+        const _origOpenDuelModal = openDuelModal;
+        openDuelModal = function (gameType) {
+            const u = cloudState.users[currentSession.uid];
+            const allowedUids = new Set(getSameGroupPeers(u).map(x => x.uid));
+            const savedUsers = cloudState.users;
+            const filtered = {};
+            Object.keys(savedUsers).forEach(k => { if (k === u.uid || allowedUids.has(k)) filtered[k] = savedUsers[k]; });
+            cloudState.users = filtered;
+            _origOpenDuelModal(gameType);
+            cloudState.users = savedUsers;
+        };
+
+        const _origRenderTop = renderTopAndProfile;
+        renderTopAndProfile = function (u) {
+            if (activeTab !== "top") return _origRenderTop(u);
+            const list = u.role === "gov" ? Object.values(cloudState.users || {}) : [u].concat(getSameGroupPeers(u));
+            const sorted = list.sort((a, b) => ((b.wallets.bank||0)+(b.wallets.casino||0)) - ((a.wallets.bank||0)+(a.wallets.casino||0)));
+            const rows = sorted.map((x, idx) => h(`[div class="sub-card" style="display:flex;justify-content:space-between;align-items:center;"][div][b]#${idx+1} ${x.avatar} ${escHtml(x.nick)}[/b][span class="rank-badge"]${escHtml(getUserRankTitle(x))}[/span][/div][b style="color:var(--accent);"]${round2((x.wallets.bank||0)+(x.wallets.casino||0))}$[/b][/div]`)).join("");
+            return h(`[div class="card"][div class="sec-head"][h3 class="sec-title"]🏆 Топ (${getGroupLabel(getGroupNum(u))})[/h3][button class="role-btn btn-blue btn-sm" onclick="activeTab='hub';refreshUI(true)"]⬅️ Назад[/button][/div]`) + rows + h(`[/div]`);
+        };
+
+
+
+
+
         loadCloudData();
         setInterval(loadCloudData, 5000);
     </script>
